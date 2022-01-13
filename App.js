@@ -1,7 +1,10 @@
+import 'react-native-url-polyfill/auto';
+
 import React, { useState, useEffect } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+
 import Vbb from 'hafas-rest-api-client';
 import * as Location from 'expo-location';
 
