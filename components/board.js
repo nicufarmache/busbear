@@ -1,19 +1,17 @@
 import { StatusBar } from 'expo-status-bar';
 import React, { useContext } from 'react';
-import { StyleSheet, View, RefreshControl, ScrollView, useWindowDimensions, Text, PermissionsAndroid} from 'react-native';
+import { StyleSheet, View, RefreshControl, ScrollView, useWindowDimensions, Text} from 'react-native';
 
 import StoreContext from '../utils/store-context';
 import DepartureCard from '../components/departure-card';
 import Button from '../components/button';
-import colors from '../styles/colors';
+import getColors from '../styles/colors';
+import getUnits from '../utils/screen-units';
 
 export default function Board({navigation}) {
   const store = useContext(StoreContext);
-
-  const { height, width } = useWindowDimensions()
-  const maxWidth = height/1.8
-  const vw = (width < maxWidth) ? width / 100 : maxWidth / 100;
-  const vh = height / 100;
+  const {vh, vw} = getUnits(useWindowDimensions());
+  const colors = getColors();
 
   const styles = StyleSheet.create({
     container: {

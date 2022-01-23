@@ -4,18 +4,16 @@ import { format } from 'date-fns';
 
 import I18N from '../i18n/i18n';
 import FormatDate from '../utils/format-date';
-import colors from '../styles/colors';
+import getColors from '../styles/colors';
+import getUnits from '../utils/screen-units';
 
 export default function DepartureCard(props) {
   const locale = props.locale ?? 'en';
   const departure = props.departure;
   const i18n = I18N(locale);
   const formatDate = FormatDate(locale);
-
-  const { height, width } = useWindowDimensions()
-  const maxWidth = height/1.8
-  const vw = (width < maxWidth) ? width / 100 : maxWidth / 100;
-  const vh = height / 100;
+  const {vh, vw} = getUnits(useWindowDimensions());
+  const colors = getColors();
 
   const text = {
     fontSize: 3 * vw,
