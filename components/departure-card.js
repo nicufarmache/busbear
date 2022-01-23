@@ -15,14 +15,9 @@ export default function DepartureCard(props) {
   const {vh, vw} = getUnits(useWindowDimensions());
   const colors = getColors();
 
-  const text = {
-    fontSize: 3 * vw,
-    color: colors.altText,
-  }
-
   const styles = StyleSheet.create({
     card: {
-      backgroundColor: colors.altBackground,
+      backgroundColor: colors.cardBackground,
       // elevation: 10,
       // shadowColor: '#000',
       // shadowOffset: { width: 0, height: 2 },
@@ -40,20 +35,20 @@ export default function DepartureCard(props) {
       flexDirection: 'row',
     },
     name: {
-      ...text,
+      color: colors.text,
       fontSize: 5 * vw,
       fontWeight: 'bold',
       width: 12 * vw,
     },
     direction: {
-      ...text,
-      fontSize: 5 * vw,
+      color: colors.altText,
+      fontSize: 4 * vw,
       flex: 1,
       marginLeft: 1 * vw,
       marginRight: 1 * vw,
     },
     time: {
-      ...text,
+      color: colors.text,
       fontSize: 5 * vw,
     },
   });

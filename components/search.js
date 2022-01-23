@@ -116,7 +116,7 @@ export default function Search({navigation}) {
       </View>
       <View style={styles.buttons}>
         <Button title="Back" onPress={onBack} />
-        <Button title="Use Location" onPress={onClear}/>
+        <Button title="Show Closest Stop" onPress={onClear}/>
       </View>
       <StatusBar style="auto" />
     </View>

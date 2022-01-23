@@ -17,7 +17,7 @@ export default function StopCard(props) {
 
   const styles = StyleSheet.create({
     card: {
-      backgroundColor: colors.altBackground,
+      backgroundColor: colors.cardBackground,
       // elevation: 10,
       // shadowColor: '#000',
       // shadowOffset: { width: 0, height: 2 },

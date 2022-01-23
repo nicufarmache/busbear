@@ -82,7 +82,7 @@ export default function Board({navigation}) {
       <View style={styles.buttons}>
         <Button title="Search" onPress={onSearch}/>
       </View>
-      <StatusBar style={{translucent: false}} />
+      <StatusBar  style="auto"/>
     </View>
   );
 }
