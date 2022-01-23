@@ -84,7 +84,6 @@ export default function Search({navigation}) {
   const doSearch = (query) => {
     clearTimeout(timer);
     timer = setTimeout(async () => {
-      console.log('Search:', query);
       const data = await store.vbb.locations(query, {addresses: false, poi: false, results: 10});
       setResults(data);
     }, 400)
