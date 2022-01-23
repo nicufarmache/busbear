@@ -105,6 +105,7 @@ export default function Search({navigation}) {
         <ScrollView
           horizontal={false}
           snapToInterval={6 * vw}
+          keyboardShouldPersistTaps='handled'
           refreshControl={
             <RefreshControl
               refreshing={store.departures.status == 'loading'}
