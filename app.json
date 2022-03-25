@@ -23,7 +23,7 @@
     "android": {
       "softwareKeyboardLayoutMode": "pan",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/web_hi_res_512.png",
+        "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#FFAD47"
       },
       "package": "com.nicufrm.BerlinTransitBoard"

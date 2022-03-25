@@ -31,6 +31,7 @@ export default function App() {
   const [departures, setDepartures] = useState({status: 'start', mesaage: 'Loading...'});
   const [forceStation, setForceStation] = useState(null);
   const [station, setStation] = useState(null);
+  const [location, setLocation] = useState(null);
 
   const updateBoard = async () => {
     setDepartures({ status: 'loading', message: 'Updating Location...'});
@@ -47,10 +48,11 @@ export default function App() {
           console.log('Location Error:', e);
           return;
         }
-        let location = await Location.getCurrentPositionAsync({});
+        let deviceLocation = await Location.getCurrentPositionAsync({});
+        setLocation(deviceLocation);
         setDepartures({ status: 'loading', message: 'Finding Stop...'});
 
-        nearby = await vbb.nearby({latitude: location.coords.latitude, longitude: location.coords.longitude})
+        nearby = await vbb.nearby({latitude: deviceLocation.coords.latitude, longitude: deviceLocation.coords.longitude})
         stationId = nearby[0]?.id || defaultStation.id
         setStation(nearby[0] || defaultStation);
       } else {
@@ -82,7 +84,14 @@ export default function App() {
   const scheme = useColorScheme();
 
   return (
-    <StoreProvider value={{ locale, departures, forceStation, actions: {updateBoard, setForceStation}, vbb }}>
+    <StoreProvider value={{
+      locale,
+      departures,
+      forceStation,
+      location,
+      actions: {updateBoard, setForceStation},
+      vbb
+    }}>
     <NavigationContainer theme={scheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Stack.Navigator>
         <Stack.Screen name="Departures" component={Board} options={{title: station?.name ?? "Departures", headerShown: true, animationEnabled: false}}/>

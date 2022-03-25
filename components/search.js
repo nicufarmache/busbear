@@ -1,5 +1,5 @@
 import { StatusBar } from 'expo-status-bar';
-import React, { useState, useContext } from 'react';
+import React, { useState, useContext, useEffect } from 'react';
 import { StyleSheet, View, useWindowDimensions, RefreshControl, ScrollView, Text} from 'react-native';
 import { SearchBar } from 'react-native-elements';
 
@@ -16,8 +16,9 @@ export default function Search({navigation}) {
   const {vh, vw} = getUnits(useWindowDimensions());
   const colors = getColors();
 
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState('');
   const [results, setResults] = useState([]);
+  const [message, setMessage] = useState('');
 
   const styles = StyleSheet.create({
     container: {
@@ -28,6 +29,7 @@ export default function Search({navigation}) {
       width: '100%',
     },
     search: {
+      flex: 0,
       width: '100%',
       backgroundColor: colors.background,
     },
@@ -39,7 +41,7 @@ export default function Search({navigation}) {
       fontSize: 30,
     },
     results: {
-      flex: -1,
+      flex: 1,
       width: '100%',
       alignItems: 'center',
     },
@@ -54,8 +56,19 @@ export default function Search({navigation}) {
 
   const updateSearch = (search) => {
     setSearch(search);
-    if(search.trim() !== '') doSearch(search.trim());
+    if(search.trim() !== '')
+      doSearch(search.trim());
+    else
+      if (store.location)
+        doDefaultSearch();
   };
+
+  useEffect(() => {
+    if (store.location)
+      updateSearch('');
+    else
+      setMessage('Start typing to see results');
+  }, []);
 
   const onBack = async () => {
     navigation.goBack();
@@ -73,19 +86,26 @@ export default function Search({navigation}) {
     }
   }
 
-  const onSearch = () => {
-    navigation.navigate('Search');
+  const doDefaultSearch = () => {
+    clearTimeout(timer);
+    timer = setTimeout(async () => {
+      setMessage('Loading...');
+      const data = await store.vbb.nearby({
+        type: 'location',
+        latitude: store.location.coords.latitude,
+        longitude: store.location.coords.longitude,
+      }, {distance: 1000, poi: false, results: 10});
+      setResults(data);
+      setMessage(null);
+    }, 400)
   }
-
-  const onRefresh = () => {
-    store.actions.updateBoard();
-  }
-
   const doSearch = (query) => {
     clearTimeout(timer);
     timer = setTimeout(async () => {
+      setMessage('Loading...');
       const data = await store.vbb.locations(query, {addresses: false, poi: false, results: 10});
       setResults(data);
+      setMessage(null);
     }, 400)
   }
 
@@ -106,13 +126,10 @@ export default function Search({navigation}) {
           horizontal={false}
           snapToInterval={6 * vw}
           keyboardShouldPersistTaps='handled'
-          refreshControl={
-            <RefreshControl
-              refreshing={store.departures.status == 'loading'}
-              onRefresh={onRefresh}
-            />
-          }
-          >{resultsMap?.length ? resultsMap : [ <Text style={styles.message} key="0">No results</Text> ]}</ScrollView>
+          >{resultsMap?.length ? resultsMap : [
+            <Text style={styles.message} key="0">{message !== null ? message : 'No results'}</Text>
+          ]}
+        </ScrollView>
       </View>
       <View style={styles.buttons}>
         <Button title="Back" onPress={onBack} />
