@@ -9,7 +9,8 @@ import getColors from '../styles/colors';
 import getUnits from '../utils/screen-units';
 import StopCard from './stop-card';
 
-let timer;
+let timer = 0;
+let mounted = false;
 
 export default function Search({navigation}) {
   const store = useContext(StoreContext);
@@ -18,7 +19,7 @@ export default function Search({navigation}) {
 
   const [search, setSearch] = useState('');
   const [results, setResults] = useState([]);
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState('Start typing to see results');
 
   const styles = StyleSheet.create({
     container: {
@@ -56,18 +57,26 @@ export default function Search({navigation}) {
 
   const updateSearch = (search) => {
     setSearch(search);
+  };
+
+  useEffect(() => {
     if(search.trim() !== '')
       doSearch(search.trim());
     else
       if (store.location)
         doDefaultSearch();
-  };
+  }, [search]);
 
   useEffect(() => {
-    if (store.location)
-      updateSearch('');
-    else
-      setMessage('Start typing to see results');
+    mounted = true;
+
+    return function cleanup() {
+      if(timer) {
+        mounted = false;
+        clearTimeout(timer);
+        console.log('doDefaultSearch Timer Stopped');
+      }
+    }
   }, []);
 
   const onBack = async () => {
@@ -86,26 +95,28 @@ export default function Search({navigation}) {
     }
   }
 
-  const doDefaultSearch = () => {
-    clearTimeout(timer);
-    timer = setTimeout(async () => {
+  const doDefaultSearch = async () => {
       setMessage('Loading...');
       const data = await store.vbb.nearby({
         type: 'location',
         latitude: store.location.coords.latitude,
         longitude: store.location.coords.longitude,
       }, {distance: 1000, poi: false, results: 10});
-      setResults(data);
-      setMessage(null);
-    }, 400)
+      if (mounted) {
+        setResults(data);
+        setMessage(null);
+      }
   }
+
   const doSearch = (query) => {
     clearTimeout(timer);
     timer = setTimeout(async () => {
       setMessage('Loading...');
       const data = await store.vbb.locations(query, {addresses: false, poi: false, results: 10});
-      setResults(data);
-      setMessage(null);
+      if (mounted) {
+        setResults(data);
+        setMessage(null);
+      }
     }, 400)
   }
 

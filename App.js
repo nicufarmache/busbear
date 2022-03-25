@@ -34,6 +34,7 @@ export default function App() {
   const [location, setLocation] = useState(null);
 
   const updateBoard = async () => {
+    console.log(`updateBoard called`);
     setDepartures({ status: 'loading', message: 'Updating Location...'});
     try {
       let stationId = null;
@@ -49,6 +50,7 @@ export default function App() {
           return;
         }
         let deviceLocation = await Location.getCurrentPositionAsync({});
+        console.log(`Location Set`);
         setLocation(deviceLocation);
         setDepartures({ status: 'loading', message: 'Finding Stop...'});
 
@@ -76,10 +78,6 @@ export default function App() {
     setStation(null);
     updateBoard()
   }, [forceStation]);
-
-  if (departures.status == 'start') {
-    updateBoard();
-  }
 
   const scheme = useColorScheme();
 

@@ -1,5 +1,5 @@
 import { StatusBar } from 'expo-status-bar';
-import React, { useContext } from 'react';
+import React, { useContext, useEffect } from 'react';
 import { StyleSheet, View, RefreshControl, ScrollView, useWindowDimensions, Text} from 'react-native';
 
 import StoreContext from '../utils/store-context';
@@ -7,6 +7,8 @@ import DepartureCard from '../components/departure-card';
 import Button from '../components/button';
 import getColors from '../styles/colors';
 import getUnits from '../utils/screen-units';
+
+let count = 0 ;
 
 export default function Board({navigation}) {
   const store = useContext(StoreContext);
@@ -53,6 +55,10 @@ export default function Board({navigation}) {
   const onRefresh = () => {
     store.actions.updateBoard();
   }
+
+  useEffect(() => {
+    console.log(`Location Updated: ${count++} ${store.location?.coords?.latitude}`);
+  }, [store.location]);
 
   return (
     <View style={styles.container}>
