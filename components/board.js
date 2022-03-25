@@ -45,9 +45,16 @@ export default function Board({navigation}) {
     }
   });
 
-  const cards = departures?.map((departure, index) => (
-    <DepartureCard locale={store.locale} departure={departure} key={index}/>
-  ));
+  const uniquie = []
+
+  const cards = departures?.map((departure, index) => {
+    const hash = `${departure.line.name}-${departure.direction}`;
+    if (!uniquie.includes(hash)) {
+      uniquie.push(hash)
+      departure.first = true;
+    }
+    return <DepartureCard locale={store.locale} departure={departure} key={index}/>
+  });
 
   const onSearch = () => {
     navigation.navigate('Search');
