@@ -8,9 +8,9 @@ import Button from '../components/button';
 import getColors from '../styles/colors';
 import getUnits from '../utils/screen-units';
 import StopCard from './stop-card';
+import useIsMounted from '../utils/use-is-mounted';
 
 let timer = 0;
-let mounted = false;
 
 export default function Search({navigation}) {
   const store = useContext(StoreContext);
@@ -20,6 +20,7 @@ export default function Search({navigation}) {
   const [search, setSearch] = useState('');
   const [results, setResults] = useState([]);
   const [message, setMessage] = useState('Start typing to see results');
+  const isMounted = useIsMounted()
 
   const styles = StyleSheet.create({
     container: {
@@ -67,18 +68,6 @@ export default function Search({navigation}) {
         doDefaultSearch();
   }, [search]);
 
-  useEffect(() => {
-    mounted = true;
-
-    return function cleanup() {
-      if(timer) {
-        mounted = false;
-        clearTimeout(timer);
-        console.log('doDefaultSearch Timer Stopped');
-      }
-    }
-  }, []);
-
   const onBack = async () => {
     navigation.goBack();
   }
@@ -97,12 +86,14 @@ export default function Search({navigation}) {
 
   const doDefaultSearch = async () => {
       setMessage('Loading...');
+      console.log('doDefaultSearch Fetch mounted: ', isMounted());
       const data = await store.vbb.nearby({
         type: 'location',
         latitude: store.location.coords.latitude,
         longitude: store.location.coords.longitude,
       }, {distance: 1000, poi: false, results: 10});
-      if (mounted) {
+      console.log('doDefaultSearch Done mounted: ', isMounted());
+      if (isMounted()) {
         setResults(data);
         setMessage(null);
       }
@@ -113,7 +104,7 @@ export default function Search({navigation}) {
     timer = setTimeout(async () => {
       setMessage('Loading...');
       const data = await store.vbb.locations(query, {addresses: false, poi: false, results: 10});
-      if (mounted) {
+      if (isMounted()) {
         setResults(data);
         setMessage(null);
       }
