@@ -28,49 +28,73 @@ const defaultStation = {
 
 export default function App() {
   const [locale, setLocale] = useState('en');
-  const [departures, setDepartures] = useState({status: 'start', mesaage: 'Loading...'});
   const [forceStation, setForceStation] = useState(null);
   const [station, setStation] = useState(null);
   const [location, setLocation] = useState(null);
+  const [appStatus, setAppStatus] = useState({status: 'start', mesaage: 'Loading...'});
 
-  const updateBoard = async () => {
-    console.log(`updateBoard called`);
-    setDepartures({ status: 'loading', message: 'Updating Location...'});
-    try {
-      let stationId = null;
+  const updateBoard = () => {
+    console.log('updateBoard');
 
-      if (forceStation == null){
-        let { status } = await Location.requestForegroundPermissionsAsync();
-        if (status !== 'granted') {
-          setDepartures({
-            status: 'error',
-            message: 'Location Error'
-          });
-          console.log('Location Error:', e);
-          return;
-        }
-        let deviceLocation = await Location.getCurrentPositionAsync({});
-        console.log(`Location Set`);
-        setLocation(deviceLocation);
-        setDepartures({ status: 'loading', message: 'Finding Stop...'});
+    if (forceStation !== null){
+      setStation(forceStation);
+    } else {
+      updateLocation();
+    }
+  }
 
-        nearby = await vbb.nearby({latitude: deviceLocation.coords.latitude, longitude: deviceLocation.coords.longitude})
-        stationId = nearby[0]?.id || defaultStation.id
-        setStation(nearby[0] || defaultStation);
-      } else {
-        stationId = forceStation.id;
-        setStation(forceStation);
-      }
+  const updateLocation = async () => {
+    console.log('updateLocation');
+    setAppStatus({ status: 'loading', message: 'Updating Location...'});
 
-      setDepartures({ status: 'loading', message: 'Finding Trips...'});
-      data = await vbb.departures(stationId, {duration: 180, linesOfStops: false, remarks: false})
+    let { status } = await Location.requestForegroundPermissionsAsync();
 
-      setDepartures({ status: 'done', data });
-    } catch (e) {
-      setDepartures({
+    if (status !== 'granted') {
+      setLocation(null);
+      setAppStatus({
         status: 'error',
+        message: 'Please allow location permision to see nearby stations'
       });
-      console.log('Departures Error:', e);
+      console.log('Location Error:', e);
+      return;
+    }
+
+    let deviceLocation = null
+    try {
+      deviceLocation = await Location.getCurrentPositionAsync({});
+    } catch (e) {
+      setLocation(null);
+      setAppStatus({
+        status: 'error',
+        message: 'Error getting location'
+      });
+      console.log('Location Error:', e);
+    }
+
+    setLocation(deviceLocation);
+  }
+
+  const updateStation = async () => {
+    console.log('updateStation');
+
+    if (forceStation !== null){
+      console.log('updateStation aborted');
+      return;
+    }
+
+    setAppStatus({ status: 'loading', message: 'Finding Stop...'});
+
+    try {
+      nearby = await vbb.nearby({latitude: location.coords.latitude, longitude: location.coords.longitude})
+      stationId = nearby[0]?.id || defaultStation.id
+      setStation(nearby[0] || defaultStation);
+    } catch(e) {
+      setStation(null);
+      setAppStatus({
+        status: 'error',
+        message: 'Error getting station'
+      });
+      console.log('Station Error:', e);
     }
   }
 
@@ -79,15 +103,22 @@ export default function App() {
     updateBoard()
   }, [forceStation]);
 
+  useEffect(() => {
+    if (location){
+      updateStation()
+    }
+  }, [location]);
+
   const scheme = useColorScheme();
 
   return (
     <StoreProvider value={{
       locale,
-      departures,
+      appStatus,
       forceStation,
       location,
-      actions: {updateBoard, setForceStation},
+      station,
+      actions: {updateBoard, setForceStation, setAppStatus},
       vbb
     }}>
     <NavigationContainer theme={scheme === 'dark' ? DarkTheme : DefaultTheme}>

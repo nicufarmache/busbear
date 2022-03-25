@@ -1,5 +1,5 @@
 import { StatusBar } from 'expo-status-bar';
-import React, { useContext, useEffect } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { StyleSheet, View, RefreshControl, ScrollView, useWindowDimensions, Text} from 'react-native';
 
 import StoreContext from '../utils/store-context';
@@ -14,6 +14,7 @@ export default function Board({navigation}) {
   const store = useContext(StoreContext);
   const {vh, vw} = getUnits(useWindowDimensions());
   const colors = getColors();
+  const [departures, setDepartures] = useState(null);
 
   const styles = StyleSheet.create({
     container: {
@@ -44,7 +45,7 @@ export default function Board({navigation}) {
     }
   });
 
-  const cards = store.departures?.data?.map((departure, index) => (
+  const cards = departures?.map((departure, index) => (
     <DepartureCard locale={store.locale} departure={departure} key={index}/>
   ));
 
@@ -56,29 +57,52 @@ export default function Board({navigation}) {
     store.actions.updateBoard();
   }
 
+  const updateDepartures = async () => {
+    console.log('updateDepartures');
+    store.actions.setAppStatus({ status: 'loading', message: 'Finding Departures...'});
+    setDepartures(null);
+
+    let data = null;
+
+    try {
+      data = await store.vbb.departures(store.station.id, {duration: 180, linesOfStops: false, remarks: false})
+    } catch(e) {
+      store.actions.setAppStatus({
+        status: 'error',
+        message: 'Error getting departures'
+      });
+      console.log('Departures Error:', e);
+    }
+
+    store.actions.setAppStatus({ status: 'done', message: ''});
+    setDepartures(data);
+  }
+
   useEffect(() => {
-    console.log(`Location Updated: ${count++} ${store.location?.coords?.latitude}`);
-  }, [store.location]);
+    if (store.station){
+      updateDepartures()
+    }
+  }, [store.station]);
 
   return (
     <View style={styles.container}>
-      {store.departures.status == 'start' &&
-        <Text style={styles.message}>{store.departures.message ?? ''}</Text>
+      {store.appStatus.status == 'start' &&
+        <Text style={styles.message}>{store.appStatus.message ?? ''}</Text>
       }
-      {store.departures.status == 'loading' &&
-        <Text style={styles.message}>{store.departures.message ?? 'Loading...'}</Text>
+      {store.appStatus.status == 'loading' &&
+        <Text style={styles.message}>{store.appStatus.message ?? 'Loading...'}</Text>
       }
-      {store.departures.status == 'error' &&
-        <Text style={styles.message}>{store.departures.message ?? 'Error'}</Text>
+      {store.appStatus.status == 'error' &&
+        <Text style={styles.message}>{store.appStatus.message ?? 'Error'}</Text>
       }
-      {store.departures.status == 'done' &&
+      {store.appStatus.status == 'done' &&
         <View style={styles.cards}>
           <ScrollView
             horizontal={false}
             snapToInterval={6 * vw}
             refreshControl={
               <RefreshControl
-                refreshing={store.departures.status == 'loading'}
+                refreshing={store.appStatus.status == 'loading'}
                 onRefresh={onRefresh}
               />
             }
