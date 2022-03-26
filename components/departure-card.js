@@ -84,7 +84,12 @@ export default function DepartureCard(props) {
     },
   };
 
-  const isTrainTrain = (dep) => (dep.line.mode == 'train' && dep.line.product !== 'suburban');
+  const isTrainTrain = (dep) => (
+    dep.line.mode == 'train'
+    && dep.line.product !== 'suburban'
+    && dep.line.product !== 'tram'
+    && dep.line.product !== 'subway'
+  );
 
   const styles = StyleSheet.create(ComposeStyle([
     baseStyles,
