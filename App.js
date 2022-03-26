@@ -26,8 +26,11 @@ const defaultStation = {
   name: 'Manteuffelstr./Köpenicker Str. (Location Error)'
 };
 
+const tickInteval = 60000;
+
 export default function App() {
   const [locale, setLocale] = useState('en');
+  const [timestamp, setTimestamp] = useState(Date.now());
   const [forceStation, setForceStation] = useState(null);
   const [station, setStation] = useState(null);
   const [location, setLocation] = useState(null);
@@ -109,11 +112,26 @@ export default function App() {
     }
   }, [location]);
 
+  useEffect(() => {
+    let timoutId = 0;
+
+    const tick = () => {
+      const milsToNextTik = tickInteval - (Date.now() % tickInteval);
+      console.log('tick milsToNextTik:', milsToNextTik);
+      timoutId = setTimeout(tick, milsToNextTik + 1000);
+      setTimestamp(Date.now());
+    }
+    tick();
+
+    return () => clearTimeout(timoutId)
+  }, []);
+
   const scheme = useColorScheme();
 
   return (
     <StoreProvider value={{
       locale,
+      timestamp,
       appStatus,
       forceStation,
       location,

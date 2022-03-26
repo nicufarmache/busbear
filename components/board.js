@@ -64,6 +64,14 @@ export default function Board({navigation}) {
     store.actions.updateBoard();
   }
 
+  const processDepartures = (deps) => {
+    const filterSeconds = -60;
+    const getSeconds = (dep) => ((new Date(dep.when)).getTime() - store.timestamp) / 1000;
+    return deps
+      .map(dep => ({ ...dep, seconds: getSeconds(dep) }))
+      .filter(dep => dep.seconds > filterSeconds);
+  }
+
   const updateDepartures = async () => {
     console.log('updateDepartures');
     store.actions.setAppStatus({ status: 'loading', message: 'Finding Departures...'});
@@ -82,14 +90,20 @@ export default function Board({navigation}) {
     }
 
     store.actions.setAppStatus({ status: 'done', message: ''});
-    setDepartures(data);
+    setDepartures(processDepartures(data));
   }
 
   useEffect(() => {
     if (store.station){
-      updateDepartures()
+      updateDepartures();
     }
   }, [store.station]);
+
+  useEffect(() => {
+    if (departures) {
+      setDepartures(processDepartures(departures))
+    }
+  }, [store.timestamp]);
 
   return (
     <View style={styles.container}>
