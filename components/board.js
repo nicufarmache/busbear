@@ -61,7 +61,11 @@ export default function Board({navigation}) {
   }
 
   const onRefresh = () => {
-    store.actions.updateBoard();
+    if(store.forceStation) {
+      updateDepartures();
+    } else {
+      store.actions.updateBoard();
+    }
   }
 
   const processDepartures = (deps) => {

@@ -141,19 +141,12 @@ export default function App() {
     }}>
     <NavigationContainer theme={scheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Stack.Navigator>
-        <Stack.Screen name="Departures" component={Board} options={{title: station?.name ?? "Departures", headerShown: true, animationEnabled: false}}/>
+        <Stack.Screen name="Departures" component={Board} options={{title: `${station?.name ?? 'Departures'}${forceStation && ' 🔒' || ''}`, headerShown: true, animationEnabled: false}}/>
         <Stack.Screen name="Search" component={Search} options={{headerShown: true, presentation: 'transparentModal'}}/>
       </Stack.Navigator>
     </NavigationContainer>
   </StoreProvider>
   );
 }
-const colors = getColors();
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.background,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+
+
