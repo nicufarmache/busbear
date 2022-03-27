@@ -3,9 +3,15 @@ export function ComposeStyle (styles) {
     .filter(style => !!style)
     .reduce((prev, current) => {
       const result = { ...prev };
-      for (const [key, value] of Object.entries(current)) {
-        result[key] = result[key] || {}
-        result[key] = {...result[key], ...value}
+      for (const [selector, rules] of Object.entries(current)) {
+        result[selector] = result[selector] || {}
+        for (const [rule, value] of Object.entries(rules)) {
+          if(Array.isArray(value) && Array.isArray(result[selector][rule])) {
+            result[selector][rule] = result[selector][rule].concat(value)
+          } else {
+            result[selector][rule] = value;
+          }
+        }
       }
       return result;
     }, {})
