@@ -114,8 +114,6 @@ export default function DepartureCard(props) {
     const scaleX = nameTargetWidth / width;
     const translateX = (nameTargetWidth - width) / 4;
 
-    console.log(`onNameLayout width: ${width}, target: ${12 * vw}, scaleX: ${scaleX}, translateX: ${translateX}`)
-
     if (!nameSizeStyle) {
       nameSizeStyle = {
         name: {
