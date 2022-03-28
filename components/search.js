@@ -86,13 +86,13 @@ export default function Search({navigation}) {
 
   const doDefaultSearch = async () => {
       setMessage('Loading...');
-      console.log('doDefaultSearch Fetch mounted: ', isMounted());
+      // console.log('doDefaultSearch Fetch mounted: ', isMounted());
       const data = await store.vbb.nearby({
         type: 'location',
         latitude: store.location.coords.latitude,
         longitude: store.location.coords.longitude,
       }, {distance: 1000, poi: false, results: 10});
-      console.log('doDefaultSearch Done mounted: ', isMounted());
+      // console.log('doDefaultSearch Done mounted: ', isMounted());
       if (isMounted()) {
         setResults(data);
         setMessage(null);

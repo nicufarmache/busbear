@@ -47,13 +47,20 @@ export default function Board({navigation}) {
 
   const uniquie = []
 
+  const onPress = (trip) => {
+    return () => {
+      console.log(trip);
+      navigation.navigate('Stops', {trip});
+    }
+  }
+
   const cards = departures?.map((departure, index) => {
     const hash = `${departure.line.name}-${departure.direction}`;
     if (!uniquie.includes(hash)) {
       uniquie.push(hash)
       departure.first = true;
     }
-    return <DepartureCard locale={store.locale} departure={departure} key={index}/>
+    return <DepartureCard onPress={onPress(departure)} locale={store.locale} departure={departure} key={index}/>
   });
 
   const onSearch = () => {

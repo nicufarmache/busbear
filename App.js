@@ -10,6 +10,7 @@ import * as Location from 'expo-location';
 
 import Board from './components/board';
 import Search from './components/search';
+import Stops from './components/stops';
 import { StoreProvider } from './utils/store-context';
 
 const Stack = createNativeStackNavigator();
@@ -25,7 +26,7 @@ const defaultStation = {
   name: 'Manteuffelstr./Köpenicker Str. (Location Error)'
 };
 
-const tickInteval = 30 * 1000;
+const tickInteval = 60 * 1000;
 
 export default function App() {
   const [locale, setLocale] = useState('en');
@@ -117,19 +118,31 @@ export default function App() {
   }, [tick]);
 
   useEffect(() => {
-    let timoutId = 0;
+    let timeoutId1 = 0;
+    let timeoutId2 = 0;
 
     const updateTick = () => {
+      const randomTime = Math.random()*40000+10000;
       const now = Date.now()
       const milsToNextTik = tickInteval - (now % tickInteval);
-      timoutId = setTimeout(updateTick, milsToNextTik + 1000);
-      const minuteChange = Math.floor(tickRef.current.now / 60000) !==  Math.floor(now / 60000);
-      console.log(`tick milsToNextTik: ${milsToNextTik}, minuteChange: ${minuteChange}, old: ${Math.floor(tickRef.current.now / 60000)}, new: ${Math.floor(now / 60000)}`);
-      setTick({minuteChange, now});
+
+      clearTimeout(timeoutId2);
+      timeoutId1 = setTimeout(updateTick, milsToNextTik + 500);
+      timeoutId2 = setTimeout(() => {
+        const now = Date.now()
+        setTick({minuteChange: false, now});
+        // console.log(`tick random - sec: ${Math.floor(now % 60000)}`);
+      }, randomTime);
+
+      // console.log(`tick minute - sec: ${Math.floor(now % 60000)}, milsToNextTik: ${milsToNextTik}, randomTime: ${randomTime}, minute tick`);
+      setTick({minuteChange: true, now});
     }
     updateTick();
 
-    return () => clearTimeout(timoutId)
+    return () => {
+      clearTimeout(timeoutId1);
+      clearTimeout(timeoutId2);
+    }
   }, []);
 
   const scheme = useColorScheme();
@@ -149,6 +162,7 @@ export default function App() {
       <Stack.Navigator>
         <Stack.Screen name="Departures" component={Board} options={{title: `${station?.name ?? 'Departures'}${forceStation && ' 🔒' || ''}`, headerShown: true, animationEnabled: false}}/>
         <Stack.Screen name="Search" component={Search} options={{headerShown: true, presentation: 'transparentModal'}}/>
+        <Stack.Screen name="Stops" component={Stops} options={{headerShown: true, presentation: 'transparentModal'}}/>
       </Stack.Navigator>
     </NavigationContainer>
   </StoreProvider>
