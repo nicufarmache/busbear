@@ -70,26 +70,30 @@ export default function Board({navigation}) {
 
   const processDepartures = (deps) => {
     const filterSeconds = -60;
-    const getSeconds = (dep) => ((new Date(dep.when)).getTime() - store.timestamp) / 1000;
+    const getSeconds = (dep) => ((new Date(dep.when)).getTime() - store.tick.now) / 1000;
     return deps
       .map(dep => ({ ...dep, seconds: getSeconds(dep) }))
       .filter(dep => dep.seconds > filterSeconds);
   }
 
-  const updateDepartures = async () => {
+  const updateDepartures = async (showMessages = true) => {
     console.log('updateDepartures');
-    store.actions.setAppStatus({ status: 'loading', message: 'Finding Departures...'});
-    setDepartures(null);
+    if(showMessages){
+      store.actions.setAppStatus({ status: 'loading', message: 'Finding Departures...'});
+      setDepartures(null);
+    }
 
     let data = null;
 
     try {
       data = await store.vbb.departures(store.station.id, {duration: 180, results: 75, linesOfStops: false, remarks: false})
     } catch(e) {
-      store.actions.setAppStatus({
-        status: 'error',
-        message: 'Error getting departures'
-      });
+      if(showMessages){
+        store.actions.setAppStatus({
+          status: 'error',
+          message: 'Error getting departures'
+        });
+       }
       console.log('Departures Error:', e);
     }
 
@@ -105,9 +109,13 @@ export default function Board({navigation}) {
 
   useEffect(() => {
     if (departures) {
-      setDepartures(processDepartures(departures))
+      if (store.tick.minuteChange) {
+        setDepartures(processDepartures(departures));
+      } else {
+        updateDepartures(false);
+      }
     }
-  }, [store.timestamp]);
+  }, [store.tick]);
 
   return (
     <View style={styles.container}>

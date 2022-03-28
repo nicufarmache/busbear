@@ -1,7 +1,7 @@
 import 'react-native-url-polyfill/auto';
 
-import React, { useState, useEffect } from 'react';
-import { StyleSheet, useColorScheme} from 'react-native';
+import React, { useState, useEffect, useRef } from 'react';
+import { useColorScheme} from 'react-native';
 import { NavigationContainer, DefaultTheme, DarkTheme } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
@@ -11,7 +11,6 @@ import * as Location from 'expo-location';
 import Board from './components/board';
 import Search from './components/search';
 import { StoreProvider } from './utils/store-context';
-import getColors from './styles/colors';
 
 const Stack = createNativeStackNavigator();
 
@@ -26,11 +25,12 @@ const defaultStation = {
   name: 'Manteuffelstr./Köpenicker Str. (Location Error)'
 };
 
-const tickInteval = 60000;
+const tickInteval = 30 * 1000;
 
 export default function App() {
   const [locale, setLocale] = useState('en');
-  const [timestamp, setTimestamp] = useState(Date.now());
+  const tickRef = useRef({now: Date.now(), minuteChange: true});
+  const [tick, setTick] = useState({now: Date.now(), minuteChange: true});
   const [forceStation, setForceStation] = useState(null);
   const [station, setStation] = useState(null);
   const [location, setLocation] = useState(null);
@@ -113,15 +113,21 @@ export default function App() {
   }, [location]);
 
   useEffect(() => {
+    tickRef.current = tick;
+  }, [tick]);
+
+  useEffect(() => {
     let timoutId = 0;
 
-    const tick = () => {
-      const milsToNextTik = tickInteval - (Date.now() % tickInteval);
-      console.log('tick milsToNextTik:', milsToNextTik);
-      timoutId = setTimeout(tick, milsToNextTik + 1000);
-      setTimestamp(Date.now());
+    const updateTick = () => {
+      const now = Date.now()
+      const milsToNextTik = tickInteval - (now % tickInteval);
+      timoutId = setTimeout(updateTick, milsToNextTik + 1000);
+      const minuteChange = Math.floor(tickRef.current.now / 60000) !==  Math.floor(now / 60000);
+      console.log(`tick milsToNextTik: ${milsToNextTik}, minuteChange: ${minuteChange}, old: ${Math.floor(tickRef.current.now / 60000)}, new: ${Math.floor(now / 60000)}`);
+      setTick({minuteChange, now});
     }
-    tick();
+    updateTick();
 
     return () => clearTimeout(timoutId)
   }, []);
@@ -131,7 +137,7 @@ export default function App() {
   return (
     <StoreProvider value={{
       locale,
-      timestamp,
+      tick,
       appStatus,
       forceStation,
       location,
