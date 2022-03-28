@@ -84,7 +84,7 @@ export default function Board({navigation}) {
     let data = null;
 
     try {
-      data = await store.vbb.departures(store.station.id, {duration: 180, linesOfStops: false, remarks: false})
+      data = await store.vbb.departures(store.station.id, {duration: 180, results: 75, linesOfStops: false, remarks: false})
     } catch(e) {
       store.actions.setAppStatus({
         status: 'error',
