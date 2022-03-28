@@ -16,10 +16,10 @@ export default function DepartureCard(props) {
     card: {
       backgroundColor: colors.cardBackground,
       borderRadius: 1 * vw,
-      width: 96 * vw,
+      width: 100 * vw,
       height: 6 * vh,
-      marginLeft: 2 * vw,
-      marginRight: 2 * vw,
+      // marginLeft: 2 * vw,
+      // marginRight: 2 * vw,
       paddingLeft: 1 * vw,
       paddingRight: 1 * vw,
       alignItems: 'center',
