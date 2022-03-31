@@ -26,7 +26,8 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#FFAD47"
       },
-      "package": "com.nicufrm.BerlinTransitBoard"
+      "package": "com.nicufrm.BerlinTransitBoard",
+      "versionCode": 2
     },
     "web": {
       "favicon": "./assets/favicon.png"
