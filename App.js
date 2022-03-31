@@ -57,7 +57,7 @@ export default function App() {
       setLocation(null);
       setAppStatus({
         status: 'error',
-        message: 'Please allow location permision to see nearby stations'
+        message: 'Please allow location permision to see nearby stop'
       });
       console.log('Location Error:', e);
       return;
