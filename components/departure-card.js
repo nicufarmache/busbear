@@ -5,6 +5,7 @@ import getColors from '../styles/colors';
 import getUnits from '../utils/screen-units';
 import { ComposeStyle } from '../utils/styles';
 import LineLogo, {HasLogo} from './line-logo';
+import TimeDisplay from './time-display';
 
 export default function DepartureCard(props) {
   const departure = props.departure;
@@ -111,18 +112,7 @@ export default function DepartureCard(props) {
         </View>
       }
       <Text numberOfLines={1} style={reactiveStyles.direction}>{departure.direction}</Text>
-        {(departure.seconds<-60) &&
-            <Text style={reactiveStyles.time}>Left</Text>
-        }
-        {(departure.seconds>=-60) && (departure.seconds<0) &&
-            <Text style={reactiveStyles.time}>Now</Text>
-        }
-        {(departure.seconds>=0) && (departure.seconds<3600) &&
-            <Text style={reactiveStyles.time}>{Math.ceil(departure.seconds/60)} m</Text>
-        }
-        {(departure.seconds>=3600) &&
-            <Text style={reactiveStyles.time}>{format(dateDep, 'HH:mm')}</Text>
-        }
+      <TimeDisplay style={reactiveStyles.time} time={dateDep} seconds={departure.seconds}/>
     </Pressable>
   );
 }

@@ -49,7 +49,6 @@ export default function Board({navigation}) {
 
   const onPress = (trip) => {
     return () => {
-      console.log(trip);
       navigation.navigate('Stops', {trip});
     }
   }

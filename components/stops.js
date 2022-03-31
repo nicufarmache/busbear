@@ -3,7 +3,7 @@ import React, { useContext, useEffect, useState } from 'react';
 import { StyleSheet, View, RefreshControl, ScrollView, useWindowDimensions, Text} from 'react-native';
 
 import StoreContext from '../utils/store-context';
-import DepartureCard from '../components/departure-card';
+import TimeDisplay from './time-display';
 import Button from '../components/button';
 import getColors from '../styles/colors';
 import getUnits from '../utils/screen-units';
@@ -84,12 +84,10 @@ export default function Stops({route, navigation}) {
     return (
     <View key={index} style={styles.card}>
       <Text style={seconds>0 ? styles.stop : styles.stopPassed}>{stopover?.stop?.name}</Text>
-      <Text style={styles.time}>{seconds>0 ? ` ${Math.floor(seconds/60)} m` : ``}</Text>
+      <TimeDisplay style={styles.time} time={stopover.departure || stopover.arrival} seconds={seconds}/>
     </View>
     );
   });
-
-  console.log('Stops: ',stops?.stopovers);
 
   const onBack = async () => {
     navigation.goBack();
@@ -121,7 +119,6 @@ export default function Stops({route, navigation}) {
     }
 
     store.actions.setAppStatus({ status: 'done', message: ''});
-    console.log('Stops: ', data);
     setStops(data);
   }
 
