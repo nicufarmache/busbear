@@ -90,13 +90,20 @@ export default function App() {
 
     try {
       nearby = await vbb.nearby({latitude: location.coords.latitude, longitude: location.coords.longitude})
-      stationId = nearby[0]?.id || defaultStation.id
-      setStation(nearby[0] || defaultStation);
+      if (nearby[0]) {
+        setStation(nearby[0]);
+      } else {
+        setAppStatus({
+          status: 'error',
+          message: 'Error finding nearby stop. This application only works for Berlin, Germany'
+        });
+      }
+
     } catch(e) {
       setStation(null);
       setAppStatus({
         status: 'error',
-        message: 'Error getting station'
+        message: 'Error finding nearby stop'
       });
       console.log('Station Error:', e);
     }
