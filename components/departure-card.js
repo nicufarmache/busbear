@@ -1,6 +1,5 @@
 import React, { useState, useLayoutEffect } from 'react';
 import { Text, View, useWindowDimensions, Pressable } from 'react-native';
-import { format } from 'date-fns';
 import getColors from '../styles/colors';
 import getUnits from '../utils/screen-units';
 import { ComposeStyle } from '../utils/styles';
@@ -18,7 +17,7 @@ export default function DepartureCard(props) {
       backgroundColor: colors.cardBackground,
       borderRadius: 1 * vw,
       width: 100 * vw,
-      height: 6 * vh,
+      height: 12 * vw,
       // marginLeft: 2 * vw,
       // marginRight: 2 * vw,
       paddingLeft: 1 * vw,
@@ -104,7 +103,7 @@ export default function DepartureCard(props) {
     <Pressable onPress={props.onPress} style={reactiveStyles.card}>
       {hasLogo &&
         <View style={reactiveStyles.logoContainer}>
-          <LineLogo name={departure.line.name} style={reactiveStyles.logoName} height={4 * vh} width={'100%'} />
+          <LineLogo name={departure.line.name} style={reactiveStyles.logoName} height={6 * vw} width={'100%'} />
         </View>
       }{!hasLogo &&
         <View style={reactiveStyles.nameContainer}>

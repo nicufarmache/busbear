@@ -1,9 +1,5 @@
-import React, { useState } from 'react';
-import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
-import { format } from 'date-fns';
-import getColors from '../styles/colors';
-import getUnits from '../utils/screen-units';
-import { ComposeStyle } from '../utils/styles';
+import React from 'react';
+import { StyleSheet, Text } from 'react-native';
 import Logos from './lines';
 
 const styles = {
@@ -65,6 +61,7 @@ const styles = {
 }
 
 export function HasLogo (name) {
+  // console.log(Logos);
   if (Logos[name]) return 'logo-svg';
   if (styles[name]) return 'logo-style';
   if (name.startsWith('IC')) return 'logo-style';
@@ -78,9 +75,15 @@ export default function LineLogo(props) {
 
   if (HasLogo(name) == 'logo-svg') {
     const LogoTag = Logos[name];
-    return(
-      <LogoTag height={props.height} width={props.width} />
-    )
+    if (typeof Logos[name] === 'string'){
+      return(
+        <img alt={name} width={props.width} height={props.height} src={Logos[name]}/>
+      )
+    } else {
+      return(
+        <LogoTag height={props.height} width={props.width} />
+      )
+    }
   } else {
     let lineStyle = styles.Default;
 

@@ -48,7 +48,7 @@ export default function Stops({route, navigation}) {
       backgroundColor: colors.cardBackground,
       borderRadius: 1 * vw,
       width: 100 * vw,
-      height: 6 * vh,
+      height: 12 * vw,
       paddingLeft: 1 * vw,
       paddingRight: 1 * vw,
       alignItems: 'center',

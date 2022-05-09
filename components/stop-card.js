@@ -24,7 +24,7 @@ export default function StopCard(props) {
       // shadowOpacity: 0.2,
       borderRadius: 1 * vw,
       width: 96 * vw,
-      height: 5 * vh,
+      height: 12 * vw,
       marginLeft: 2 * vw,
       marginRight: 2 * vw,
       paddingLeft: 1 * vw,

@@ -89,7 +89,7 @@ export default function App() {
     setAppStatus({ status: 'loading', message: 'Finding Stop...'});
 
     try {
-      nearby = await vbb.nearby({latitude: location.coords.latitude, longitude: location.coords.longitude})
+      let nearby = await vbb.nearby({latitude: location.coords.latitude, longitude: location.coords.longitude})
       if (nearby[0]) {
         setStation(nearby[0]);
       } else {
