@@ -1,6 +1,7 @@
 import { StatusBar } from 'expo-status-bar';
 import React, { useContext, useEffect, useState } from 'react';
-import { StyleSheet, View, RefreshControl, ScrollView, useWindowDimensions, Text} from 'react-native';
+import { StyleSheet, View, RefreshControl, ScrollView, useWindowDimensions, Text, Platform} from 'react-native';
+import { RefreshControl as RefreshControlWeb } from 'react-native-web-refresh-control'
 
 import StoreContext from '../utils/store-context';
 import DepartureCard from '../components/departure-card';
@@ -141,10 +142,16 @@ export default function Board({navigation}) {
             horizontal={false}
             snapToInterval={6 * vw}
             refreshControl={
-              <RefreshControl
+              Platform.OS === 'web' ? (
+                <RefreshControlWeb
                 refreshing={store.appStatus.status == 'loading'}
                 onRefresh={onRefresh}
               />
+              ):(
+              <RefreshControl
+                refreshing={store.appStatus.status == 'loading'}
+                onRefresh={onRefresh}
+              />)
             }
             >{cards?.length ? cards : [ <Text style={styles.message} key="0">No trips</Text> ]}</ScrollView>
         </View>
