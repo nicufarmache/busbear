@@ -38,7 +38,8 @@ export default function Stops({route, navigation}) {
       alignItems: 'center',
     },
     buttons: {
-      flex: 0,
+      flexGrow: 0,
+      flexShrink: 0,
       flexDirection: 'row',
       width: '100%',
       padding: 3 * vw,

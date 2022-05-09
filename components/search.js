@@ -1,6 +1,6 @@
 import { StatusBar } from 'expo-status-bar';
 import React, { useState, useContext, useEffect } from 'react';
-import { StyleSheet, View, useWindowDimensions, RefreshControl, ScrollView, Text} from 'react-native';
+import { StyleSheet, View, useWindowDimensions, Platform, ScrollView, Text} from 'react-native';
 import { SearchBar } from 'react-native-elements';
 
 import StoreContext from '../utils/store-context';
@@ -31,9 +31,19 @@ export default function Search({navigation}) {
       width: '100%',
     },
     search: {
-      flex: 0,
+      flexGrow: 0,
+      flexShrink: 0,
       width: '100%',
       backgroundColor: colors.background,
+    },
+    searchInput : {
+      ...Platform.select({
+        ios: {},
+        android: {},
+        default: {
+          outlineStyle: 'none',
+        }
+      })
     },
     message: {
       flex: -1,
@@ -43,17 +53,19 @@ export default function Search({navigation}) {
       fontSize: 30,
     },
     results: {
-      flex: 1,
+      flexGrow: 1,
+      flexShrink: 1,
       width: '100%',
       alignItems: 'center',
     },
     buttons: {
-      flex: 0,
+      flexGrow: 0,
+      flexShrink: 0,
       flexDirection: 'row',
       width: '100%',
       padding: 3 * vw,
       justifyContent: 'space-evenly',
-    }
+    },
   });
 
   const updateSearch = (search) => {
@@ -119,6 +131,7 @@ export default function Search({navigation}) {
     <View style={styles.container}>
       <SearchBar
         containerStyle={styles.search}
+        inputStyle={styles.searchInput}
         placeholder="Type Here..."
         onChangeText={updateSearch}
         value={search}

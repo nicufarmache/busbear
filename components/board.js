@@ -37,7 +37,8 @@ export default function Board({navigation}) {
       alignItems: 'center',
     },
     buttons: {
-      flex: 0,
+      flexShrink: 0,
+      flexGrow: 0,
       flexDirection: 'row',
       width: '100%',
       padding: 3 * vw,
