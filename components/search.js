@@ -34,9 +34,15 @@ export default function Search({navigation}) {
       flexGrow: 0,
       flexShrink: 0,
       width: '100%',
+      borderBottomWidth: 0,
+      borderTopWidth: 0,
       backgroundColor: colors.background,
     },
+    searchInputContainer: {
+      backgroundColor: colors.cardBackground,
+    },
     searchInput : {
+      color: colors.text,
       ...Platform.select({
         ios: {},
         android: {},
@@ -131,7 +137,9 @@ export default function Search({navigation}) {
     <View style={styles.container}>
       <SearchBar
         containerStyle={styles.search}
+        inputContainerStyle={styles.searchInputContainer}
         inputStyle={styles.searchInput}
+        placeholderTextColor={colors.hint}
         placeholder="Type Here..."
         onChangeText={updateSearch}
         value={search}
