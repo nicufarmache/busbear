@@ -77,7 +77,7 @@ export default function LineLogo(props) {
     const LogoTag = Logos[name];
     if (typeof Logos[name] === 'string'){
       return(
-        <img alt={name} width={props.width} height={props.height} src={Logos[name]}/>
+        <img alt={name} height={props.height} src={Logos[name]}/>
       )
     } else {
       return(
