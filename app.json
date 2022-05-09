@@ -2,7 +2,7 @@
   "expo": {
     "name": "BerlinTransitBoard",
     "slug": "BerlinTransitBoard",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "orientation": "portrait",
     "icon": "./assets/web_hi_res_512.png",
     "userInterfaceStyle": "automatic",
@@ -27,7 +27,7 @@
         "backgroundColor": "#FFAD47"
       },
       "package": "com.nicufrm.BerlinTransitBoard",
-      "versionCode": 3
+      "versionCode": 4
     },
     "web": {
       "favicon": "./assets/favicon.png"
