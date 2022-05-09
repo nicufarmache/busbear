@@ -59,7 +59,7 @@ export default function App() {
         status: 'error',
         message: 'Please allow location permision to see nearby stop'
       });
-      console.log('Location Error:', e);
+      console.log('Location Foreground Permissions:', status);
       return;
     }
 
