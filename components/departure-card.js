@@ -1,4 +1,4 @@
-import React, { useState, useLayoutEffect } from 'react';
+import React, { useState, useLayoutEffect, useEffect } from 'react';
 import { Text, View, useWindowDimensions, Pressable } from 'react-native';
 import getColors from '../styles/colors';
 import getUnits from '../utils/screen-units';
@@ -79,7 +79,7 @@ export default function DepartureCard(props) {
 
   const hasLogo = HasLogo(departure.line.name)
 
-  const isTrainTrain = (dep) => (
+  const isRealTrain = (dep) => (
     dep.line.mode == 'train'
     && dep.line.product !== 'suburban'
     && dep.line.product !== 'tram'
@@ -88,12 +88,11 @@ export default function DepartureCard(props) {
 
   const makeStyles = () => ComposeStyle([
       baseStyles,
-      isTrainTrain(departure) && trainStyles,
-      !isTrainTrain(departure) && departure.first && firstStyles,
+      isRealTrain(departure) && trainStyles,
+      !isRealTrain(departure) && departure.first && firstStyles,
   ])
 
   const [reactiveStyles, setReactiveStyles] = useState(makeStyles());
-
 
   useLayoutEffect(() => {
     setReactiveStyles(makeStyles());

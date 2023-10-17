@@ -15,7 +15,7 @@ import { StoreProvider } from './utils/store-context';
 
 const Stack = createNativeStackNavigator();
 
-const apiEndpoint = 'https://v5-vbb.nicu.ro';
+const apiEndpoint = 'https://v6-vbb.nicu.ro';
 
 const vbb = Vbb(apiEndpoint, {
   userAgent: 'berlin-bus-display-dev',
@@ -72,6 +72,7 @@ export default function App() {
       console.log('getCurrentPositionAsync - error:', e,' retries:', retries);
       if (retries > 0) {
         updateLocation(retries - 1);
+        return;
       }
       setLocation(null);
       setAppStatus({
