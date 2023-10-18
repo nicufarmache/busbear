@@ -47,22 +47,11 @@ export default function Board({navigation}) {
     }
   });
 
-  const uniquie = []
-
   const onPress = (trip) => {
     return () => {
       navigation.navigate('Stops', {trip});
     }
   }
-
-  const cards = departures?.map((departure, index) => {
-    const hash = `${departure.line.name}-${departure.direction}`;
-    if (!uniquie.includes(hash)) {
-      uniquie.push(hash)
-      departure.first = true;
-    }
-    return <DepartureCard onPress={onPress(departure)} locale={store.locale} departure={departure} key={index}/>
-  });
 
   const onSearch = () => {
     navigation.navigate('Search');
@@ -79,9 +68,18 @@ export default function Board({navigation}) {
   const processDepartures = (deps) => {
     const filterSeconds = -60;
     const getSeconds = (dep) => ((new Date(dep.when)).getTime() - store.tick.now) / 1000;
+    const uniquie = [];
     return deps
       .map(dep => ({ ...dep, seconds: getSeconds(dep) }))
-      .filter(dep => dep.seconds > filterSeconds);
+      .filter(dep => dep.seconds > filterSeconds)
+      .map((dep) => {
+        const hash = `${dep.line.name}-${dep.direction}`;
+        if (!uniquie.includes(hash)) {
+          uniquie.push(hash)
+          return {...dep, first: true};
+        }
+        return {...dep, first: false};
+      })
   }
 
   const updateDepartures = async (showMessages = true) => {
@@ -106,7 +104,27 @@ export default function Board({navigation}) {
     }
 
     store.actions.setAppStatus({ status: 'done', message: ''});
-    setDepartures(processDepartures(data));
+    // getLastUpdate();
+    setDepartures(processDepartures(data?.departures ?? []));
+  }
+
+  const getLastUpdate = () => {
+    departures?.forEach((dep, index) => {
+      if (dep.first) {
+        console.log('get trip', dep.tripId, dep.line.name);
+        store.vbb.trip(dep.tripId, dep.line.name, { stopovers: false, remarks: false }).then((trip) => {
+          console.log('got trip.realtimeDataUpdatedAt', trip.realtimeDataUpdatedAt);
+          if (trip.realtimeDataUpdatedAt) {
+            const seconds = Math.round(((new Date).getTime() - trip.realtimeDataUpdatedAt*1000) / 1000);
+            console.log('seconds', seconds);
+
+            const newDepartures = [...departures];
+            newDepartures[index].realtimeDataUpdatedAt = trip.realtimeDataUpdatedAt;
+            setDepartures(newDepartures);
+          }
+        });
+      }
+    });
   }
 
   useEffect(() => {
@@ -124,6 +142,10 @@ export default function Board({navigation}) {
       }
     }
   }, [store.tick]);
+
+  const cards = departures?.map((departure, index) => {
+    return <DepartureCard onPress={onPress(departure)} locale={store.locale} departure={departure} key={index}/>
+  });
 
   return (
     <View style={styles.container}>
@@ -158,6 +180,7 @@ export default function Board({navigation}) {
       }
       <View style={styles.buttons}>
         <Button title="Search" onPress={onSearch}/>
+        <Button title="Refresh" onPress={onRefresh}/>
       </View>
       <StatusBar  style="auto"/>
     </View>

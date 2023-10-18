@@ -120,7 +120,7 @@ export default function Stops({route, navigation}) {
     }
 
     store.actions.setAppStatus({ status: 'done', message: ''});
-    setStops(data);
+    setStops(data.trip);
   }
 
   useEffect(() => {

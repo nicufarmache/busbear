@@ -15,7 +15,7 @@ import { StoreProvider } from './utils/store-context';
 
 const Stack = createNativeStackNavigator();
 
-const apiEndpoint = 'https://v5-vbb.nicu.ro';
+const apiEndpoint = 'https://v6-vbb.nicu.ro';
 
 const vbb = Vbb(apiEndpoint, {
   userAgent: 'berlin-bus-display-dev',
@@ -47,7 +47,7 @@ export default function App() {
     }
   }
 
-  const updateLocation = async () => {
+  const updateLocation = async (retries = 5) => {
     console.log('updateLocation');
     setAppStatus({ status: 'loading', message: 'Updating Location...'});
 
@@ -65,16 +65,24 @@ export default function App() {
 
     let deviceLocation = null
     try {
-      deviceLocation = await Location.getCurrentPositionAsync({});
+      console.log('getCurrentPositionAsync');
+      const timeout = new Promise((resolve, reject) => setTimeout(() => reject('timeout'), 1000));
+      deviceLocation = await Promise.race([ Location.getCurrentPositionAsync({}), timeout ]);
     } catch (e) {
+      console.log('getCurrentPositionAsync - error:', e,' retries:', retries);
+      if (retries > 0) {
+        updateLocation(retries - 1);
+        return;
+      }
       setLocation(null);
       setAppStatus({
         status: 'error',
         message: 'Error getting location'
       });
       console.log('Location Error:', e);
+      return;
     }
-
+    console.log('getCurrentPositionAsync - done');
     setLocation(deviceLocation);
   }
 
