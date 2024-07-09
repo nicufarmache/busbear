@@ -31,6 +31,7 @@ export default function Board({navigation}) {
       color: colors.hint,
       padding: 20 * vw,
       fontSize: 30,
+      textAlign: 'center',
     },
     cards: {
       flex: -1,
@@ -97,7 +98,7 @@ export default function Board({navigation}) {
       if(showMessages){
         store.actions.setAppStatus({
           status: 'error',
-          message: 'Error getting departures'
+          message: 'Error getting departures. Please try again.'
         });
        }
       console.log('Departures Error:', e);

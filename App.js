@@ -5,10 +5,14 @@ import { useColorScheme} from 'react-native';
 import { NavigationContainer, DefaultTheme, DarkTheme } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
+// import '@tamagui/core/reset.css'
+import { TamaguiProvider } from 'tamagui'
+import config from './tamagui.config'
+
 import Vbb from 'hafas-rest-api-client';
 import * as Location from 'expo-location';
 
-import Board from './components/board';
+import Board from './components/new-board';
 import Search from './components/search';
 import Stops from './components/stops';
 import { StoreProvider } from './utils/store-context';
@@ -163,24 +167,26 @@ export default function App() {
   const scheme = useColorScheme();
 
   return (
-    <StoreProvider value={{
-      locale,
-      tick,
-      appStatus,
-      forceStation,
-      location,
-      station,
-      actions: {updateBoard, setForceStation, setAppStatus},
-      vbb
-    }}>
-    <NavigationContainer theme={scheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack.Navigator>
-        <Stack.Screen name="Departures" component={Board} options={{title: `${station?.name ?? 'Departures'}${forceStation && ' 🔒' || ''}`, headerShown: true, animationEnabled: false}}/>
-        <Stack.Screen name="Search" component={Search} options={{headerShown: true, presentation: 'transparentModal'}}/>
-        <Stack.Screen name="Stops" component={Stops} options={{headerShown: true, presentation: 'transparentModal'}}/>
-      </Stack.Navigator>
-    </NavigationContainer>
-  </StoreProvider>
+    <TamaguiProvider config={config}>
+      <StoreProvider value={{
+        locale,
+        tick,
+        appStatus,
+        forceStation,
+        location,
+        station,
+        actions: {updateBoard, setForceStation, setAppStatus},
+        vbb
+      }}>
+      <NavigationContainer theme={scheme === 'dark' ? DarkTheme : DefaultTheme}>
+        <Stack.Navigator>
+          <Stack.Screen name="Departures" component={Board} options={{title: `${station?.name ?? 'Departures'}${forceStation && ' 🔒' || ''}`, headerShown: true, animationEnabled: false}}/>
+          <Stack.Screen name="Search" component={Search} options={{headerShown: true, presentation: 'transparentModal'}}/>
+          <Stack.Screen name="Stops" component={Stops} options={{headerShown: true, presentation: 'transparentModal'}}/>
+        </Stack.Navigator>
+      </NavigationContainer>
+    </StoreProvider>
+  </TamaguiProvider>
   );
 }
 
