@@ -65,7 +65,7 @@ export default function StopScreen() {
 
   const lineList = useMemo(() => {
     const unique: string[] = [];
-    return processedDepartures
+    const result = processedDepartures
     ?.reduce((acc, trip) => {
       const { name } = trip.line;
       if (!unique.includes(name)) {
@@ -79,14 +79,18 @@ export default function StopScreen() {
       }
       return acc;
     }, [] as any[])
-    ?? [] 
+    ?? []
+    result.sort((a,b) => a.name.localeCompare(b.name));
+    return result;
   },[processedDepartures]);
 
   const filteredDepartures = useMemo(() => 
-    processedDepartures?.filter(trip => selected.length === 0 || selected.includes(trip.line.name))
+    processedDepartures
+      ?.filter(trip => selected.length === 0 || selected.includes(trip.line.name))
   , [processedDepartures, selected])
 
   const firstSmallCardIndex = useMemo(() => filteredDepartures?.findIndex(trip => !trip.isFirst), [filteredDepartures])
+  const showMaxItems = useMemo(() => Math.max((firstSmallCardIndex ?? 0) + 10, 40), [firstSmallCardIndex])
 
   useEffect(() => {
     console.log("Selected changed:", selected);
@@ -104,19 +108,23 @@ export default function StopScreen() {
           <FilterBar elements={lineList} onChange={(selected) => setSelected(selected)} /> }
         { isError && <Card className='flex-column gap-4'>
           <Text className='color-primary'>Error: {error.message}</Text></Card> }
-        { isSuccess && filteredDepartures?.map((trip, index) => <TripCard
-          key={`${index}`}
-          type={trip.isFirst ? 'large' : 'small'}
-          hasMargin={index === firstSmallCardIndex}
-          name={trip.line.name}
-          direction={trip.direction}
-          product={trip.line.product}
-          color={getColor(trip.line).toUpperCase()}
-          cancelled={trip.cancelled === true}
-          time={[trip.when, ...trip.extraTimes ?? []]}
-        />)}
+        { isSuccess && filteredDepartures
+            ?.slice(0, showMaxItems)
+            ?.map((trip, index) => 
+            <TripCard
+              key={`${index}`}
+              type={trip.isFirst ? 'large' : 'small'}
+              hasMargin={index === firstSmallCardIndex}
+              name={trip.line.name}
+              direction={trip.direction}
+              product={trip.line.product}
+              color={getColor(trip.line).toUpperCase()}
+              cancelled={trip.cancelled === true}
+              time={[trip.when, ...trip.extraTimes ?? []]}
+            />)
+        }
       </ScrollView>
-      <Button onPress={onRefetchPress} className="p-4 mr-auto">
+      <Button onPress={onRefetchPress} className="bg-muted p-4 mr-auto">
         <Text className='color-primary'>Refetch</Text>
       </Button>
     </AppView>

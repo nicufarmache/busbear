@@ -45,7 +45,6 @@ export default function FindClosestScreen() {
       </Card>
       {location.isSuccess && stops.isSuccess && stops.data?.[0] && (   
         <Redirect href={`/stop/${stops.data[0].id}`} />
-        // <Redirect href={`/stop/900100003`} />
       )}
       {/* { location.isSuccess && stops.isSuccess && stops.data?.[0] && <Link className='color-primary' href={`/stop/${stops.data[0].id}`}>Show departures</Link> } */}
     </AppView>

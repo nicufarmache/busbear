@@ -110,8 +110,8 @@ export async function fetchStop(params: { id: string }): Promise<Stop> {
   return fetchData(`stops/${params.id}`, {});
 }
 
-export async function fetchDepartures(params: { stopId: string, results: string }): Promise<Departures> {
-  const data = await fetchData(`stops/${params.stopId}/departures`, { duration: '180', linesOfStops: 'false', remarks: 'false', results: params.results });
+export async function fetchDepartures(params: { stopId: string, results: string, duration: string }): Promise<Departures> {
+  const data = await fetchData(`stops/${params.stopId}/departures`, { duration: params.duration, linesOfStops: 'false', remarks: 'false', results: params.results });
   if (!data?.departures) {
     console.log('fetchDepartures: Unexpected response from fetchData')
     throw new Error('Unexpected response from fetchData');

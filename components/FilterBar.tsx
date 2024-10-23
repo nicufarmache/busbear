@@ -46,8 +46,9 @@ export function FilterBar( { elements, onChange }: { elements: FilterElement[], 
     <View className='flex flex-row gap-2 flex-wrap mb-4'>
       { elements.map(element => 
         <Button 
+          key={element.name}
           style={vars({ '--filter-bar-color': element.color ?? '#770000'})} 
-          className={`bg-[--filter-bar-color] border border-1 px-4 ${ifSelected(element.name, '', 'opacity-50')}`}
+          className={`bg-[--filter-bar-color] border border-1 px-4 ${ifSelected(element.name, '', 'opacity-25')}`}
           onPress={() => onElementPress(element)}
         >
           <Text className='color-primary'>{ element.name }</Text>
