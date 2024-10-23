@@ -1,60 +1,73 @@
 {
   "expo": {
-    "name": "BerlinTransitBoard",
+    "name": "Berlin Transit Board",
     "slug": "BerlinTransitBoard",
-    "version": "1.0.9",
+    "version": "2.0.0",
     "orientation": "portrait",
-    "icon": "./assets/web_hi_res_512.png",
+    "icon": "./assets/images/icon.png",
+    "scheme": "berlintransitboard",
     "userInterfaceStyle": "automatic",
-    "splash": {
-      "image": "./assets/splash.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#FFAD47"
-    },
-    "updates": {
-      "fallbackToCacheTimeout": 0,
-      "url": "https://u.expo.dev/f653a490-0e0d-472a-aae0-47916c08d9c2"
-    },
-    "assetBundlePatterns": [
-      "**/*"
-    ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "splash": {
+        "image": "./assets/images/splash.png",
+        "resizeMode": "contain",
+        "backgroundColor": "#FFAD47",
+        "dark": {
+          "image": "./assets/images/splash-bg.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#000000"
+        }
+      },
     },
     "android": {
-      "softwareKeyboardLayoutMode": "pan",
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
+        "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#FFAD47"
       },
-      "package": "com.nicufrm.BerlinTransitBoard",
-      "versionCode": 9
+      "splash": {
+        "image": "./assets/images/splash.png",
+        "resizeMode": "native",
+        "backgroundColor": "#FFAD47",
+        "dark": {
+          "image": "./assets/images/splash-bg.png",
+          "resizeMode": "native",
+          "backgroundColor": "#000000"
+        }
+      },
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_LOCATION"
+      ],
+      "package": "com.nicufrm.BerlinTransitBoard"
     },
     "web": {
-      "favicon": "./assets/favicon.png"
-    },
-    "extra": {
-      "eas": {
-        "projectId": "f653a490-0e0d-472a-aae0-47916c08d9c2"
-      }
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
     },
     "runtimeVersion": {
       "policy": "appVersion"
     },
     "plugins": [
+      "expo-router",
       [
-        "expo-build-properties",
+        "expo-location",
         {
-          "android": {
-            "compileSdkVersion": 34,
-            "targetSdkVersion": 34,
-            "buildToolsVersion": "34.0.0"
-          },
-          "ios": {
-            "deploymentTarget": "13.4"
-          }
+          "locationWhenInUsePermission": "Allow $(PRODUCT_NAME) to use your location.",
+          "isAndroidForegroundServiceEnabled": true
         }
       ]
-    ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "f653a490-0e0d-472a-aae0-47916c08d9c2"
+      }
+    }
   }
 }

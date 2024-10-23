@@ -1,6 +1,7 @@
 {
   "cli": {
-    "version": ">= 0.48.2"
+    "version": ">= 0.48.2",
+    "appVersionSource": "remote"
   },
   "build": {
     "development": {
@@ -13,7 +14,9 @@
         "buildType": "apk"
       }
     },
-    "production": {}
+    "production": {
+      "autoIncrement": true
+    }
   },
   "submit": {
     "production": {}

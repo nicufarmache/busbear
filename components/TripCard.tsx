@@ -1,0 +1,54 @@
+import { View, Text } from "react-native";
+import { Card } from "./basic/Card"
+import { vars } from 'nativewind';
+import { formatTime } from "@/lib/time";
+
+type CardProps = {
+  type?: 'small' | 'large',
+  hasMargin?: boolean,
+  color?: string,
+  product?: string,
+  name?: string,
+  direction?: string,
+  cancelled: boolean,
+  time?: string[],
+}
+
+export function TripCard ({
+  type = 'small',
+  hasMargin = false,
+  color = '#770000',
+  product = 'bus',
+  name = '?',
+  direction = '?',
+  cancelled = false,
+  time = ['?'],
+}: CardProps) {
+
+  const ifLarge = (large: string, small?:string) => (type === 'large' ? large: small ?? '');
+
+  return (
+    <View style={vars({ 
+      '--trip-card-color': color,
+    })} >
+      <Card className={`bg-muted overflow-hidden relative text-white pr-2 flex-row gap-2 justify-center items-center ${ifLarge('h-20', 'h-10')} ${hasMargin ? 'mt-8' : ''}`}>
+        <View className={`h-full ${ifLarge('min-w-26', 'min-w-16')} min-w-28 shrink-0 px-2 flex justify-center items-center bg-[--trip-card-color]`}>
+          <Text className={`text-white ${ifLarge('text-5xl android:pt-2', 'text-2xl')} font-bold`}>{name}</Text>
+        </View>
+        <View className={`flex-grow ${ifLarge('px-1')} flex justify-center basis-0 shrink-1 min-w-0 overflow-hidden`}>
+          <Text className={`text-white ${ifLarge('text-2xl line-clamp-2', 'text-lg line-clamp-1')} font-normal`}>{direction}</Text>
+        </View>
+        <View className={`shrink-0 flex flex-col items-end pl-2 ${ifLarge('pb-4')}`}>
+          <Text className={`text-white ${ifLarge('text-3xl', 'text-2xl')} font-bold ${cancelled ? 'line-through' : ''}`}>{formatTime(time[0])}</Text>
+        </View>      
+        <View className="absolute bottom-2 right-2 flex-row gap-2">
+          {time
+            .slice(1, 4)
+            .map((time) => formatTime(time, false))
+            .filter(time => time)
+            .map((time, index) => <Text key={index} className={`text-white text-s font-bold opacity-50`}>{time}</Text>)}
+        </View>
+      </Card>
+    </View>
+  )
+}
