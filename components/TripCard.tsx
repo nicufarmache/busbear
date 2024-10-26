@@ -32,7 +32,7 @@ export function TripCard ({
       '--trip-card-color': color,
     })} >
       <Card className={`bg-muted overflow-hidden relative text-white pr-2 flex-row gap-2 justify-center items-center ${ifLarge('h-20', 'h-10')} ${hasMargin ? 'mt-8' : ''}`}>
-        <View className={`h-full ${ifLarge('min-w-26', 'min-w-16')} min-w-28 shrink-0 px-2 flex justify-center items-center bg-[--trip-card-color]`}>
+        <View className={`h-full ${ifLarge('min-w-28', 'min-w-16')} shrink-0 px-2 flex justify-center items-center bg-[--trip-card-color]`}>
           <Text className={`text-white ${ifLarge('text-5xl android:pt-2', 'text-2xl')} font-bold`}>{name}</Text>
         </View>
         <View className={`flex-grow ${ifLarge('px-1')} flex justify-center basis-0 shrink-1 min-w-0 overflow-hidden`}>

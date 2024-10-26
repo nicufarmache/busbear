@@ -1,3 +1,4 @@
+import { useEffect, useMemo, useState } from 'react';
 import { ScrollView, Text } from 'react-native';
 import { useDepartures } from '@/hooks/useDepartures';
 import { useStop } from '@/hooks/useStop';
@@ -7,10 +8,11 @@ import { AppView } from '@/components/AppView';
 import { Card } from '@/components/basic/Card';
 import { Button } from '@/components/basic/Button';
 import { TripCard } from '@/components/TripCard';
+import { FilterBar } from '@/components/FilterBar';
 import type { Departure } from '@/lib/api';
 import { getColor } from '@/lib/colors';
-import { useEffect, useMemo, useState } from 'react';
-import { FilterBar } from '@/components/FilterBar';
+import { unique } from '@/lib/unique';
+import { sortBy } from '@/lib/sort';
 
 export default function StopScreen() {
   const [selected, setSelected] = useState<string[]>([]);
@@ -64,24 +66,16 @@ export default function StopScreen() {
   }, [data]);
 
   const lineList = useMemo(() => {
-    const unique: string[] = [];
-    const result = processedDepartures
-    ?.reduce((acc, trip) => {
-      const { name } = trip.line;
-      if (!unique.includes(name)) {
-        unique.push(name);
-        acc.push({ 
-          name,
-          label: name,
-          color: getColor(trip.line)
-        })
-        return acc;
-      }
-      return acc;
-    }, [] as any[])
-    ?? []
-    result.sort((a,b) => a.name.localeCompare(b.name));
-    return result;
+
+    const groupedByName = unique(processedDepartures ?? [], trip => trip.line.name);
+    groupedByName.sort(sortBy([trip => trip.line.name, trip => trip.line.product]));
+    return groupedByName.map(trip => ({
+      name: trip.line.name,
+      label: trip.line.name,
+      color: getColor(trip.line),
+      hidden: /(IC|ICE|EC)\.*/.test(trip.line.name),
+      type: trip.line.product,
+    }));
   },[processedDepartures]);
 
   const filteredDepartures = useMemo(() => 
@@ -125,7 +119,7 @@ export default function StopScreen() {
         }
       </ScrollView>
       <Button onPress={onRefetchPress} className="bg-muted p-4 mr-auto">
-        <Text className='color-primary'>Refetch</Text>
+        <Text className='color-primary'>Refresh Location</Text>
       </Button>
     </AppView>
   );
