@@ -1,25 +1,31 @@
 import { Text, View } from "react-native";
 import { useLocation } from "@/hooks/useLocation";
+import { useStop } from "@/hooks/useStop";
 import { useStops } from "@/hooks/useStops";
+import { useDepartures } from "@/hooks/useDepartures";
 import { Redirect, Link } from "expo-router";
 import { AppView } from "@/components/AppView";
 import { Card } from "@/components/basic/Card";
 
 export default function FindClosestScreen() {
   const location = useLocation();
+  const stopsEnabled = !!(
+    (location?.isSuccess ?? false) &&
+    location?.data?.latitude &&
+    location?.data?.longitude
+  )
   const stops = useStops({
     location: location?.data,
     results: 1,
-    enabled: !!(
-      (location?.isSuccess ?? false) &&
-      location?.data?.latitude &&
-      location?.data?.longitude
-    ),
+    enabled: stopsEnabled,
   });
+  const departuresEnabled = !!(stopsEnabled && stops.data?.[0]?.id);
+  const stop = useStop({ id: stops.data?.[0]?.id ?? '', enabled: departuresEnabled });
+  const departures = useDepartures({ stopId: stops.data?.[0]?.id, enabled: departuresEnabled })
 
   return (
     <AppView>
-      <Card className="flex-column gap-4">
+      <Card className="bg-muted p-4 flex-column gap-4">
         <Text className="color-primary text-xl">Location</Text>
         {location.isPending && (
           <Text className="color-primary">Loading...</Text>
@@ -33,17 +39,27 @@ export default function FindClosestScreen() {
           </Text>
         )}
       </Card>
-      <Card className="flex-column gap-4">
+      <Card className="bg-muted p-4 flex-column gap-4">
         <Text className="color-primary text-xl">Stop</Text>
         {stops.isPending && <Text className="color-primary">Loading...</Text>}
         {stops.error && (
           <Text className="color-primary">Error: {stops.error.message}</Text>
         )}
         {stops.isSuccess && (
-          <Text className="color-primary">Stop: {stops.data?.[0]?.name}</Text>
+          <Text className="color-primary">Stop: {stop.data?.name ? stop.data?.name : stops.data?.[0]?.name}</Text>
         )}
       </Card>
-      {location.isSuccess && stops.isSuccess && stops.data?.[0] && (   
+      <Card className="bg-muted p-4 flex-column gap-4">
+        <Text className="color-primary text-xl">Departures</Text>
+        {departures.isPending && <Text className="color-primary">Loading...</Text>}
+        {departures.error && (
+          <Text className="color-primary">Error: {departures.error.message}</Text>
+        )}
+        {departures.isSuccess && (
+          <Text className="color-primary">Departures: {departures.data?.departures?.length}</Text>
+        )}
+      </Card>
+      {location.isSuccess && stops.isSuccess && departures.isSuccess && (   
         <Redirect href={`/stop/${stops.data[0].id}`} />
       )}
       {/* { location.isSuccess && stops.isSuccess && stops.data?.[0] && <Link className='color-primary' href={`/stop/${stops.data[0].id}`}>Show departures</Link> } */}
