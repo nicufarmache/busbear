@@ -49,45 +49,9 @@ export default function FindClosestScreen() {
         <Text className='color-primary'>Retry</Text>
       </Button>
       </View>
-{/* 
-      <Card className="bg-muted p-4 flex-column gap-4">
-        <Text className="color-primary text-xl">Location</Text>
-        {location.isPending && (
-          <Text className="color-primary">Loading...</Text>
-        )}
-        {location.error && (
-          <Text className="color-primary">Error: {location.error.message}</Text>
-        )}
-        {location.isSuccess && (
-          <Text className="color-primary">
-            Location: {location.data.longitude} {location.data.latitude}
-          </Text>
-        )}
-      </Card>
-      <Card className="bg-muted p-4 flex-column gap-4">
-        <Text className="color-primary text-xl">Stop</Text>
-        {stops.isPending && <Text className="color-primary">Loading...</Text>}
-        {stops.error && (
-          <Text className="color-primary">Error: {stops.error.message}</Text>
-        )}
-        {stops.isSuccess && (
-          <Text className="color-primary">Stop: {stop.data?.name ? stop.data?.name : stops.data?.[0]?.name}</Text>
-        )}
-      </Card>
-      <Card className="bg-muted p-4 flex-column gap-4">
-        <Text className="color-primary text-xl">Departures</Text>
-        {departures.isPending && <Text className="color-primary">Loading...</Text>}
-        {departures.error && (
-          <Text className="color-primary">Error: {departures.error.message}</Text>
-        )}
-        {departures.isSuccess && (
-          <Text className="color-primary">Departures: {departures.data?.departures?.length}</Text>
-        )}
-      </Card> */}
-      {location.isSuccess && stops.isSuccess && departures.isSuccess && (   
+      {/* {location.isSuccess && stops.isSuccess && departures.isSuccess && (   
         <Redirect href={`/stop/${stops.data[0].id}`} />
-      )}
-      {/* { location.isSuccess && stops.isSuccess && stops.data?.[0] && <Link className='color-primary' href={`/stop/${stops.data[0].id}`}>Show departures</Link> } */}
+      )} */}
     </AppView>
   );
 }
