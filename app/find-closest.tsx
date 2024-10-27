@@ -49,9 +49,9 @@ export default function FindClosestScreen() {
         <Text className='color-primary'>Retry</Text>
       </Button>
       </View>
-      {/* {location.isSuccess && stops.isSuccess && departures.isSuccess && (   
+      {location.isSuccess && stops.isSuccess && departures.isSuccess && (   
         <Redirect href={`/stop/${stops.data[0].id}`} />
-      )} */}
+      )}
     </AppView>
   );
 }
