@@ -2,8 +2,8 @@ import { View, Text } from "react-native";
 import { vars } from 'nativewind';
 
 function Element(props: { label: string, isFirst?:boolean, on?: boolean, loaded?: number }) {
-  const circle = 'border border-muted border-8 w-8 h-8 rounded-full';
-  const line = 'border border-muted border-4 w-0 rounded-full';
+  const circle = 'border border-8 w-8 h-8 rounded-full';
+  const line = 'border border-4 w-0 rounded-full';
   const lineMinBottom = 20;
   const lineMaxHeight = 96;
   const lineMinHeight = 9;
@@ -18,10 +18,10 @@ function Element(props: { label: string, isFirst?:boolean, on?: boolean, loaded?
     })}>
       <View className={`flex flex-col w-8 h-8 gap-4 justify-center items-center`}>
         { !props.isFirst && 
-          <View className={`absolute bottom-[20px] ${line} h-[--stop-element-max-height]`}></View> }
+          <View className={`${line} absolute bottom-[20px] h-[--stop-element-max-height] border-muted`}></View> }
         { !props.isFirst && (lineHeight > lineMinHeight) && 
-          <View className={`absolute bottom-[--stop-element-bottom] ${line} h-[--stop-element-height] bg-green-400 border-green-400  `}></View> }
-        <View className={`absolute inset-0 z-50 ${circle} ${props.on ? ' border-green-400' : ''} `}></View>
+          <View className={`${line} absolute bottom-[--stop-element-bottom] h-[--stop-element-height] bg-green-400 border-green-400  `}></View> }
+        <View className={`absolute inset-0 z-50 ${circle} ${props.on ? ' border-green-400' : 'border-muted'} `}></View>
       </View>
       <Text className={`${props.on ? 'color-primary' : 'color-muted'} text-4xl`}>{props.label}</Text>
     </View>
