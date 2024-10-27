@@ -2,6 +2,7 @@ import { View, Text } from "react-native";
 import { Card } from "./basic/Card"
 import { vars } from 'nativewind';
 import { formatTime } from "@/lib/time";
+import { useState } from "react";
 
 type CardProps = {
   type?: 'small' | 'large',
@@ -12,6 +13,7 @@ type CardProps = {
   direction?: string,
   cancelled: boolean,
   time?: string[],
+  debug?: string[],
 }
 
 export function TripCard ({
@@ -23,7 +25,9 @@ export function TripCard ({
   direction = '?',
   cancelled = false,
   time = ['?'],
+  debug,
 }: CardProps) {
+  const [ showDebug, setShowDebug ] = useState(false);
 
   const ifLarge = (large: string, small?:string) => (type === 'large' ? large: small ?? '');
   const ifLongName = (large: string, small?:string) => (name.length > 5 ? large: small ?? '');;
@@ -32,9 +36,9 @@ export function TripCard ({
     <View style={vars({ 
       '--trip-card-color': color,
     })} >
-      <Card className={`bg-muted overflow-hidden relative text-white pr-2 flex-row gap-2 justify-center items-center ${ifLarge('h-20', 'h-10')} ${hasMargin ? 'mt-8' : ''}`}>
-        <View className={`h-full ${ifLarge('min-w-28', 'min-w-16')} shrink-0 px-2 flex justify-center items-center bg-[--trip-card-color]`}>
-          <Text className={`text-white ${ifLarge(ifLongName('text-4xl','text-5xl android:pt-2'), 'text-2xl')} font-bold`}>{name}</Text>
+      <Card onPress={() => setShowDebug(!showDebug)} className={`bg-muted overflow-hidden relative text-white pr-2 flex-row gap-2 justify-center items-center ${ifLarge('h-20', 'h-10')} ${hasMargin ? 'mt-8' : ''}`}>
+        <View className={`h-full ${ifLarge('min-w-28', 'min-w-16')} max-w-40 shrink-0 px-2 flex justify-center items-center bg-[--trip-card-color]`}>
+          <Text className={`text-white ${ifLarge(ifLongName('text-4xl','text-5xl android:pt-2'), 'text-2xl')} font-bold text-center`}>{name}</Text>
         </View>
         <View className={`flex-grow ${ifLarge('px-1')} flex justify-center basis-0 shrink-1 min-w-0 overflow-hidden`}>
           <Text className={`text-white ${ifLarge('text-2xl line-clamp-2', 'text-lg line-clamp-1')} font-normal`}>{direction}</Text>
@@ -49,6 +53,11 @@ export function TripCard ({
             .filter(time => time)
             .map((time, index) => <Text key={index} className={`text-white text-s font-bold opacity-50`}>{time}</Text>)}
         </View>
+        { showDebug && debug && debug.length > 0 && 
+          <View className="absolute bottom-2 right-24 flex-row gap-2">
+            {debug.map((time, index) => <Text key={index} className={`text-white text-s font-bold opacity-50`}>{time}</Text>)}
+          </View>
+        }
       </Card>
     </View>
   )
