@@ -5,12 +5,19 @@ import { useStops } from "@/hooks/useStops";
 import { useDepartures } from "@/hooks/useDepartures";
 import { Redirect, Link } from "expo-router";
 import { AppView } from "@/components/AppView";
-import { Card } from "@/components/basic/Card";
 import { useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/basic/Button";
 import { StartLoader } from "@/components/StartLoader";
+import { useEffect, useState } from "react";
+
+let interval: NodeJS.Timeout | undefined;
+
+const PROGRESS_STEP = 0.03;
+const PROGRESS_MAX = 0.9;
 
 export default function FindClosestScreen() {
+  const [position, setPosition] = useState(0);
+  const [extraPosition, setExtraPosition] = useState(0);
   const queryClient = useQueryClient();
   const location = useLocation();
   const stopsEnabled = !!(
@@ -35,16 +42,46 @@ export default function FindClosestScreen() {
   }
 
   const statuses = [
-    { label: 'Location', loaded: location.isSuccess ? 1 : location.isPending ? 0.75 : 0 },
-    { label: 'Stop', loaded: stops.isSuccess ? 1 : stops.isPending ? 0.75 : 0 },
-    { label: 'Departures', loaded: departures.isSuccess ? 1 : departures.isPending ? 0.5 : 0 },
+    { label: 'Getting Location' },
+    { label: 'Finding Stop' },
+    { label: 'Getting Departures' },
+    { label: 'Done' },
   ]
+
+  let newPosition = 1;
+  if (location.isSuccess) newPosition = 2;
+  if (location.isSuccess && stops.isSuccess) newPosition = 3;
+  if (location.isSuccess && stops.isSuccess && departures.isSuccess) newPosition = 4;
+  if (newPosition !== position) {
+    setExtraPosition(0);
+    setPosition(newPosition);
+  }
+
+  useEffect(() => {
+    if (interval) clearInterval(interval);
+    let internalExtraPosition = 0;
+    setExtraPosition(0);
+    if (position < statuses.length) {
+      interval = setInterval(() => {
+        internalExtraPosition = internalExtraPosition + PROGRESS_STEP
+        if (internalExtraPosition > PROGRESS_MAX) { 
+          internalExtraPosition = PROGRESS_MAX;
+          clearInterval(interval);
+          interval = undefined;
+        }
+        console.log("Interval:", interval, internalExtraPosition);
+        setExtraPosition(internalExtraPosition);
+      }, 50);
+    }
+
+    return () => clearInterval(interval);
+  }, [position]);
 
   return (
     <AppView>
       <View className='flex flex-col gap-2'>
       <Text className='color-primary text-2xl font-bold mb-4'>Finding closest stop</Text>
-      <StartLoader statuses={statuses} />
+      <StartLoader statuses={statuses} position={position + extraPosition} />
       <Button onPress={onRestart} className="bg-muted p-4 mr-auto">
         <Text className='color-primary'>Retry</Text>
       </Button>
