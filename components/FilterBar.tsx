@@ -70,7 +70,7 @@ export function FilterBar( { elements, onChange }: { elements: FilterElement[], 
       }
       { hasHidden && !showAll &&
         <Button 
-          className={`bg-transparent border border-1 border-muted  px-4`}
+          className={`bg-muted border border-1 border-muted  px-4`}
           onPress={showMore}
         >
           <Text className='color-primary'>Show More</Text>
@@ -78,7 +78,7 @@ export function FilterBar( { elements, onChange }: { elements: FilterElement[], 
       }
       { hasHidden && showAll &&
         <Button 
-          className={`bg-transparent border border-1 border-muted  px-4`}
+          className={`bg-muted border border-1 border-muted  px-4`}
           onPress={showLess}
         >
           <Text className='color-primary'>Show Less</Text>
@@ -86,7 +86,7 @@ export function FilterBar( { elements, onChange }: { elements: FilterElement[], 
       }
       { selected.length > 0 &&
         <Button 
-          className={`bg-transparent border border-1 border-muted  px-4`}
+          className={`bg-muted border border-1 border-muted  px-4`}
           onPress={deselectAll}
         >
           <Text className='color-primary'>Select All</Text>
