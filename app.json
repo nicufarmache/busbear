@@ -38,9 +38,7 @@
       },
       "permissions": [
         "android.permission.ACCESS_COARSE_LOCATION",
-        "android.permission.ACCESS_FINE_LOCATION",
-        "android.permission.FOREGROUND_SERVICE",
-        "android.permission.FOREGROUND_SERVICE_LOCATION"
+        "android.permission.ACCESS_FINE_LOCATION"
       ],
       "package": "com.nicufrm.BerlinTransitBoard"
     },
@@ -81,6 +79,9 @@
       "eas": {
         "projectId": "f653a490-0e0d-472a-aae0-47916c08d9c2"
       }
+    },
+    "updates": {
+      "url": "https://u.expo.dev/f653a490-0e0d-472a-aae0-47916c08d9c2"
     }
   }
 }
