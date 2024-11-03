@@ -7,12 +7,14 @@ type FilterElement = {
   name: string;
   label?: string;
   color?: string;
+  hidden?: boolean;
 }
 
 type FilterOnChange = (selected:  string[]) => void;
 
 export function FilterBar( { elements, onChange }: { elements: FilterElement[], onChange: FilterOnChange } ) {
   const [ selected, setSelected ] = useState<string[]>([])
+  const [ showAll, setShowAll ] = useState(false);
 
   const ifSelected = (name: string, yes: string, no?: string) => {
     if (selected.includes(name)) return yes;
@@ -34,6 +36,16 @@ export function FilterBar( { elements, onChange }: { elements: FilterElement[], 
     }
   }
 
+  const hasHidden = elements.some(element => element.hidden === true);
+
+  const showMore = () => {
+    setShowAll(true)
+  }
+
+  const showLess = () => {
+    setShowAll(false)
+  }
+
   const deselectAll = () => {
     setSelected([])
   }
@@ -44,7 +56,9 @@ export function FilterBar( { elements, onChange }: { elements: FilterElement[], 
   
   return (
     <View className='flex flex-row gap-2 flex-wrap mb-4'>
-      { elements.map(element => 
+      { elements
+        .filter(element => showAll || element.hidden !== true)
+        .map(element => 
         <Button 
           key={element.name}
           style={vars({ '--filter-bar-color': element.color ?? '#770000'})} 
@@ -54,12 +68,28 @@ export function FilterBar( { elements, onChange }: { elements: FilterElement[], 
           <Text className='color-primary'>{ element.name }</Text>
         </Button>) 
       }
+      { hasHidden && !showAll &&
+        <Button 
+          className={`bg-transparent border border-1 border-muted  px-4`}
+          onPress={showMore}
+        >
+          <Text className='color-primary'>Show More</Text>
+        </Button>
+      }
+      { hasHidden && showAll &&
+        <Button 
+          className={`bg-transparent border border-1 border-muted  px-4`}
+          onPress={showLess}
+        >
+          <Text className='color-primary'>Show Less</Text>
+        </Button>
+      }
       { selected.length > 0 &&
         <Button 
           className={`bg-transparent border border-1 border-muted  px-4`}
           onPress={deselectAll}
         >
-          <Text className='color-primary'>All</Text>
+          <Text className='color-primary'>Select All</Text>
         </Button>
       }
     </View>

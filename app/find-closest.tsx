@@ -1,52 +1,94 @@
 import { Text, View } from "react-native";
 import { useLocation } from "@/hooks/useLocation";
+import { useStop } from "@/hooks/useStop";
 import { useStops } from "@/hooks/useStops";
+import { useDepartures } from "@/hooks/useDepartures";
 import { Redirect, Link } from "expo-router";
 import { AppView } from "@/components/AppView";
-import { Card } from "@/components/basic/Card";
+import { useQueryClient } from "@tanstack/react-query";
+import { Button } from "@/components/basic/Button";
+import { StartLoader } from "@/components/StartLoader";
+import { useEffect, useState } from "react";
+
+let interval: NodeJS.Timeout | undefined;
+
+const PROGRESS_STEP = 0.03;
+const PROGRESS_MAX = 0.9;
 
 export default function FindClosestScreen() {
+  const [position, setPosition] = useState(0);
+  const [extraPosition, setExtraPosition] = useState(0);
+  const queryClient = useQueryClient();
   const location = useLocation();
+  const stopsEnabled = !!(
+    (location?.isSuccess ?? false) &&
+    location?.data?.latitude &&
+    location?.data?.longitude
+  )
   const stops = useStops({
     location: location?.data,
     results: 1,
-    enabled: !!(
-      (location?.isSuccess ?? false) &&
-      location?.data?.latitude &&
-      location?.data?.longitude
-    ),
+    enabled: stopsEnabled,
   });
+  const departuresEnabled = !!(stopsEnabled && stops.data?.[0]?.id);
+  const stop = useStop({ id: stops.data?.[0]?.id ?? '', enabled: departuresEnabled });
+  const departures = useDepartures({ stopId: stops.data?.[0]?.id, enabled: departuresEnabled })
+
+  const onRestart = () => {
+    queryClient.resetQueries();
+    queryClient.invalidateQueries();
+    queryClient.removeQueries();
+    queryClient.clear()
+  }
+
+  const statuses = [
+    { label: 'Getting Location' },
+    { label: 'Finding Stop' },
+    { label: 'Getting Departures' },
+    { label: 'Done' },
+  ]
+
+  let newPosition = 1;
+  if (location.isSuccess) newPosition = 2;
+  if (location.isSuccess && stops.isSuccess) newPosition = 3;
+  if (location.isSuccess && stops.isSuccess && departures.isSuccess) newPosition = 4;
+  if (newPosition !== position) {
+    setExtraPosition(0);
+    setPosition(newPosition);
+  }
+
+  useEffect(() => {
+    if (interval) clearInterval(interval);
+    let internalExtraPosition = 0;
+    setExtraPosition(0);
+    if (position < statuses.length) {
+      interval = setInterval(() => {
+        internalExtraPosition = internalExtraPosition + PROGRESS_STEP
+        if (internalExtraPosition > PROGRESS_MAX) { 
+          internalExtraPosition = PROGRESS_MAX;
+          clearInterval(interval);
+          interval = undefined;
+        }
+        console.log("Interval:", interval, internalExtraPosition);
+        setExtraPosition(internalExtraPosition);
+      }, 50);
+    }
+
+    return () => clearInterval(interval);
+  }, [position]);
 
   return (
     <AppView>
-      <Card className="flex-column gap-4">
-        <Text className="color-primary text-xl">Location</Text>
-        {location.isPending && (
-          <Text className="color-primary">Loading...</Text>
-        )}
-        {location.error && (
-          <Text className="color-primary">Error: {location.error.message}</Text>
-        )}
-        {location.isSuccess && (
-          <Text className="color-primary">
-            Location: {location.data.longitude} {location.data.latitude}
-          </Text>
-        )}
-      </Card>
-      <Card className="flex-column gap-4">
-        <Text className="color-primary text-xl">Stop</Text>
-        {stops.isPending && <Text className="color-primary">Loading...</Text>}
-        {stops.error && (
-          <Text className="color-primary">Error: {stops.error.message}</Text>
-        )}
-        {stops.isSuccess && (
-          <Text className="color-primary">Stop: {stops.data?.[0]?.name}</Text>
-        )}
-      </Card>
-      {location.isSuccess && stops.isSuccess && stops.data?.[0] && (   
+      <View className='flex flex-col gap-2'>
+      <Text className='color-primary text-2xl font-bold mb-4'>Finding closest stop</Text>
+      <StartLoader statuses={statuses} position={position + extraPosition} />
+      <Button onPress={onRestart} className="bg-muted p-4 mr-auto">
+        <Text className='color-primary'>Retry</Text>
+      </Button>
+      </View>
+      {location.isSuccess && stops.isSuccess && departures.isSuccess && (   
         <Redirect href={`/stop/${stops.data[0].id}`} />
       )}
-      {/* { location.isSuccess && stops.isSuccess && stops.data?.[0] && <Link className='color-primary' href={`/stop/${stops.data[0].id}`}>Show departures</Link> } */}
     </AppView>
   );
 }

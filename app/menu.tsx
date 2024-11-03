@@ -8,7 +8,7 @@ export default function MenuScreen() {
   const { setColorScheme } = useColorScheme();
   return (
     <AppView>
-      <Link asChild className="color-primary mr-auto mb-8" href="/find-closest">
+      <Link asChild className="color-primary mr-auto mb-16" href="/find-closest">
         <Button className="bg-green-400"><Text>Find closest Stop</Text></Button>
       </Link>
       <Link asChild className="color-primary mr-auto" href="/stop/900100003">
@@ -20,8 +20,11 @@ export default function MenuScreen() {
       <Link asChild className="color-primary mr-auto" href="/stop/900013102">
         <Button className="bg-teal-400"><Text>Kotti</Text></Button>
       </Link>
-      <Link asChild className="color-primary mr-auto mb-8" href="/stop/900120005">
+      <Link asChild className="color-primary mr-auto" href="/stop/900120005">
         <Button className="bg-teal-400"><Text>Ostbahnhof</Text></Button>
+      </Link>
+      <Link asChild className="color-primary mr-auto mb-16" href="/stop/900120003">
+        <Button className="bg-teal-400"><Text>Ostkreutz</Text></Button>
       </Link>
       <View className="flex flex-column gap-4">
         <Button
