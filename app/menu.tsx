@@ -1,11 +1,25 @@
 import { Pressable, Text, View } from "react-native";
 import { Link } from "expo-router";
+import * as Updates from 'expo-updates';
 import { useColorScheme } from "@/hooks/useColorScheme";
 import { AppView } from "@/components/AppView";
 import { Button } from "@/components/basic/Button";
 
 export default function MenuScreen() {
   const { setColorScheme } = useColorScheme();
+  async function onFetchUpdateAsync() {
+    try {
+      const update = await Updates.checkForUpdateAsync();
+
+      if (update.isAvailable) {
+        await Updates.fetchUpdateAsync();
+        await Updates.reloadAsync();
+      }
+    } catch (error) {
+      // You can also add an alert() to see the error message in case of an error when fetching updates.
+      alert(`Error fetching latest Expo update: ${error}`);
+    }
+  }
   return (
     <AppView>
       <Link asChild className="color-primary mr-auto mb-16" href="/find-closest">
@@ -40,6 +54,7 @@ export default function MenuScreen() {
           <Text className="color-green-100">Dark mode</Text>
         </Button>
       </View>
+      <Button onPress={onFetchUpdateAsync} className="color-primary mr-auto mb-16 bg-green-400"><Text>Check for updates</Text></Button>
     </AppView>
   );
 }

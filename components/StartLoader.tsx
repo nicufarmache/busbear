@@ -9,7 +9,6 @@ function Element(props: { label: string, isFirst?:boolean, on?: boolean, loaded?
   const lineHeight = (props.loaded ?? 0) * lineMaxHeight;
   const lineTop = 4 - lineMaxHeight;
   const isTooSmall = lineHeight < lineMinHeight;
-  console.log("Height:", props.label, lineHeight);
   return (
     <View className={`flex flex-row h-32 w-64 gap-4 justify-start items-center`} style={vars({ 
       '--stop-element-max-height': lineMaxHeight,
