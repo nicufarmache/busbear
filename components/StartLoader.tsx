@@ -20,10 +20,10 @@ function Element(props: { label: string, isFirst?:boolean, on?: boolean, loaded?
         { !props.isFirst && 
           <View key='background' className={`${line} absolute top-[--stop-element-top] h-[--stop-element-max-height] border-muted`}></View> }
         { !props.isFirst && 
-          <View key='foreground' className={`${line} absolute top-[--stop-element-top] h-[--stop-element-height] transition-[height] duration-100 bg-green-400 border-green-400`}></View> }
-        <View className={`absolute inset-0 z-50 ${circle} transition-[border-color] delay-100 duration-0 ${props.on ? ' border-green-400' : 'border-muted'} `}></View>
+          <View key='foreground' className={`${line} absolute top-[--stop-element-top] h-[--stop-element-height] bg-green-400 border-green-400`}></View> }
+        <View className={`absolute inset-0 z-50 ${circle} ${props.on ? ' border-green-400' : 'border-muted'} `}></View>
       </View>
-      <Text className={`${props.here ? 'color-primary' : 'color-muted'}  transition-[color] duration-100 text-4xl`}>{props.label}</Text>
+      <Text className={`${props.here ? 'color-primary' : 'color-muted'}  text-4xl`}>{props.label}</Text>
     </View>
   );
 }
