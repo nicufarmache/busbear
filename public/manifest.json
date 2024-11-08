@@ -1,0 +1,17 @@
+{
+  "background_color": "#FFAD47",
+  "display": "standalone",
+  "lang": "en",
+  "name": "Berlin Transit Board",
+  "short_name": "BerlinTransitBoard",
+  "start_url": "/?utm_source=web_app_manifest",
+  "orientation": "portrait",
+  "related_applications": [
+    {
+      "platform": "play",
+      "url": "http://play.google.com/store/apps/details?id=com.nicufrm.BerlinTransitBoard",
+      "id": "com.nicufrm.BerlinTransitBoard"
+    }
+  ],
+  "prefer_related_applications": true
+}
