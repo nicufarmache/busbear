@@ -1,5 +1,5 @@
 #!/bin/bash
-
+mv web-build/assets/node_modules/* web-build/assets/
 # Check the operating system
 if [[ "$OSTYPE" == "darwin"* ]]; then
   # MacOS: Use BSD sed
