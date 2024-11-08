@@ -8,7 +8,9 @@
     "ios": "expo run:ios",
     "web": "expo start --web",
     "lint": "expo lint",
-    "build-web": "expo export --platform web --output-dir web-build"
+    "generate-web-build": "expo export --platform web --output-dir web-build",
+    "fix-cf": "bash fix-cf.sh",
+    "build-web": "npm run generate-web-build && npm run fix-cf"
   },
   "jest": {
     "preset": "jest-expo"
