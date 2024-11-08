@@ -36,26 +36,26 @@ export function TripCard ({
     <View style={vars({ 
       '--trip-card-color': color,
     })} >
-      <Card onPress={() => setShowDebug(!showDebug)} className={`bg-muted overflow-hidden relative text-white pr-2 flex-row gap-2 justify-center items-center ${ifLarge('h-20', 'h-10')} ${hasMargin ? 'mt-8' : ''}`}>
+      <Card onPress={() => setShowDebug(!showDebug)} className={`bg-muted overflow-hidden relative color-primary pr-2 flex-row gap-2 justify-center items-center ${ifLarge('h-20', 'h-10')} ${hasMargin ? 'mt-8' : ''}`}>
         <View className={`h-full ${ifLarge('min-w-28', 'min-w-16')} max-w-40 shrink-0 px-2 flex justify-center items-center bg-[--trip-card-color]`}>
           <Text className={`text-white ${ifLarge(ifLongName('text-4xl','text-5xl android:pt-2'), 'text-2xl')} font-bold text-center`}>{name}</Text>
         </View>
         <View className={`flex-grow ${ifLarge('px-1')} flex justify-center basis-0 shrink-1 min-w-0 overflow-hidden`}>
-          <Text className={`text-white ${ifLarge('text-2xl line-clamp-2', 'text-lg line-clamp-1')} font-normal`}>{direction}</Text>
+          <Text className={`color-primary ${ifLarge('text-2xl line-clamp-2', 'text-lg line-clamp-1')} font-normal`}>{direction}</Text>
         </View>
         <View className={`shrink-0 flex flex-col items-end pl-2 ${ifLarge('pb-4')}`}>
-          <Text className={`text-white ${ifLarge('text-3xl', 'text-2xl')} font-bold ${cancelled ? 'line-through' : ''}`}>{formatTime(time[0])}</Text>
+          <Text className={`color-primary ${ifLarge('text-3xl', 'text-2xl')} font-bold ${cancelled ? 'line-through' : ''}`}>{formatTime(time[0])}</Text>
         </View>      
         <View className="absolute bottom-2 right-2 flex-row gap-2">
           {time
             .slice(1, 4)
             .map((time) => formatTime(time, false))
             .filter(time => time)
-            .map((time, index) => <Text key={index} className={`text-white text-s font-bold opacity-50`}>{time}</Text>)}
+            .map((time, index) => <Text key={index} className={`color-primary text-s font-bold opacity-50`}>{time}</Text>)}
         </View>
         { showDebug && debug && debug.length > 0 && 
           <View className="absolute bottom-2 right-24 flex-row gap-2">
-            {debug.map((time, index) => <Text key={index} className={`text-white text-s font-bold opacity-50`}>{time}</Text>)}
+            {debug.map((time, index) => <Text key={index} className={`color-primary text-s font-bold opacity-50`}>{time}</Text>)}
           </View>
         }
       </Card>

@@ -62,10 +62,10 @@ export function FilterBar( { elements, onChange }: { elements: FilterElement[], 
         <Button 
           key={element.name}
           style={vars({ '--filter-bar-color': element.color ?? '#770000'})} 
-          className={`bg-[--filter-bar-color] border border-1 px-4 ${ifSelected(element.name, '', 'opacity-25')}`}
+          className={`bg-[--filter-bar-color] border border-1 border-transparent px-4 ${ifSelected(element.name, '', 'opacity-25')}`}
           onPress={() => onElementPress(element)}
         >
-          <Text className='color-primary'>{ element.name }</Text>
+          <Text className='text-white'>{ element.name }</Text>
         </Button>) 
       }
       { hasHidden && !showAll &&
