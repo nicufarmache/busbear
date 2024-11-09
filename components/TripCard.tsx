@@ -3,6 +3,7 @@ import { Card } from "./basic/Card"
 import { vars } from 'nativewind';
 import { formatTime } from "@/lib/time";
 import { useState } from "react";
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 
 type CardProps = {
   type?: 'small' | 'large',
@@ -11,6 +12,7 @@ type CardProps = {
   product?: string,
   name?: string,
   direction?: string,
+  prognosis?: string | null,
   cancelled: boolean,
   time?: string[],
   debug?: string[],
@@ -23,6 +25,7 @@ export function TripCard ({
   product = 'bus',
   name = '?',
   direction = '?',
+  prognosis = null,
   cancelled = false,
   time = ['?'],
   debug,
@@ -43,8 +46,9 @@ export function TripCard ({
         <View className={`flex-grow ${ifLarge('px-1')} flex justify-center basis-0 shrink-1 min-w-0 overflow-hidden`}>
           <Text className={`color-primary ${ifLarge('text-2xl line-clamp-2', 'text-lg line-clamp-1')} font-normal`}>{direction}</Text>
         </View>
-        <View className={`shrink-0 flex flex-col items-end pl-2 ${ifLarge('pb-4')}`}>
-          <Text className={`color-primary ${ifLarge('text-3xl', 'text-2xl')} font-bold ${cancelled ? 'line-through' : ''}`}>{formatTime(time[0])}</Text>
+        <View className={`shrink-0 flex flex-row items-center pl-2 gap-1 ${ifLarge('pb-4')}`}>
+          { !prognosis && <MaterialCommunityIcons className="color-primary opacity-20" name="signal-off" size={16} /> }
+          <Text className={`color-primary ${ifLarge('text-3xl', 'text-2xl')} ${prognosis === null ? 'italic' : ''} font-bold ${cancelled ? 'line-through' : ''}`}>{formatTime(time[0])}</Text>
         </View>      
         <View className="absolute bottom-2 right-2 flex-row gap-2">
           {time
@@ -55,7 +59,7 @@ export function TripCard ({
         </View>
         { showDebug && debug && debug.length > 0 && 
           <View className="absolute bottom-2 right-24 flex-row gap-2">
-            {debug.map((time, index) => <Text key={index} className={`color-primary text-s font-bold opacity-50`}>{time}</Text>)}
+            {debug.map((text, index) => <Text key={index} className={`color-primary text-s font-bold opacity-50`}>{text}</Text>)}
           </View>
         }
       </Card>

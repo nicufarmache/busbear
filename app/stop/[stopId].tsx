@@ -114,10 +114,9 @@ export default function StopScreen() {
               product={trip.line.product}
               color={getColor(trip.line).toUpperCase()}
               cancelled={trip.cancelled === true}
+              prognosis={trip.prognosisType ?? null}
               time={[trip.when, ...trip.extraTimes ?? []]}
-              debug={[
-                trip.prognosisType ?? 'no prognosis',
-              ]}
+              debug={['']}
             />)
         }
       </ScrollView>
