@@ -1,4 +1,5 @@
-import { Pressable, Text, View } from "react-native";
+import { Pressable, Text, View, Alert } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Link } from "expo-router";
 import * as Updates from 'expo-updates';
 import { useColorScheme } from "@/hooks/useColorScheme";
@@ -10,16 +11,22 @@ export default function MenuScreen() {
   async function onFetchUpdateAsync() {
     try {
       const update = await Updates.checkForUpdateAsync();
-
       if (update.isAvailable) {
         await Updates.fetchUpdateAsync();
         await Updates.reloadAsync();
+      } else {
+        Alert.alert('Updates', 'No updates available', [{ text: 'Close', style: 'cancel' }]);
       }
     } catch (error) {
-      // You can also add an alert() to see the error message in case of an error when fetching updates.
-      alert(`Error fetching latest Expo update: ${error}`);
+      Alert.alert('Updates', `Error fetching latest Expo update: ${error}`, [{ text: 'Close', style: 'cancel' }]);
     }
   }
+
+  async function updateColorScheme(theme: "light" | "dark") {
+    AsyncStorage.setItem("theme", theme);
+    setColorScheme(theme)
+  }
+
   return (
     <AppView>
       <Link asChild className="color-primary mr-auto mb-16" href="/find-closest">
@@ -42,13 +49,13 @@ export default function MenuScreen() {
       </Link>
       <View className="flex flex-column gap-4">
         <Button
-          onPress={() => setColorScheme("light")}
+          onPress={() => updateColorScheme("light")}
           className="bg-green-100 mr-auto"
         >
           <Text className="color-green-800">Light mode</Text>
         </Button>
         <Button
-          onPress={() => setColorScheme("dark")}
+          onPress={() => updateColorScheme("dark")}
           className="bg-green-800 mr-auto"
         >
           <Text className="color-green-100">Dark mode</Text>
