@@ -48,7 +48,7 @@ export function TripCard ({
         </View>
         <View className={`shrink-0 flex flex-row items-center pl-2 gap-1 ${ifLarge('pb-4')}`}>
           { !prognosis && <MaterialCommunityIcons className="color-primary opacity-20" name="signal-off" size={16} /> }
-          <Text className={`color-primary ${ifLarge('text-3xl', 'text-2xl')} ${prognosis === null ? 'italic' : ''} font-bold ${cancelled ? 'line-through' : ''}`}>{formatTime(time[0])}</Text>
+          <Text className={`color-primary ${ifLarge('text-3xl', 'text-2xl')} font-bold ${cancelled ? 'line-through' : ''}`}>{formatTime(time[0])}</Text>
         </View>      
         <View className="absolute bottom-2 right-2 flex-row gap-2">
           {time
