@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ScrollView, Text } from 'react-native';
+import { ScrollView, Text, View } from 'react-native';
 import { useDepartures } from '@/hooks/useDepartures';
 import { useStop } from '@/hooks/useStop';
 import { useRouter, useLocalSearchParams, Link } from 'expo-router';
@@ -95,9 +95,9 @@ export default function StopScreen() {
   }, [firstSmallCardIndex]);
 
   return (
-    <AppView>
-      <ScrollView contentContainerClassName='flex flex-col gap-2'>
-        <Text className='color-primary text-2xl font-bold mb-4'>{stop.isSuccess ? stop.data?.name ?? '???' : '...'}</Text>
+    <View className='flex flex-col h-full'>
+      <ScrollView contentContainerClassName='flex flex-col gap-2 p-4'>
+        <Text className='color-primary mb-4 text-2xl font-bold'>{stop.isSuccess ? stop.data?.name ?? '???' : '...'}</Text>
         { lineList.length > 1 &&  
           <FilterBar elements={lineList} onChange={(selected) => setSelected(selected)} /> }
         { isError && <Card className='flex-column gap-4'>
@@ -120,9 +120,9 @@ export default function StopScreen() {
             />)
         }
       </ScrollView>
-      <Button onPress={onRefetchPress} className="bg-muted p-4 mr-auto">
+      <Button onPress={onRefetchPress} className="bg-muted shadow-2xl m-4 p-4 mr-auto">
         <Text className='color-primary'>Refresh Location</Text>
       </Button>
-    </AppView>
+    </View>
   );
 }

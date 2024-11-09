@@ -5,15 +5,13 @@ function Element(props: { label: string, isFirst?:boolean, on?: boolean, loaded?
   const circle = 'border border-8 w-8 h-8 rounded-full';
   const line = 'border border-4 w-0 rounded-full';
   const lineMaxHeight = 96;
-  const lineMinHeight = 9;
   const lineHeight = (props.loaded ?? 0) * lineMaxHeight;
   const lineTop = 4 - lineMaxHeight;
-  const isTooSmall = lineHeight < lineMinHeight;
   return (
-    <View className={`flex flex-row h-32 w-64 gap-4 justify-start items-center`} style={vars({ 
-      '--stop-element-max-height': lineMaxHeight,
-      '--stop-element-height': lineHeight,
-      '--stop-element-top': lineTop,
+    <View className={`flex flex-row web:h-[116px] native:h-32 w-64 gap-4 justify-start items-center`} style={vars({ 
+      '--stop-element-max-height': `${lineMaxHeight}px`,
+      '--stop-element-height': `${lineHeight}px`,
+      '--stop-element-top': `${lineTop}px`,
     })}>
       <View className={`flex flex-col w-8 h-8 gap-4 justify-center items-center`}>
         { !props.isFirst && 

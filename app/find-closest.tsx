@@ -69,7 +69,6 @@ export default function FindClosestScreen() {
           clearInterval(interval);
           interval = undefined;
         }
-        console.log("Interval:", interval, internalExtraPosition);
         setExtraPosition(internalExtraPosition);
       }, 50);
     }
@@ -78,17 +77,20 @@ export default function FindClosestScreen() {
   }, [position]);
 
   return (
-    <AppView>
-      <View className='flex flex-col gap-2'>
-      <Text className='color-primary text-2xl font-bold mb-4'>Finding closest stop</Text>
-      <StartLoader statuses={statuses} position={position + extraPosition} />
-      <Button onPress={onRestart} className="bg-muted p-4 mr-auto">
-        <Text className='color-primary'>Retry</Text>
+    <View className='flex flex-col h-full'>
+      <AppView>
+        <View className='flex flex-col gap-2'>
+        <Text className='color-primary text-2xl font-bold mb-4'>Finding closest stop</Text>
+        <StartLoader statuses={statuses} position={position + extraPosition} />
+
+        </View>
+        {location.isSuccess && stops.isSuccess && departures.isSuccess && (   
+          <Redirect href={`/stop/${stops.data[0].id}`} />
+        )}
+      </AppView>
+      <Button onPress={onRestart} className="bg-muted shadow-2xl m-4 p-4 mr-auto">
+          <Text className='color-primary'>Retry</Text>
       </Button>
-      </View>
-      {location.isSuccess && stops.isSuccess && departures.isSuccess && (   
-        <Redirect href={`/stop/${stops.data[0].id}`} />
-      )}
-    </AppView>
+    </View>
   );
 }
