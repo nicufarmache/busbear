@@ -33,14 +33,14 @@ export function TripCard ({
   const [ showDebug, setShowDebug ] = useState(false);
 
   const ifLarge = (large: string, small?:string) => (type === 'large' ? large: small ?? '');
-  const ifLongName = (large: string, small?:string) => (name.length > 5 ? large: small ?? '');;
+  const ifLongName = (large: string, small?:string) => (name.length > 3 ? large: small ?? '');;
 
   return (
     <View style={vars({ 
       '--trip-card-color': color,
     })} >
       <Card onPress={() => setShowDebug(!showDebug)} className={`bg-muted overflow-hidden relative color-primary pr-2 flex-row gap-2 justify-center items-center ${ifLarge('h-20', 'h-10')} ${hasMargin ? 'mt-8' : ''}`}>
-        <View className={`h-full ${ifLarge('min-w-28', 'min-w-16')} max-w-40 shrink-0 px-2 flex justify-center items-center bg-[--trip-card-color]`}>
+        <View className={`h-full ${ifLarge('w-28', 'w-16')} max-w-40 shrink-0 flex justify-center items-center bg-[--trip-card-color]`}>
           <Text className={`text-white ${ifLarge(ifLongName('text-4xl','text-5xl android:pt-2'), 'text-2xl')} font-bold text-center`}>{name}</Text>
         </View>
         <View className={`flex-grow ${ifLarge('px-1')} flex justify-center basis-0 shrink-1 min-w-0 overflow-hidden`}>
