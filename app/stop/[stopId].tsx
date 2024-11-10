@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
+import { RefreshControl } from 'react-native-web-refresh-control'
 import { useDepartures } from '@/hooks/useDepartures';
 import { useStop } from '@/hooks/useStop';
 import { useRouter, useLocalSearchParams, Link } from 'expo-router';
@@ -96,7 +97,10 @@ export default function StopScreen() {
 
   return (
     <View className='flex flex-col h-full'>
-      <ScrollView contentContainerClassName='flex flex-col gap-2 p-4'>
+      <ScrollView 
+        contentContainerClassName='flex flex-col gap-2 p-4' 
+        refreshControl={<RefreshControl refreshing={false} onRefresh={onRefetchPress} />}
+      >
         <Text className='color-primary mb-4 text-2xl font-bold'>{stop.isSuccess ? stop.data?.name ?? '???' : '...'}</Text>
         { lineList.length > 1 &&  
           <FilterBar elements={lineList} onChange={(selected) => setSelected(selected)} /> }
