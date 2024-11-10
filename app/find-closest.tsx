@@ -34,6 +34,8 @@ export default function FindClosestScreen() {
   const stop = useStop({ id: stops.data?.[0]?.id ?? '', enabled: departuresEnabled });
   const departures = useDepartures({ stopId: stops.data?.[0]?.id, enabled: departuresEnabled })
 
+  const departuresIsSuccess = departures.isSuccess || departures.error?.message === 'No departures found';
+
   const onRestart = () => {
     queryClient.resetQueries();
     queryClient.invalidateQueries();
@@ -51,7 +53,7 @@ export default function FindClosestScreen() {
   let newPosition = 1;
   if (location.isSuccess) newPosition = 2;
   if (location.isSuccess && stops.isSuccess) newPosition = 3;
-  if (location.isSuccess && stops.isSuccess && departures.isSuccess) newPosition = 4;
+  if (location.isSuccess && stops.isSuccess && departuresIsSuccess) newPosition = 4;
   if (newPosition !== position) {
     setExtraPosition(0);
     setPosition(newPosition);
@@ -84,7 +86,7 @@ export default function FindClosestScreen() {
         <StartLoader statuses={statuses} position={position + extraPosition} />
 
         </View>
-        {location.isSuccess && stops.isSuccess && departures.isSuccess && (   
+        {location.isSuccess && stops.isSuccess && departuresIsSuccess && (   
           <Redirect href={`/stop/${stops.data[0].id}`} />
         )}
       </AppView>

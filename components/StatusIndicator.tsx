@@ -61,7 +61,11 @@ export function StatusIndicator() {
   const updateState = (key: string, state: QueryState<any, any> | null) => {
     // console.log(key, state)
     if (key === "departures") {
-      setDeparturesState(state);
+      if (state?.error?.message === 'No departures found') {
+        setDeparturesState({ fetchStatus: 'success', status: 'success' })
+      } else {
+        setDeparturesState(state);
+      }
     }
     if (key === "stops") {
       setStopsState(state);

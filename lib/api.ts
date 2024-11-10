@@ -1,5 +1,3 @@
-import { QueryFunctionContext, QueryFunction, QueryKey } from '@tanstack/react-query';
-
 const BASE_URL = 'https://v6-vbb.nicu.ro/';
 
 export type ApiQueryKey = [ string, Record<string, string> ]
