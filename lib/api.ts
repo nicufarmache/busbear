@@ -78,6 +78,8 @@ export type Departures = {
   realtimeDataUpdatedAt: number;
 }
 
+const delay = async (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+
 const buildUrl = (path: string, params: Record<string, string> = {}) => {
   const url = new URL(path, BASE_URL);
   for (const [key, value] of Object.entries(params)) {
@@ -114,9 +116,23 @@ export async function fetchDepartures(params: { stopId: string, results: string,
     console.log('fetchDepartures: Unexpected response from fetchData')
     throw new Error('Unexpected response from fetchData');
   }
-  if (data?.departures?.length === 0) {
-    console.log('fetchDepartures: No departures found')
-    throw new Error('No departures found');
+  return data;
+}
+
+export async function fetchDeparturesWithRetry(params: { stopId: string, results: string, duration: string }): Promise<Departures> {
+  let retryCount = 0;
+  let data: Departures = {
+    departures: [],
+    realtimeDataUpdatedAt: 0,
+  };
+  while (retryCount < 3) {
+    await delay(1000 * retryCount);
+    data = await fetchDepartures(params);
+    if ((data?.departures?.length ?? 0) !== 0) {
+      return data;
+    }
+    console.log('fetchDeparturesWithRetry: No departures found')
+    retryCount++;
   }
   return data;
 }

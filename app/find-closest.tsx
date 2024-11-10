@@ -3,7 +3,7 @@ import { useLocation } from "@/hooks/useLocation";
 import { useStop } from "@/hooks/useStop";
 import { useStops } from "@/hooks/useStops";
 import { useDepartures } from "@/hooks/useDepartures";
-import { Redirect, Link } from "expo-router";
+import { Redirect } from "expo-router";
 import { AppView } from "@/components/AppView";
 import { useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/basic/Button";
@@ -34,8 +34,6 @@ export default function FindClosestScreen() {
   const stop = useStop({ id: stops.data?.[0]?.id ?? '', enabled: departuresEnabled });
   const departures = useDepartures({ stopId: stops.data?.[0]?.id, enabled: departuresEnabled })
 
-  const departuresIsSuccess = departures.isSuccess || departures.error?.message === 'No departures found';
-
   const onRestart = () => {
     queryClient.resetQueries();
     queryClient.invalidateQueries();
@@ -53,7 +51,7 @@ export default function FindClosestScreen() {
   let newPosition = 1;
   if (location.isSuccess) newPosition = 2;
   if (location.isSuccess && stops.isSuccess) newPosition = 3;
-  if (location.isSuccess && stops.isSuccess && departuresIsSuccess) newPosition = 4;
+  if (location.isSuccess && stops.isSuccess && departures.isSuccess) newPosition = 4;
   if (newPosition !== position) {
     setExtraPosition(0);
     setPosition(newPosition);
@@ -86,7 +84,7 @@ export default function FindClosestScreen() {
         <StartLoader statuses={statuses} position={position + extraPosition} />
 
         </View>
-        {location.isSuccess && stops.isSuccess && departuresIsSuccess && (   
+        {location.isSuccess && stops.isSuccess && departures.isSuccess && (   
           <Redirect href={`/stop/${stops.data[0].id}`} />
         )}
       </AppView>

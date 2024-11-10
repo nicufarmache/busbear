@@ -119,6 +119,16 @@ export default function StopScreen() {
               debug={['']}
             />)
         }
+        { isSuccess && filteredDepartures?.length === 0 && 
+          <Card className='bg-muted overflow-hidden relative color-primary pr-2 flex-row gap-2 justify-center items-center h-32'>
+            <Text className='color-primary/50 text-2xl'>No departures found</Text>
+          </Card>
+        }
+        { isPending &&
+          <Card className='bg-muted overflow-hidden relative color-primary pr-2 flex-row gap-2 justify-center items-center h-32'>
+            <Text className='color-primary/50 text-2xl'>Loading...</Text>
+          </Card>
+        }
       </ScrollView>
       <Button onPress={onRefetchPress} className="bg-muted shadow-2xl m-4 p-4 mr-auto">
         <Text className='color-primary'>Refresh Location</Text>

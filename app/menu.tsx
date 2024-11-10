@@ -47,6 +47,9 @@ export default function MenuScreen() {
       <Link asChild className="color-primary mr-auto mb-16" href="/stop/900120003">
         <Button className="bg-teal-400"><Text>Ostkreutz</Text></Button>
       </Link>
+      <Link asChild className="color-primary mr-auto mb-16" href="/stop/900014106">
+        <Button className="bg-teal-400"><Text>Lausitzer Platz</Text></Button>
+      </Link>
       <View className="flex flex-column gap-4">
         <Button
           onPress={() => updateColorScheme("light")}
