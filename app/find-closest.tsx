@@ -9,6 +9,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/basic/Button";
 import { StartLoader } from "@/components/StartLoader";
 import { useEffect, useState } from "react";
+import { Card } from "@/components/basic/Card";
 
 let interval: NodeJS.Timeout | undefined;
 
@@ -76,13 +77,35 @@ export default function FindClosestScreen() {
     return () => clearInterval(interval);
   }, [position]);
 
+  const noError = !location.isError && !stops.isError && !departures.isError;
+
   return (
     <View className='flex flex-col h-full'>
       <AppView>
         <View className='flex flex-col gap-2'>
-        <Text className='color-primary text-2xl font-bold mb-4'>Finding closest stop</Text>
-        <StartLoader statuses={statuses} position={position + extraPosition} />
-
+          <Text className='color-primary text-2xl font-bold mb-4'>Finding closest stop</Text>
+          { noError && <StartLoader statuses={statuses} position={position + extraPosition} /> }
+          { location.isError && 
+            <Card className='bg-muted overflow-hidden relative color-primary p-4 flex-column gap-4 justify-center items-center'>
+              <Text className='color-primary/50 text-2xl'>Error getting location</Text>
+              <Text className='color-primary/50 text-md'>Please make sure you have enabled location services</Text>
+              <Text className='color-primary/50 text-md'>Details: {location.error.message}</Text>
+            </Card>
+          }
+          { stops.isError && 
+            <Card className='bg-muted overflow-hidden relative color-primary p-4 flex-column gap-4 justify-center items-center'>
+              <Text className='color-primary/50 text-2xl'>Error fetching stops</Text>
+              <Text className='color-primary/50 text-md'>Please try again later</Text>
+              <Text className='color-primary/50 text-md'>Details: {stops.error.message}</Text>
+            </Card>
+          }
+          { departures.isError && 
+            <Card className='bg-muted overflow-hidden relative color-primary p-4 flex-column gap-4 justify-center items-center'>
+              <Text className='color-primary/50 text-2xl'>Error fetching departures</Text>
+              <Text className='color-primary/50 text-md'>Please try again later</Text>
+              <Text className='color-primary/50 text-md'>Details: {departures.error.message}</Text>
+            </Card>
+          }
         </View>
         {location.isSuccess && stops.isSuccess && departures.isSuccess && (   
           <Redirect href={`/stop/${stops.data[0].id}`} />

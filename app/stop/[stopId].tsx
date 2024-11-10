@@ -104,8 +104,13 @@ export default function StopScreen() {
         <Text className='color-primary mb-4 text-2xl font-bold'>{stop.isSuccess ? stop.data?.name ?? '???' : '...'}</Text>
         { lineList.length > 1 &&  
           <FilterBar elements={lineList} onChange={(selected) => setSelected(selected)} /> }
-        { isError && <Card className='flex-column gap-4'>
-          <Text className='color-primary'>Error: {error.message}</Text></Card> }
+        { isError && 
+          <Card className='bg-muted overflow-hidden relative color-primary p-4 flex-column gap-4 justify-center items-center'>
+            <Text className='color-primary/50 text-2xl'>Error fetching departures</Text>
+            <Text className='color-primary/50 text-md'>Please try again later</Text>
+            <Text className='color-primary/50 text-md'>Details: {error.message}</Text>
+          </Card>
+        }
         { isSuccess && filteredDepartures
             ?.slice(0, showMaxItems)
             ?.map((trip, index) => 
