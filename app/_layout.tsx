@@ -86,6 +86,7 @@ export default function RootLayout() {
           <Stack.Screen name="menu" options={{ title: "Menu" }} />
           <Stack.Screen name="find-closest" options={{ title: "Searching" }} />
           <Stack.Screen name="stop/[stopId]" options={{ title: "Stop" }} />
+          <Stack.Screen name="trip/[tripId]" options={{ title: "Trip" }} />
           <Stack.Screen name="+not-found" options={{ title: "Not Found" }} />
         </Stack>
         {/* <DevToolsBubble /> */}

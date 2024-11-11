@@ -84,7 +84,7 @@ export default function FindClosestScreen() {
       <AppView>
         <View className='flex flex-col gap-2'>
           <Text className='color-primary text-2xl font-bold mb-4'>Finding closest stop</Text>
-          { noError && <StartLoader statuses={statuses} position={position + extraPosition} /> }
+          { noError && <StartLoader big={true} statuses={statuses} position={position + extraPosition} /> }
           { location.isError && 
             <Card className='bg-muted overflow-hidden relative color-primary p-4 flex-column gap-4 justify-center items-center'>
               <Text className='color-primary/50 text-2xl'>Error getting location</Text>

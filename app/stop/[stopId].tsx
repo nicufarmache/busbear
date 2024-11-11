@@ -36,6 +36,10 @@ export default function StopScreen() {
     refetch 
   } = useDepartures({ stopId, enabled: !!stopId })
 
+  function onTripPress(tripId: string) {
+    router.push(`/trip/${tripId}`);
+  }
+
   function onRefetchPress() {
     queryClient.resetQueries();
     queryClient.invalidateQueries();
@@ -125,6 +129,7 @@ export default function StopScreen() {
               cancelled={trip.cancelled === true}
               prognosis={trip.prognosisType ?? null}
               time={[trip.when, ...trip.extraTimes ?? []]}
+              onPress={() => onTripPress(trip.tripId)}
               debug={['']}
             />)
         }

@@ -1,3 +1,4 @@
+import type { TripWithRealtimeData } from 'hafas-client';
 const BASE_URL = 'https://v6-vbb.nicu.ro/';
 
 export type ApiQueryKey = [ string, Record<string, string> ]
@@ -88,6 +89,10 @@ const buildUrl = (path: string, params: Record<string, string> = {}) => {
   return url.toString();
 };
 
+export function cleanStopName(name: string) {
+  return name.replaceAll(' (Berlin)', '').replaceAll('(Berlin)', '');
+}
+
 export async function fetchData(path: string, params: Record<string, string> = {}): Promise<any> {
   console.log('Fetching data...')
   const url = buildUrl(path, params);
@@ -135,4 +140,8 @@ export async function fetchDeparturesWithRetry(params: { stopId: string, results
     retryCount++;
   }
   return data;
+}
+
+export async function fetchTrip(params: { id: string }): Promise<TripWithRealtimeData> {
+  return fetchData(`trips/${params.id}`, {});
 }
