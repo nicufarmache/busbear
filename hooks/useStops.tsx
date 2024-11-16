@@ -9,7 +9,7 @@ type StopsQueryOptions = {
 }
 
 export const useStops = (options: StopsQueryOptions) => useQuery({
-  queryKey: ['stops', options.latitude ?? '', options.longitude ?? ''],
+  queryKey: ['stops', options.latitude ?? '', options.longitude ?? '', options.results ?? 1],
   queryFn: () => fetchStops({ latitude: options.latitude ?? '', longitude: options.longitude ?? '', results: options.results ?? 1 }),
   enabled: options.enabled ?? true,
   staleTime: 1_000,
