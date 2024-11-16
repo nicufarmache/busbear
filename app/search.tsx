@@ -11,8 +11,8 @@ import { Link } from 'expo-router';
 const makeLink = (name: string, stopId: string) => {
   return (
     <Link asChild className="color-primary" href={`/stop/${stopId}`}>
-      <Button className="bg-muted overflow-hidden relative color-primary pr-2 flex-row justify-start items-center h-10">
-        {cleanStopName(name)}
+      <Button className="bg-muted overflow-hidden relative color-primary p-4 flex-row justify-start items-center">
+        <Text className='color-primary text-2xl'>{cleanStopName(name)}</Text>
       </Button>
     </Link>
   )
@@ -74,6 +74,7 @@ export default function SearchScreen() {
           }
           {isSuccess && data?.length > 0 &&
             <View className='flex flex-col gap-2'>
+              <Text className='color-primary mb-4 text-2xl font-bold'>Results:</Text>
               {data.map((location, index) => makeLink(location.name ?? '?', location?.id ?? ''))}
             </View>
           }
@@ -101,6 +102,7 @@ export default function SearchScreen() {
           }
           {stops.isSuccess && stops.data?.length > 0 &&
             <View className='flex flex-col gap-2'>
+              <Text className='color-primary mb-4 text-2xl font-bold'>Nearby stops:</Text>
               {stops.data.map((location, index) => makeLink(location.name ?? '?', location?.id ?? ''))}
             </View>
           }
