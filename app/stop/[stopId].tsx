@@ -5,12 +5,10 @@ import { useDepartures } from '@/hooks/useDepartures';
 import { useStop } from '@/hooks/useStop';
 import { useRouter, useLocalSearchParams, Link } from 'expo-router';
 import { useQueryClient } from '@tanstack/react-query'
-import { AppView } from '@/components/AppView';
 import { Card } from '@/components/basic/Card';
 import { Button } from '@/components/basic/Button';
 import { TripCard } from '@/components/TripCard';
 import { FilterBar } from '@/components/FilterBar';
-import type { Departure } from '@/lib/api';
 import { getColor } from '@/lib/colors';
 import { unique } from '@/lib/unique';
 import { sortBy } from '@/lib/sort';
@@ -48,16 +46,11 @@ export default function StopScreen() {
     router.replace('/find-closest');
   }
 
-  type ProcessedDeparture = Departure & {
-    isFirst: boolean;
-    extraTimes?: string[];
-  }
-
   const processedDepartures = useMemo(() => {
     return data?.departures
     ?.filter(trip => !!trip.when)
     ?.reduce((acc, newTrip) => {
-      const firstIndex = acc.findIndex(trip => (trip.line.name === newTrip.line.name && trip.direction === newTrip.direction))
+      const firstIndex = acc.findIndex(trip => (trip.line.name === newTrip.line?.name && trip.direction === newTrip.direction))
       const isFirst = firstIndex === -1;
       const isCanceled = newTrip.cancelled === true;
       if (!isFirst && !isCanceled) {
@@ -66,8 +59,8 @@ export default function StopScreen() {
       }
       acc.push({... newTrip, isFirst});
       return acc;
-    },[] as ProcessedDeparture[])
-    ?.sort((a, b) => (b.isFirst ? 1 : 0) - (a.isFirst ? 1 : 0));
+    },[] as any[])
+    ?.sort((a: any, b: any) => (b.isFirst ? 1 : 0) - (a.isFirst ? 1 : 0));
   }, [data]);
 
   const lineList = useMemo(() => {

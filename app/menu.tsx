@@ -29,8 +29,11 @@ export default function MenuScreen() {
 
   return (
     <AppView>
-      <Link asChild className="color-primary mr-auto mb-16" href="/find-closest">
+      <Link asChild className="color-primary mr-auto" href="/find-closest">
         <Button className="bg-green-400"><Text>Find closest Stop</Text></Button>
+      </Link>
+      <Link asChild className="color-primary mr-auto mb-16" href="/search">
+        <Button className="bg-green-400"><Text>Search</Text></Button>
       </Link>
       <Link asChild className="color-primary mr-auto" href="/stop/900100003">
         <Button className="bg-teal-400"><Text>Alexanderplatz</Text></Button>

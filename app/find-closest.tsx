@@ -27,7 +27,8 @@ export default function FindClosestScreen() {
     location?.data?.longitude
   )
   const stops = useStops({
-    location: location?.data,
+    latitude: location?.data?.latitude,
+    longitude: location?.data?.longitude,
     results: 1,
     enabled: stopsEnabled,
   });

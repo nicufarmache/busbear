@@ -1,90 +1,12 @@
-import type { TripWithRealtimeData } from 'hafas-client';
+import type { TripWithRealtimeData, Station, Location, Stop, Departures } from 'hafas-client';
 const BASE_URL = 'https://v6-vbb.nicu.ro/';
-
-export type ApiQueryKey = [ string, Record<string, string> ]
-
-export type Location = {
-  latitude: string;
-  longitude: string;
-}
-
-export type Stop = {
-  type: 'stop' | 'station' | 'address' | 'location';
-  id: string;
-  name: string;
-  location: {
-    type: 'location';
-    id: string;
-    latitude: number;
-    longitude: number;
-  };
-  products: {
-    suburban: boolean;
-    subway: boolean;
-    tram: boolean;
-    bus: boolean;
-    ferry: boolean;
-    express: boolean;
-    regional: boolean;
-  };
-  stationDHID?: string;
-  distance: number;
-};
-
-export type Departure = {
-  tripId: string;
-  stop: Stop;
-  when: string;
-  plannedWhen: string;
-  prognosedWhen: null | string;
-  delay: number;
-  platform: null | string;
-  plannedPlatform: null | string;
-  prognosisType: null | 'prognosed';
-  direction: string;
-  provenance: null | string;
-  line: {
-    type: 'line';
-    id: string;
-    fahrtNr: string;
-    name: string;
-    public: boolean;
-    adminCode: string;
-    productName: string;
-    mode: string;
-    product: string;
-    operator: {
-      type: 'operator';
-      id: string;
-      name: string;
-    };
-    color?: {
-      fg: string,
-      bg: string
-    };
-  };
-  remarks: Array<any>;
-  origin: null | Stop;
-  destination: Stop;
-  cancelled?: boolean;
-  currentTripPosition?: {
-    type: 'location',
-    latitude: number,
-    longitude: number
-  }
-}
-
-export type Departures = {
-  departures: Array<Departure>;
-  realtimeDataUpdatedAt: number;
-}
 
 const delay = async (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
-const buildUrl = (path: string, params: Record<string, string> = {}) => {
+const buildUrl = (path: string, params: Record<string, string | boolean | number> = {}) => {
   const url = new URL(path, BASE_URL);
   for (const [key, value] of Object.entries(params)) {
-    url.searchParams.set(key, value);
+    url.searchParams.set(key, `${value}`);
   }
   return url.toString();
 };
@@ -93,7 +15,7 @@ export function cleanStopName(name: string) {
   return name.replaceAll(' (Berlin)', '').replaceAll('(Berlin)', '');
 }
 
-export async function fetchData(path: string, params: Record<string, string> = {}): Promise<any> {
+export async function fetchData(path: string, params: Record<string, string | boolean | number> = {}): Promise<any> {
   console.log('Fetching data...')
   const url = buildUrl(path, params);
   console.log('URL:', url)
@@ -107,7 +29,32 @@ export async function fetchData(path: string, params: Record<string, string> = {
   return data;
 };
 
-export async function fetchStops(params: { latitude: string, longitude: string, results: string }): Promise<Stop[]> {
+export async function fetchLocations(params: { 
+  query: string,
+  fuzzy?: boolean
+  results?: number,
+  stops?: boolean,
+  addresses?: boolean,
+  poi?: boolean,
+  linesOfStops?: boolean,
+  language?: string,
+  pretty?: boolean,
+
+}): Promise<ReadonlyArray<Station | Stop | Location>> {
+  return fetchData('locations', params);
+}
+
+export async function fetchStops(params: {
+  latitude: string,
+  longitude: string,
+  results?: number,
+  distance?: number,
+  stops?: boolean,
+  poi?: boolean,
+  linesOfStops?: boolean,
+  language?: string,
+  pretty?: boolean,
+}): Promise<ReadonlyArray<Station | Stop | Location>> {
   return fetchData('locations/nearby', params);
 }
 
