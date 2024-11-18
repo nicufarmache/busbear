@@ -6,7 +6,6 @@ import { SplashScreen, Stack, Link } from "expo-router";
 import { useState, useEffect } from "react";
 import { Platform, View } from "react-native";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { DevToolsBubble } from "react-native-react-query-devtools";
 import { NAV_THEME } from "@/constants/colors";
 import { useColorScheme } from "@/hooks/useColorScheme";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
@@ -89,7 +88,6 @@ export default function RootLayout() {
           <Stack.Screen name="trip/[tripId]" options={{ title: "Trip" }} />
           <Stack.Screen name="+not-found" options={{ title: "Not Found" }} />
         </Stack>
-        {/* <DevToolsBubble /> */}
       </ThemeProvider>
     </QueryClientProvider>
   );
