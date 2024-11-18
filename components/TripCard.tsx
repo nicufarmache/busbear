@@ -32,7 +32,7 @@ export function TripCard ({
   debug,
   onPress
 }: CardProps) {
-  const [ showDebug, setShowDebug ] = useState(false);
+  const [ showDebug, setShowDebug ] = useState(true);
 
   const ifLarge = (large: string, small?:string) => (type === 'large' ? large: small ?? '');
   const ifLongName = (large: string, small?:string) => (name.length > 3 ? large: small ?? '');
@@ -64,8 +64,8 @@ export function TripCard ({
             .map((time, index) => <Text key={index} className={`color-primary text-s font-bold opacity-50`}>{time}</Text>)}
         </View>
         { showDebug && debug && debug.length > 0 && 
-          <View className="absolute bottom-2 right-24 flex-row gap-2">
-            {debug.map((text, index) => <Text key={index} className={`color-primary text-s font-bold opacity-50`}>{text}</Text>)}
+          <View className={`absolute ${ifLarge('bottom-1 left-12', '-bottom-0.5 left-6')} flex-row gap-2`}>
+            {debug.map((text, index) => <Text key={index} className={`color-primary ${ifLarge('text-s', 'text-xs')} font-bold opacity-20`}>{text}</Text>)}
           </View>
         }
       </Card>

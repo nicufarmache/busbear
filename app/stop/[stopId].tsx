@@ -123,7 +123,7 @@ export default function StopScreen() {
               prognosis={trip.prognosisType ?? null}
               time={[trip.when, ...trip.extraTimes ?? []]}
               onPress={() => onTripPress(trip.tripId)}
-              debug={['']}
+                debug={[trip.directionFlag === '1' ? '←' : (trip.directionFlag === '2' ? '→' : '')]}
             />)
         }
         { isSuccess && filteredDepartures?.length === 0 && 
