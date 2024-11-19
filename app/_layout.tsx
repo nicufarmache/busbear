@@ -11,6 +11,7 @@ import { NAV_THEME } from "@/constants/colors";
 import { useColorScheme } from "@/hooks/useColorScheme";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { StatusIndicator } from "@/components/StatusIndicator";
+import { StatusBar } from 'expo-status-bar';
 
 // Prevent the splash screen from auto-hiding before getting the color scheme.
 SplashScreen.preventAutoHideAsync();
@@ -97,6 +98,7 @@ export default function RootLayout() {
           <Stack.Screen name="trip/[tripId]" options={{ title: "Trip", headerRight, animation: 'fade' }} />
           <Stack.Screen name="+not-found" options={{ title: "Not Found", headerRight, }} />
         </Stack>
+        <StatusBar style="auto" />
       </ThemeProvider>
     </QueryClientProvider>
   );
