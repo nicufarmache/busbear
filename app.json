@@ -7,6 +7,7 @@
     "icon": "./assets/images/icon.png",
     "scheme": "berlintransitboard",
     "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
       "splash": {
@@ -62,7 +63,9 @@
           "locationWhenInUsePermission": "Allow $(PRODUCT_NAME) to use your location.",
           "isAndroidForegroundServiceEnabled": true
         }
-      ]
+      ],
+      "expo-build-properties",
+      "expo-font"
     ],
     "experiments": {
       "typedRoutes": true

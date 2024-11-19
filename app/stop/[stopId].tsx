@@ -138,7 +138,7 @@ export default function StopScreen() {
         }
       </ScrollView>
       <Button onPress={onRefetchPress} className="bg-muted shadow-2xl m-4 p-4 mr-auto">
-        <Text className='color-primary'>Refresh Location</Text>
+        <Text className='color-primary self-start'>Refresh Location</Text>
       </Button>
     </View>
   );

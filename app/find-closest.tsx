@@ -91,6 +91,9 @@ export default function FindClosestScreen() {
               <Text className='color-primary/50 text-2xl'>Error getting location</Text>
               <Text className='color-primary/50 text-md'>Please make sure you have enabled location services</Text>
               <Text className='color-primary/50 text-md'>Details: {location.error.message}</Text>
+              <Button onPress={onRestart} className="bg-muted shadow-2xl m-4 p-4 mr-auto">
+                <Text className='color-primary self-start'>Retry</Text>
+              </Button>
             </Card>
           }
           { stops.isError && 
@@ -98,6 +101,9 @@ export default function FindClosestScreen() {
               <Text className='color-primary/50 text-2xl'>Error fetching stops</Text>
               <Text className='color-primary/50 text-md'>Please try again later</Text>
               <Text className='color-primary/50 text-md'>Details: {stops.error.message}</Text>
+              <Button onPress={onRestart} className="bg-muted shadow-2xl m-4 p-4 mr-auto">
+                <Text className='color-primary self-start'>Retry</Text>
+              </Button>
             </Card>
           }
           { departures.isError && 
@@ -105,6 +111,9 @@ export default function FindClosestScreen() {
               <Text className='color-primary/50 text-2xl'>Error fetching departures</Text>
               <Text className='color-primary/50 text-md'>Please try again later</Text>
               <Text className='color-primary/50 text-md'>Details: {departures.error.message}</Text>
+              <Button onPress={onRestart} className="bg-muted shadow-2xl m-4 p-4 mr-auto">
+                <Text className='color-primary self-start'>Retry</Text>
+              </Button>
             </Card>
           }
         </View>
@@ -112,9 +121,6 @@ export default function FindClosestScreen() {
           <Redirect href={`/stop/${stops.data[0].id}`} />
         )}
       </AppView>
-      <Button onPress={onRestart} className="bg-muted shadow-2xl m-4 p-4 mr-auto">
-          <Text className='color-primary'>Retry</Text>
-      </Button>
     </View>
   );
 }

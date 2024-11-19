@@ -53,7 +53,7 @@ export default function SearchScreen() {
         contentContainerClassName='flex flex-col gap-2 p-4'
       >
         <TextInput
-          className={`bg-muted ${query==='' ? 'color-primary/10' : 'color-primary' } text-4xl p-2 rounded-lg shadow-2xl shadow-accent /50 mb-10`}
+          className={`bg-muted ${query === '' ? 'color-primary/20' : 'color-primary' } placeholder:color-primary/20 text-4xl p-4 rounded-lg mb-10`}
           placeholder='Search for a location'
           value={query}
           onChangeText={setQuery}
