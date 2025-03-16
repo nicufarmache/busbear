@@ -8,6 +8,9 @@ type LocationsQueryOptions = Parameters<typeof fetchLocations>[0] & {
 export const useLocations = (options: LocationsQueryOptions) => useQuery({
   queryKey: ['locations', options.query ?? ''],
   queryFn: () => fetchLocations(options),
+  placeholderData: (previousData, previousQuery) => {
+    return (previousQuery?.queryKey?.[1] !== '') ? previousData : undefined;
+  },
   enabled: options.enabled ?? true,
   staleTime: 86_400_000,
 })
