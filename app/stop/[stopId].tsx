@@ -12,6 +12,7 @@ import { FilterBar } from '@/components/FilterBar';
 import { getColor } from '@/lib/colors';
 import { unique } from '@/lib/unique';
 import { sortBy } from '@/lib/sort';
+import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 
 export default function StopScreen() {
   const [selected, setSelected] = useState<string[]>([]);
@@ -137,9 +138,17 @@ export default function StopScreen() {
           </Card>
         }
       </ScrollView>
-      <Button onPress={onRefetchPress} className="bg-muted shadow-2xl m-4 p-4 mr-auto">
-        <Text className='color-primary self-start'>Refresh Location</Text>
-      </Button>
+      <View className="flex flex-row justify-between gap-4 mt-2">
+        <Button onPress={onRefetchPress} className="bg-muted shadow-2xl m-4 p-4">
+          <Text className='color-primary self-start'>Refresh Location</Text>
+        </Button>
+        <Link asChild href="/search">
+          <Button className="bg-muted shadow-2xl m-4 p-4 gap-3 flex-row justify-center items-center">
+            <Text className='color-primary'>Search</Text>
+            <Text className='color-primary'><MaterialIcons name="search" size={16} /></Text>
+          </Button>
+        </Link>
+      </View>
     </View>
   );
 }

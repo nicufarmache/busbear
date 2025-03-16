@@ -39,7 +39,7 @@ export default function MenuScreen() {
       <ScrollView contentContainerClassName='flex flex-col gap-16 p-4'>
         <View className='flex flex-col gap-2 min-h-96'>
           {favorites?.map(({ name, stopId }: { name: string, stopId: string }) =>
-            <SearchRestult key={stopId} name={name} stopId={stopId} />
+            <SearchRestult key={stopId} name={name} stopId={stopId} replaceRoute={true} />
           )}
           <View className="flex flex-row justify-end gap-4 mt-2">
             <Link asChild href="/search">
