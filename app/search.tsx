@@ -7,6 +7,8 @@ import { useLocations } from '@/hooks/useLocations';
 import { useStops } from '@/hooks/useStops';
 import { cleanStopName } from '@/lib/api';
 import { Link } from 'expo-router';
+import MaterialIcons from "@expo/vector-icons/MaterialIcons";
+import { SearchRestult } from '@/components/SearchResult';
 
 export default function SearchScreen() {
   const [ query, setQuery ] = useState('');
@@ -74,7 +76,9 @@ function SearchResults({ query }: { query: string }) {
             {isSuccess && data?.length > 0 &&
               <View className='flex flex-col gap-2'>
               <Text className='color-primary mb-4 text-2xl font-bold'>Results: {isFetching && '↺'}</Text>
-                {data.map((location, index) => makeLink(location.name ?? '?', location?.id ?? ''))}
+                {data.map((result, index) => (
+                  <SearchRestult key={result?.id ?? `${Math.random()}`} name={result.name ?? '?'} stopId={result?.id ?? ''} />
+                ))}
               </View>
             }
           </>
@@ -102,7 +106,9 @@ function SearchResults({ query }: { query: string }) {
             {stops.isSuccess && stops.data?.length > 0 &&
               <View className='flex flex-col gap-2'>
                 <Text className='color-primary mb-4 text-2xl font-bold'>Nearby stops:</Text>
-                {stops.data.map((location, index) => makeLink(location.name ?? '?', location?.id ?? ''))}
+                {stops.data.map((result, index) => (
+                  <SearchRestult key={result?.id ?? `${Math.random()}`}  name={result.name ?? '?'} stopId={result?.id ?? ''} />
+                ))}
               </View>
             }
           </>
@@ -111,12 +117,3 @@ function SearchResults({ query }: { query: string }) {
   );
 }
 
-function makeLink(name: string, stopId: string) {
-  return (
-    <Link asChild className="color-primary" href={`/stop/${stopId}`} key={stopId}>
-      <Button className="bg-muted overflow-hidden relative color-primary p-4 flex-row justify-start items-center">
-        <Text className='color-primary text-2xl'>{cleanStopName(name)}</Text>
-      </Button>
-    </Link>
-  )
-}

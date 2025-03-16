@@ -12,6 +12,8 @@ import { useColorScheme } from "@/hooks/useColorScheme";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { StatusIndicator } from "@/components/StatusIndicator";
 import { StatusBar } from 'expo-status-bar';
+import { FavoritesContext } from '@/contexts/Favorites';
+import { useFavorites } from '@/hooks/useFavorites';
 
 // Prevent the splash screen from auto-hiding before getting the color scheme.
 SplashScreen.preventAutoHideAsync();
@@ -57,6 +59,7 @@ export default function RootLayout() {
   const { colorScheme, setColorScheme, isDarkColorScheme } = useColorScheme();
   const [isColorSchemeLoaded, setIsColorSchemeLoaded] = useState(false);
   const queryClient = new QueryClient();
+  const favoritesHookValue = useFavorites();
 
   useEffect(() => {
     (async () => {
@@ -90,15 +93,17 @@ export default function RootLayout() {
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider value={isDarkColorScheme ? DARK_THEME : LIGHT_THEME}>
-        <Stack>
-          <Stack.Screen name="index" options={{ title: "Start", headerRight, animation: 'none' }} />
-          <Stack.Screen name="menu" options={{ title: "Menu", presentation: 'modal', animation: 'fade' }} />
-          <Stack.Screen name="find-closest" options={{ title: "Searching", headerRight, animation: 'fade' }} />
-          <Stack.Screen name="stop/[stopId]" options={{ title: "Stop", headerRight, animation: 'fade' }} />
-          <Stack.Screen name="trip/[tripId]" options={{ title: "Trip", headerRight, animation: 'fade' }} />
-          <Stack.Screen name="+not-found" options={{ title: "Not Found", headerRight, }} />
-        </Stack>
-        <StatusBar style="auto" />
+        <FavoritesContext.Provider value={favoritesHookValue}>
+          <Stack>
+            <Stack.Screen name="index" options={{ title: "Start", headerRight, animation: 'none' }} />
+            <Stack.Screen name="menu" options={{ title: "Menu", presentation: 'modal', animation: 'fade' }} />
+            <Stack.Screen name="find-closest" options={{ title: "Searching", headerRight, animation: 'fade' }} />
+            <Stack.Screen name="stop/[stopId]" options={{ title: "Stop", headerRight, animation: 'fade' }} />
+            <Stack.Screen name="trip/[tripId]" options={{ title: "Trip", headerRight, animation: 'fade' }} />
+            <Stack.Screen name="+not-found" options={{ title: "Not Found", headerRight, }} />
+          </Stack>
+          <StatusBar style="auto" />
+        </FavoritesContext.Provider>
       </ThemeProvider>
     </QueryClientProvider>
   );

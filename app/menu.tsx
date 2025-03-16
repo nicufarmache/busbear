@@ -1,12 +1,18 @@
-import { Pressable, Text, View, Alert } from "react-native";
+import { useContext } from "react";
+import { ScrollView, Text, View, Alert } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Link } from "expo-router";
 import * as Updates from 'expo-updates';
 import { useColorScheme } from "@/hooks/useColorScheme";
 import { Button } from "@/components/basic/Button";
+import * as Application from 'expo-application';
+import { SearchRestult } from '@/components/SearchResult';
+import { FavoritesContext } from '@/contexts/Favorites';
+import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 
 export default function MenuScreen() {
   const { setColorScheme } = useColorScheme();
+  const { favorites } = useContext(FavoritesContext);
   async function onFetchUpdateAsync() {
     try {
       const update = await Updates.checkForUpdateAsync();
@@ -26,47 +32,49 @@ export default function MenuScreen() {
     setColorScheme(theme)
   }
 
+  console.log("favorites:", favorites);
+
   return (
-    <View className="shadow-2xl flex-1 flex-column content-start items-start gap-4 m-4">
-      <Link asChild replace className="color-primary" href="/find-closest">
-        <Button className="bg-green-400"><Text>Find closest Stop</Text></Button>
-      </Link>
-      <Link asChild replace className="color-primary mb-16" href="/search">
-        <Button className="bg-green-400"><Text>Search</Text></Button>
-      </Link>
-      <Link asChild replace className="color-primary" href="/stop/900100003">
-        <Button className="bg-teal-400"><Text>Alexanderplatz</Text></Button>
-      </Link>
-      <Link asChild replace className="color-primary" href="/stop/900017101">
-        <Button className="bg-teal-400"><Text>Mehringdamm</Text></Button>
-      </Link>
-      <Link asChild replace className="color-primary" href="/stop/900013102">
-        <Button className="bg-teal-400"><Text>Kotti</Text></Button>
-      </Link>
-      <Link asChild replace className="color-primary" href="/stop/900120005">
-        <Button className="bg-teal-400"><Text>Ostbahnhof</Text></Button>
-      </Link>
-      <Link asChild replace className="color-primary" href="/stop/900120003">
-        <Button className="bg-teal-400"><Text>Ostkreutz</Text></Button>
-      </Link>
-      <Link asChild replace className="color-primary mb-16" href="/stop/900014106">
-        <Button className="bg-teal-400"><Text>Lausitzer Platz</Text></Button>
-      </Link>
-      <View className="flex flex-column gap-4">
-        <Button
-          onPress={() => updateColorScheme("light")}
-          className="bg-green-100 mr-auto"
-        >
-          <Text className="color-green-800">Light mode</Text>
-        </Button>
-        <Button
-          onPress={() => updateColorScheme("dark")}
-          className="bg-green-800 mr-auto"
-        >
-          <Text className="color-green-100">Dark mode</Text>
-        </Button>
-      </View>
-      <Button onPress={onFetchUpdateAsync} className="color-primary mb-16 bg-green-400"><Text>Check for updates</Text></Button>
+    <View className='flex flex-col h-full'>
+      <ScrollView contentContainerClassName='flex flex-col gap-16 p-4'>
+        <View className='flex flex-col gap-2 min-h-96'>
+          {favorites?.map(({ name, stopId }: { name: string, stopId: string }) =>
+            <SearchRestult key={stopId} name={name} stopId={stopId} />
+          )}
+          <View className="flex flex-row justify-end gap-4 mt-2">
+            <Link asChild href="/search">
+              <Button className="bg-muted overflow-hidden relative color-primary p-3 gap-3 flex-row justify-center items-center">
+                <Text className='color-primary text-xl'>{favorites?.length ? 'Add more favorites' : 'Add favorites'}</Text>
+                <Text className='color-primary text-xl'><MaterialIcons name="add" size={24} /></Text>
+              </Button>
+            </Link>
+          </View>
+        </View>
+        <View className="flex flex-row justify-end gap-4">
+
+        </View>
+        <View className="flex flex-row justify-between gap-4">
+          <Button
+            onPress={() => updateColorScheme("light")}
+            className="bg-green-100 flex-1"
+          >
+            <Text className="color-green-800 text-center">Light mode</Text>
+          </Button>
+          <Button
+            onPress={() => updateColorScheme("dark")}
+            className="bg-green-800 flex-1"
+          >
+            <Text className="color-green-100 text-center">Dark mode</Text>
+          </Button>
+        </View>
+        <View className="flex flex-row gap-4 align-center justify-between">
+          <View className="flex flex-column gap-0">
+            <Text className="color-primary">App Version: {Application.nativeApplicationVersion}</Text>
+            <Text className="color-primary">Build: {Application.nativeBuildVersion}</Text>
+          </View>
+          <Button onPress={onFetchUpdateAsync} className="color-primary  bg-green-400"><Text>Check for updates</Text></Button>
+        </View>
+      </ScrollView>
     </View>
   );
 }
