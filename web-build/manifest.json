@@ -1,0 +1,46 @@
+{
+  "background_color": "#FFAD47",
+  "display": "standalone",
+  "lang": "en",
+  "name": "Berlin Transit Board",
+  "short_name": "BerlinTransitBoard",
+  "start_url": "/?utm_source=web_app_manifest",
+  "orientation": "portrait",
+  "description": "Show you the next available trains or buses at the stop closest to you.",
+  "icons": [
+    {
+      "src": "pwa-assets/icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "pwa-assets/icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "pwa-assets/screenshot-narrow.png",
+      "sizes": "1024x1794",
+      "type": "image/png",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "pwa-assets/screenshot-wide.png",
+      "sizes": "2156x1800",
+      "type": "image/png",
+      "form_factor": "wide"
+    }
+  ],
+  "related_applications": [
+    {
+      "platform": "play",
+      "url": "http://play.google.com/store/apps/details?id=com.nicufrm.BerlinTransitBoard",
+      "id": "com.nicufrm.BerlinTransitBoard"
+    }
+  ],
+  "prefer_related_applications": true
+}

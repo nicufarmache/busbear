@@ -5,7 +5,7 @@ export function useColorScheme() {
     useNativewindColorScheme();
   return {
     colorScheme: colorScheme ?? 'dark',
-    isDarkColorScheme: colorScheme === 'dark',
+    isDarkColorScheme: (colorScheme ?? 'dark') === 'dark',
     setColorScheme,
     toggleColorScheme,
   };

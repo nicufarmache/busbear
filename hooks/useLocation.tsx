@@ -1,8 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import * as ExpoLocation from 'expo-location';
-import type { Location } from '@/lib/api'
 
-async function getLocation(): Promise<Location> {
+async function getLocation() {
   let { status } = await ExpoLocation.requestForegroundPermissionsAsync();
   if (status !== 'granted') {
     throw new Error('Permission to access location was denied');
