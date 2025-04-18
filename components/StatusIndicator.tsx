@@ -94,8 +94,8 @@ export function StatusIndicator() {
   return (
     <View>
       <Pressable
-        className="w-32 flex-row justify-between p-2 rounded-2xl bg-muted shadow-2xl shadow-muted/50"
-        onPress={() => queryClient.invalidateQueries()}
+        className="w-32 flex-row justify-between p-2 rounded-2xl bg-muted shadow-2xl shadow-muted/50 opacity-20"
+        onPressIn={() => queryClient.invalidateQueries()}
       >
         <MaterialIcons
           className={calculateClassName(locationsState)}

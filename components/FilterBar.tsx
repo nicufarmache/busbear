@@ -62,34 +62,34 @@ export function FilterBar( { elements, onChange }: { elements: FilterElement[], 
         <Button 
           key={element.name}
           style={vars({ '--filter-bar-color': element.color ?? '#770000'})} 
-          className={`bg-[--filter-bar-color] border border-1 px-4 ${ifSelected(element.name, '', 'opacity-25')}`}
+          className={`bg-[--filter-bar-color] border border-1 border-transparent px-4 ${ifSelected(element.name, '', 'opacity-25')}`}
           onPress={() => onElementPress(element)}
         >
-          <Text className='color-primary'>{ element.name }</Text>
+          <Text className='text-white'>{ element.name }</Text>
         </Button>) 
       }
       { hasHidden && !showAll &&
         <Button 
-          className={`bg-transparent border border-1 border-muted  px-4`}
+          className={`bg-muted border border-1 border-muted  px-4`}
           onPress={showMore}
         >
-          <Text className='color-primary'>Show More</Text>
+          <Text className='color-primary'>...more</Text>
         </Button>
       }
       { hasHidden && showAll &&
         <Button 
-          className={`bg-transparent border border-1 border-muted  px-4`}
+          className={`bg-muted border border-1 border-muted  px-4`}
           onPress={showLess}
         >
-          <Text className='color-primary'>Show Less</Text>
+          <Text className='color-primary'>show less</Text>
         </Button>
       }
       { selected.length > 0 &&
         <Button 
-          className={`bg-transparent border border-1 border-muted  px-4`}
+          className={`bg-muted border border-1 border-muted  px-4`}
           onPress={deselectAll}
         >
-          <Text className='color-primary'>Select All</Text>
+          <Text className='color-primary'>reset</Text>
         </Button>
       }
     </View>

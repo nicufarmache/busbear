@@ -1,15 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ScrollView, Text } from 'react-native';
+import { ScrollView, Text, View } from 'react-native';
+import { RefreshControl } from 'react-native-web-refresh-control'
 import { useDepartures } from '@/hooks/useDepartures';
 import { useStop } from '@/hooks/useStop';
 import { useRouter, useLocalSearchParams, Link } from 'expo-router';
 import { useQueryClient } from '@tanstack/react-query'
-import { AppView } from '@/components/AppView';
 import { Card } from '@/components/basic/Card';
 import { Button } from '@/components/basic/Button';
 import { TripCard } from '@/components/TripCard';
 import { FilterBar } from '@/components/FilterBar';
-import type { Departure } from '@/lib/api';
 import { getColor } from '@/lib/colors';
 import { unique } from '@/lib/unique';
 import { sortBy } from '@/lib/sort';
@@ -35,6 +34,10 @@ export default function StopScreen() {
     refetch 
   } = useDepartures({ stopId, enabled: !!stopId })
 
+  function onTripPress(tripId: string) {
+    router.push(`/trip/${tripId}`);
+  }
+
   function onRefetchPress() {
     queryClient.resetQueries();
     queryClient.invalidateQueries();
@@ -43,16 +46,11 @@ export default function StopScreen() {
     router.replace('/find-closest');
   }
 
-  type ProcessedDeparture = Departure & {
-    isFirst: boolean;
-    extraTimes?: string[];
-  }
-
   const processedDepartures = useMemo(() => {
     return data?.departures
     ?.filter(trip => !!trip.when)
     ?.reduce((acc, newTrip) => {
-      const firstIndex = acc.findIndex(trip => (trip.line.name === newTrip.line.name && trip.direction === newTrip.direction))
+      const firstIndex = acc.findIndex(trip => (trip.line.name === newTrip.line?.name && trip.direction === newTrip.direction))
       const isFirst = firstIndex === -1;
       const isCanceled = newTrip.cancelled === true;
       if (!isFirst && !isCanceled) {
@@ -61,8 +59,8 @@ export default function StopScreen() {
       }
       acc.push({... newTrip, isFirst});
       return acc;
-    },[] as ProcessedDeparture[])
-    ?.sort((a, b) => (b.isFirst ? 1 : 0) - (a.isFirst ? 1 : 0));
+    },[] as any[])
+    ?.sort((a: any, b: any) => (b.isFirst ? 1 : 0) - (a.isFirst ? 1 : 0));
   }, [data]);
 
   const lineList = useMemo(() => {
@@ -95,13 +93,21 @@ export default function StopScreen() {
   }, [firstSmallCardIndex]);
 
   return (
-    <AppView>
-      <ScrollView contentContainerClassName='flex flex-col gap-2'>
-        <Text className='color-primary text-2xl font-bold mb-4'>{stop.isSuccess ? stop.data?.name ?? '???' : '...'}</Text>
+    <View className='flex flex-col h-full'>
+      <ScrollView 
+        contentContainerClassName='flex flex-col gap-2 p-4' 
+        refreshControl={<RefreshControl refreshing={false} onRefresh={onRefetchPress} />}
+      >
+        <Text className='color-primary mb-4 text-2xl font-bold'>{stop.isSuccess ? stop.data?.name ?? '???' : '...'}</Text>
         { lineList.length > 1 &&  
           <FilterBar elements={lineList} onChange={(selected) => setSelected(selected)} /> }
-        { isError && <Card className='flex-column gap-4'>
-          <Text className='color-primary'>Error: {error.message}</Text></Card> }
+        { isError && 
+          <Card className='bg-muted overflow-hidden relative color-primary p-4 flex-column gap-4 justify-center items-center'>
+            <Text className='color-primary/50 text-2xl'>Error fetching departures</Text>
+            <Text className='color-primary/50 text-md'>Please try again later</Text>
+            <Text className='color-primary/50 text-md'>Details: {error.message}</Text>
+          </Card>
+        }
         { isSuccess && filteredDepartures
             ?.slice(0, showMaxItems)
             ?.map((trip, index) => 
@@ -114,16 +120,26 @@ export default function StopScreen() {
               product={trip.line.product}
               color={getColor(trip.line).toUpperCase()}
               cancelled={trip.cancelled === true}
+              prognosis={trip.prognosisType ?? null}
               time={[trip.when, ...trip.extraTimes ?? []]}
-              debug={[
-                trip.prognosisType ?? 'no prognosis',
-              ]}
+              onPress={() => onTripPress(trip.tripId)}
+                debug={[trip.directionFlag === '1' ? '←' : (trip.directionFlag === '2' ? '→' : '')]}
             />)
         }
+        { isSuccess && filteredDepartures?.length === 0 && 
+          <Card className='bg-muted overflow-hidden relative color-primary pr-2 flex-row gap-2 justify-center items-center h-32'>
+            <Text className='color-primary/50 text-2xl'>No departures found</Text>
+          </Card>
+        }
+        { isPending &&
+          <Card className='bg-muted overflow-hidden relative color-primary pr-2 flex-row gap-2 justify-center items-center h-32'>
+            <Text className='color-primary/50 text-2xl'>Loading...</Text>
+          </Card>
+        }
       </ScrollView>
-      <Button onPress={onRefetchPress} className="bg-muted p-4 mr-auto">
-        <Text className='color-primary'>Refresh Location</Text>
+      <Button onPress={onRefetchPress} className="bg-muted shadow-2xl m-4 p-4 mr-auto">
+        <Text className='color-primary self-start'>Refresh Location</Text>
       </Button>
-    </AppView>
+    </View>
   );
 }

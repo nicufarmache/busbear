@@ -3,12 +3,13 @@ import { useLocation } from "@/hooks/useLocation";
 import { useStop } from "@/hooks/useStop";
 import { useStops } from "@/hooks/useStops";
 import { useDepartures } from "@/hooks/useDepartures";
-import { Redirect, Link } from "expo-router";
+import { Redirect } from "expo-router";
 import { AppView } from "@/components/AppView";
 import { useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/basic/Button";
 import { StartLoader } from "@/components/StartLoader";
 import { useEffect, useState } from "react";
+import { Card } from "@/components/basic/Card";
 
 let interval: NodeJS.Timeout | undefined;
 
@@ -26,7 +27,8 @@ export default function FindClosestScreen() {
     location?.data?.longitude
   )
   const stops = useStops({
-    location: location?.data,
+    latitude: location?.data?.latitude,
+    longitude: location?.data?.longitude,
     results: 1,
     enabled: stopsEnabled,
   });
@@ -69,7 +71,6 @@ export default function FindClosestScreen() {
           clearInterval(interval);
           interval = undefined;
         }
-        console.log("Interval:", interval, internalExtraPosition);
         setExtraPosition(internalExtraPosition);
       }, 50);
     }
@@ -77,18 +78,49 @@ export default function FindClosestScreen() {
     return () => clearInterval(interval);
   }, [position]);
 
+  const noError = !location.isError && !stops.isError && !departures.isError;
+
   return (
-    <AppView>
-      <View className='flex flex-col gap-2'>
-      <Text className='color-primary text-2xl font-bold mb-4'>Finding closest stop</Text>
-      <StartLoader statuses={statuses} position={position + extraPosition} />
-      <Button onPress={onRestart} className="bg-muted p-4 mr-auto">
-        <Text className='color-primary'>Retry</Text>
-      </Button>
-      </View>
-      {location.isSuccess && stops.isSuccess && departures.isSuccess && (   
-        <Redirect href={`/stop/${stops.data[0].id}`} />
-      )}
-    </AppView>
+    <View className='flex flex-col h-full'>
+      <AppView>
+        <View className='flex flex-col gap-2'>
+          <Text className='color-primary text-2xl font-bold mb-4'>Finding closest stop</Text>
+          { noError && <StartLoader big={true} statuses={statuses} position={position + extraPosition} /> }
+          { location.isError && 
+            <Card className='bg-muted overflow-hidden relative color-primary p-4 flex-column gap-4 justify-center items-center'>
+              <Text className='color-primary/50 text-2xl'>Error getting location</Text>
+              <Text className='color-primary/50 text-md'>Please make sure you have enabled location services</Text>
+              <Text className='color-primary/50 text-md'>Details: {location.error.message}</Text>
+              <Button onPress={onRestart} className="bg-muted shadow-2xl m-4 p-4 mr-auto">
+                <Text className='color-primary self-start'>Retry</Text>
+              </Button>
+            </Card>
+          }
+          { stops.isError && 
+            <Card className='bg-muted overflow-hidden relative color-primary p-4 flex-column gap-4 justify-center items-center'>
+              <Text className='color-primary/50 text-2xl'>Error fetching stops</Text>
+              <Text className='color-primary/50 text-md'>Please try again later</Text>
+              <Text className='color-primary/50 text-md'>Details: {stops.error.message}</Text>
+              <Button onPress={onRestart} className="bg-muted shadow-2xl m-4 p-4 mr-auto">
+                <Text className='color-primary self-start'>Retry</Text>
+              </Button>
+            </Card>
+          }
+          { departures.isError && 
+            <Card className='bg-muted overflow-hidden relative color-primary p-4 flex-column gap-4 justify-center items-center'>
+              <Text className='color-primary/50 text-2xl'>Error fetching departures</Text>
+              <Text className='color-primary/50 text-md'>Please try again later</Text>
+              <Text className='color-primary/50 text-md'>Details: {departures.error.message}</Text>
+              <Button onPress={onRestart} className="bg-muted shadow-2xl m-4 p-4 mr-auto">
+                <Text className='color-primary self-start'>Retry</Text>
+              </Button>
+            </Card>
+          }
+        </View>
+        {location.isSuccess && stops.isSuccess && departures.isSuccess && (   
+          <Redirect href={`/stop/${stops.data[0].id}`} />
+        )}
+      </AppView>
+    </View>
   );
 }
