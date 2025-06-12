@@ -1,5 +1,5 @@
-import { Pressable } from 'react-native';
 import { forwardRef } from 'react';
+import { Pressable } from 'react-native';
 
 export const Button = forwardRef(({ children, ...props }: any, ref) => {
   return (
@@ -8,3 +8,5 @@ export const Button = forwardRef(({ children, ...props }: any, ref) => {
     </Pressable>
   );
 });
+
+Button.displayName = 'Button';

@@ -1,14 +1,10 @@
-import { useState } from 'react';
-import { LayoutChangeEvent, ScrollView, Text, TextInput, View } from 'react-native';
 import { Card } from '@/components/basic/Card';
-import { Button } from '@/components/basic/Button';
+import { SearchRestult } from '@/components/SearchResult';
 import { useLocation } from '@/hooks/useLocation';
 import { useLocations } from '@/hooks/useLocations';
 import { useStops } from '@/hooks/useStops';
-import { cleanStopName } from '@/lib/api';
-import { Link } from 'expo-router';
-import MaterialIcons from "@expo/vector-icons/MaterialIcons";
-import { SearchRestult } from '@/components/SearchResult';
+import React, { useState } from 'react';
+import { ScrollView, Text, TextInput, View } from 'react-native';
 
 export default function SearchScreen() {
   const [ query, setQuery ] = useState('');
@@ -35,14 +31,8 @@ function SearchResults({ query }: { query: string }) {
     isFetching,
     isError,
     isSuccess,
-    isStale,
-    failureCount,
-    isRefetchError,
-    fetchStatus,
-    status,
     error,
     data,
-    refetch
   } = useLocations({ query: query ?? '', addresses: false, enabled: !!query });
   const location = useLocation();
   const stopsEnabled = !!(

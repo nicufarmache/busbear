@@ -1,7 +1,7 @@
-import { View, Text } from 'react-native';
-import { Button } from './basic/Button';
 import { vars } from 'nativewind';
 import { useEffect, useState } from 'react';
+import { Text, View } from 'react-native';
+import { Button } from './basic/Button';
 
 type FilterElement = {
   name: string;

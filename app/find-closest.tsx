@@ -1,20 +1,27 @@
-import { Text, View } from "react-native";
+import { AppView } from "@/components/AppView";
+import { Button } from "@/components/basic/Button";
+import { Card } from "@/components/basic/Card";
+import { StartLoader } from "@/components/StartLoader";
+import { useDepartures } from "@/hooks/useDepartures";
 import { useLocation } from "@/hooks/useLocation";
 import { useStop } from "@/hooks/useStop";
 import { useStops } from "@/hooks/useStops";
-import { useDepartures } from "@/hooks/useDepartures";
-import { Redirect } from "expo-router";
-import { AppView } from "@/components/AppView";
 import { useQueryClient } from "@tanstack/react-query";
-import { Button } from "@/components/basic/Button";
-import { StartLoader } from "@/components/StartLoader";
+import { Redirect } from "expo-router";
 import { useEffect, useState } from "react";
-import { Card } from "@/components/basic/Card";
+import { Text, View } from "react-native";
 
 let interval: NodeJS.Timeout | undefined;
 
 const PROGRESS_STEP = 0.03;
 const PROGRESS_MAX = 0.9;
+
+const STATUSES = [
+  { label: 'Getting Location' },
+  { label: 'Finding Stop' },
+  { label: 'Getting Departures' },
+  { label: 'Done' },
+];
 
 export default function FindClosestScreen() {
   const [position, setPosition] = useState(0);
@@ -33,6 +40,7 @@ export default function FindClosestScreen() {
     enabled: stopsEnabled,
   });
   const departuresEnabled = !!(stopsEnabled && stops.data?.[0]?.id);
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const stop = useStop({ id: stops.data?.[0]?.id ?? '', enabled: departuresEnabled });
   const departures = useDepartures({ stopId: stops.data?.[0]?.id, enabled: departuresEnabled })
 
@@ -42,13 +50,6 @@ export default function FindClosestScreen() {
     queryClient.removeQueries();
     queryClient.clear()
   }
-
-  const statuses = [
-    { label: 'Getting Location' },
-    { label: 'Finding Stop' },
-    { label: 'Getting Departures' },
-    { label: 'Done' },
-  ]
 
   let newPosition = 1;
   if (location.isSuccess) newPosition = 2;
@@ -63,7 +64,7 @@ export default function FindClosestScreen() {
     if (interval) clearInterval(interval);
     let internalExtraPosition = 0;
     setExtraPosition(0);
-    if (position < statuses.length) {
+    if (position < STATUSES.length) {
       interval = setInterval(() => {
         internalExtraPosition = internalExtraPosition + PROGRESS_STEP
         if (internalExtraPosition > PROGRESS_MAX) { 
@@ -85,7 +86,7 @@ export default function FindClosestScreen() {
       <AppView>
         <View className='flex flex-col gap-2'>
           <Text className='color-primary text-2xl font-bold mb-4'>Finding closest stop</Text>
-          { noError && <StartLoader big={true} statuses={statuses} position={position + extraPosition} /> }
+          { noError && <StartLoader big={true} statuses={STATUSES} position={position + extraPosition} /> }
           { location.isError && 
             <Card className='bg-muted overflow-hidden relative color-primary p-4 flex-column gap-4 justify-center items-center'>
               <Text className='color-primary/50 text-2xl'>Error getting location</Text>

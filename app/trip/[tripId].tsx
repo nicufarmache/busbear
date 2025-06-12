@@ -1,16 +1,13 @@
-import { useEffect, useMemo, useState, useRef } from 'react';
-import { LayoutChangeEvent, ScrollView, Text, View } from 'react-native';
-import { RefreshControl } from 'react-native-web-refresh-control'
-import { useDepartures } from '@/hooks/useDepartures';
-import { useTrip } from '@/hooks/useTrip';
-import { useRouter, useLocalSearchParams, Link } from 'expo-router';
 import { Card } from '@/components/basic/Card';
-import { Button } from '@/components/basic/Button';
 import { StartLoader } from '@/components/StartLoader';
+import { useTrip } from '@/hooks/useTrip';
 import { cleanStopName } from '@/lib/api';
-import { useQueryClient } from '@tanstack/react-query';
-import { set } from 'date-fns';
 import { isInInterval } from '@/lib/time';
+import { useQueryClient } from '@tanstack/react-query';
+import { useLocalSearchParams } from 'expo-router';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { LayoutChangeEvent, ScrollView, Text, View } from 'react-native';
+import { RefreshControl } from 'react-native-web-refresh-control';
 
 function clamp(min: number, max: number, value: number) {
   return Math.min(Math.max(min, value), max);
@@ -26,21 +23,13 @@ export default function TripScreen() {
   const [ insideHeight, setInsideHeight ] = useState(0);
   const [ timeoutId, setTimeoutId ] = useState<NodeJS.Timeout | undefined>(undefined);
   const scrolViewRef = useRef<ScrollView>(null);
-  const router = useRouter();
   const { tripId } = useLocalSearchParams<{ tripId: string }>();
   const { 
     isPending,
-    isFetching,
     isError,
     isSuccess,
-    isStale,
-    failureCount,
-    isRefetchError,
-    fetchStatus,
-    status,
     error,
     data,
-    refetch 
   } = useTrip({ id: tripId ?? '', enabled: !!tripId });
 
   const position = useMemo(() => {

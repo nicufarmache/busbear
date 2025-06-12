@@ -1,19 +1,19 @@
 import "@/global.css";
 
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { Theme, ThemeProvider, DefaultTheme } from "@react-navigation/native";
-import { Stack, Link, router } from "expo-router";
-import * as SplashScreen from 'expo-splash-screen';
-import { useState, useEffect } from "react";
-import { Platform, View, Text, Button, Pressable } from "react-native";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { NAV_THEME } from "@/constants/colors";
-import { useColorScheme } from "@/hooks/useColorScheme";
-import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { StatusIndicator } from "@/components/StatusIndicator";
-import { StatusBar } from 'expo-status-bar';
+import { NAV_THEME } from "@/constants/colors";
 import { FavoritesContext } from '@/contexts/Favorites';
+import { useColorScheme } from "@/hooks/useColorScheme";
 import { useFavorites } from '@/hooks/useFavorites';
+import MaterialIcons from "@expo/vector-icons/MaterialIcons";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { DefaultTheme, Theme, ThemeProvider } from "@react-navigation/native";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Stack, router } from "expo-router";
+import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect, useState } from "react";
+import { Platform, Pressable, View } from "react-native";
 
 // Prevent the splash screen from auto-hiding before getting the color scheme.
 SplashScreen.preventAutoHideAsync();
@@ -35,7 +35,7 @@ const DARK_THEME: Theme = {
 
 export {
   // Catch any errors thrown by the Layout component.
-  ErrorBoundary,
+  ErrorBoundary
 } from "expo-router";
 
 export const unstable_settings = {

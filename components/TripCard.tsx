@@ -1,9 +1,9 @@
-import { View, Text } from "react-native";
-import { Card } from "./basic/Card"
-import { vars } from 'nativewind';
 import { formatTime } from "@/lib/time";
-import { useState } from "react";
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import { vars } from 'nativewind';
+import { useState } from "react";
+import { Text, View } from "react-native";
+import { Card } from "./basic/Card";
 
 type CardProps = {
   type?: 'small' | 'large',
@@ -32,7 +32,7 @@ export function TripCard ({
   debug,
   onPress
 }: CardProps) {
-  const [ showDebug, setShowDebug ] = useState(true);
+  const [ showDebug ] = useState(true);
 
   const ifLarge = (large: string, small?:string) => (type === 'large' ? large: small ?? '');
   const ifLongName = (large: string, small?:string) => (name.length > 3 ? large: small ?? '');

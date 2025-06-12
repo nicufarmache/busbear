@@ -1,18 +1,18 @@
-import { useEffect, useMemo, useState } from 'react';
-import { ScrollView, Text, View } from 'react-native';
-import { RefreshControl } from 'react-native-web-refresh-control'
+import { Button } from '@/components/basic/Button';
+import { Card } from '@/components/basic/Card';
+import { FilterBar } from '@/components/FilterBar';
+import { TripCard } from '@/components/TripCard';
 import { useDepartures } from '@/hooks/useDepartures';
 import { useStop } from '@/hooks/useStop';
-import { useRouter, useLocalSearchParams, Link } from 'expo-router';
-import { useQueryClient } from '@tanstack/react-query'
-import { Card } from '@/components/basic/Card';
-import { Button } from '@/components/basic/Button';
-import { TripCard } from '@/components/TripCard';
-import { FilterBar } from '@/components/FilterBar';
 import { getColor } from '@/lib/colors';
-import { unique } from '@/lib/unique';
 import { sortBy } from '@/lib/sort';
+import { unique } from '@/lib/unique';
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
+import { useQueryClient } from '@tanstack/react-query';
+import { Link, useLocalSearchParams, useRouter } from 'expo-router';
+import { useEffect, useMemo, useState } from 'react';
+import { ScrollView, Text, View } from 'react-native';
+import { RefreshControl } from 'react-native-web-refresh-control';
 
 export default function StopScreen() {
   const [selected, setSelected] = useState<string[]>([]);
@@ -20,19 +20,26 @@ export default function StopScreen() {
   const router = useRouter();
   const { stopId } = useLocalSearchParams<{ stopId: string }>();
   const stop = useStop({ id: stopId ?? '', enabled: !!stopId });
+  // const {
+  //   isPending,
+  //   isFetching,
+  //   isError,
+  //   isSuccess,
+  //   isStale,
+  //   failureCount,
+  //   isRefetchError,
+  //   fetchStatus,
+  //   status,
+  //   error,
+  //   data,
+  //   refetch
+  // }
   const { 
     isPending,
-    isFetching,
     isError,
     isSuccess,
-    isStale,
-    failureCount,
-    isRefetchError,
-    fetchStatus,
-    status,
     error,
     data,
-    refetch 
   } = useDepartures({ stopId, enabled: !!stopId })
 
   function onTripPress(tripId: string) {
