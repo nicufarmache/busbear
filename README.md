@@ -27,3 +27,7 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
    rm -rf $TMPDIR/metro-cache
    npx expo start --clear
    ```
+
+## Updates
+
+`eas update --channel production --rollout-percentage=100 --message "message"`
