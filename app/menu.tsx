@@ -9,7 +9,7 @@ import * as Application from 'expo-application';
 import { Link } from "expo-router";
 import * as Updates from 'expo-updates';
 import { useContext } from "react";
-import { Alert, ScrollView, Text, View } from "react-native";
+import { Alert, Platform, ScrollView, Text, View } from "react-native";
 
 export default function MenuScreen() {
   const { setColorScheme } = useColorScheme();
@@ -68,13 +68,15 @@ export default function MenuScreen() {
             <Text className="color-green-100 text-center">Dark mode</Text>
           </Button>
         </View>
-        <View className="flex flex-row gap-4 align-center justify-between">
-          <View className="flex flex-column gap-0">
-            <Text className="color-primary">App Version: {Application.nativeApplicationVersion}</Text>
-            <Text className="color-primary">Build: {Application.nativeBuildVersion}</Text>
+        { Platform.OS !== 'web' &&
+          <View className="flex flex-row gap-4 align-center justify-between">
+            <View className="flex flex-column gap-0">
+              <Text className="color-primary">App Version: {Application.nativeApplicationVersion}</Text>
+              <Text className="color-primary">Build: {Application.nativeBuildVersion}</Text>
+            </View>
+            <Button onPress={onFetchUpdateAsync} className="color-primary  bg-green-400"><Text>Check for updates</Text></Button>
           </View>
-          <Button onPress={onFetchUpdateAsync} className="color-primary  bg-green-400"><Text>Check for updates</Text></Button>
-        </View>
+        }
       </ScrollView>
     </AppView>
   );
