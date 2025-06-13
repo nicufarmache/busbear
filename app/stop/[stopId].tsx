@@ -1,3 +1,4 @@
+import { AppView } from '@/components/AppView';
 import { Button } from '@/components/basic/Button';
 import { Card } from '@/components/basic/Card';
 import { FilterBar } from '@/components/FilterBar';
@@ -101,7 +102,7 @@ export default function StopScreen() {
   }, [firstSmallCardIndex]);
 
   return (
-    <View className='flex flex-col h-full'>
+    <AppView>
       <ScrollView 
         contentContainerClassName='flex flex-col gap-2 p-4' 
         refreshControl={<RefreshControl refreshing={false} onRefresh={onRefetchPress} />}
@@ -156,6 +157,6 @@ export default function StopScreen() {
           </Button>
         </Link>
       </View>
-    </View>
+    </AppView>
   );
 }

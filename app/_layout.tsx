@@ -14,6 +14,9 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from "react";
 import { Platform, Pressable, View } from "react-native";
+// import { SafeAreaView } from "react-native-safe-area-context";
+import * as SystemUI from "expo-system-ui";
+import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 
 // Prevent the splash screen from auto-hiding before getting the color scheme.
 SplashScreen.preventAutoHideAsync();
@@ -42,17 +45,19 @@ export const unstable_settings = {
   initialRouteName: 'index',
 };
 
-const headerRight = () => (
-  <View className="flex flex-row gap-4 items-center justify-center web:mr-4">
-    <StatusIndicator />
-      <Pressable
-        className="flex flex-row gap-4 items-center justify-center mt-0.5"
-        onPressIn={() => router.navigate("/menu")}
-      >
-      <MaterialIcons className="color-primary" name="menu" size={24} />
-      </Pressable>
-  </View>
-);
+const headerRight = () => {
+  return (
+    <View className="flex flex-row gap-4 items-center justify-center web:mr-4" style={{ marginTop: 0 }}>
+      <StatusIndicator />
+        <Pressable
+          className="flex flex-row gap-4 items-center justify-center mt-0.5"
+          onPressIn={() => router.navigate("/menu")}
+        >
+        <MaterialIcons className="color-primary" name="menu" size={24} />
+        </Pressable>
+    </View>
+  )
+};
 
 
 export default function RootLayout() {
@@ -60,10 +65,12 @@ export default function RootLayout() {
   const [isColorSchemeLoaded, setIsColorSchemeLoaded] = useState(false);
   const queryClient = new QueryClient();
   const favoritesHookValue = useFavorites();
+  const insets = useSafeAreaInsets();
 
   useEffect(() => {
     (async () => {
       const theme = await AsyncStorage.getItem("theme");
+      SystemUI.setBackgroundColorAsync(theme === "dark" ? "black" : "white");
       if (Platform.OS === "web") {
         // Adds the background color to the html element to prevent white background on overscroll.
         document.documentElement.classList.add("bg-background");
@@ -76,7 +83,6 @@ export default function RootLayout() {
       const colorTheme = theme === "dark" ? "dark" : "light";
       if (colorTheme !== colorScheme) {
         setColorScheme(colorTheme);
-
         setIsColorSchemeLoaded(true);
         return;
       }
@@ -91,20 +97,22 @@ export default function RootLayout() {
   }
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <ThemeProvider value={isDarkColorScheme ? DARK_THEME : LIGHT_THEME}>
-        <FavoritesContext.Provider value={favoritesHookValue}>
-          <Stack>
-            <Stack.Screen name="index" options={{ title: "Start", headerRight, animation: 'none' }} />
-            <Stack.Screen name="menu" options={{ title: "Menu", presentation: 'modal', animation: 'fade' }} />
-            <Stack.Screen name="find-closest" options={{ title: "Searching", headerRight, animation: 'fade' }} />
-            <Stack.Screen name="stop/[stopId]" options={{ title: "Stop", headerRight, animation: 'fade' }} />
-            <Stack.Screen name="trip/[tripId]" options={{ title: "Trip", headerRight, animation: 'fade' }} />
-            <Stack.Screen name="+not-found" options={{ title: "Not Found", headerRight, }} />
-          </Stack>
-          <StatusBar style="auto" />
-        </FavoritesContext.Provider>
-      </ThemeProvider>
-    </QueryClientProvider>
+    <SafeAreaProvider>
+      <QueryClientProvider client={queryClient}>
+        <ThemeProvider value={isDarkColorScheme ? DARK_THEME : LIGHT_THEME}>
+          <FavoritesContext.Provider value={favoritesHookValue}>
+            <Stack>
+              <Stack.Screen name="index" options={{ title: "Start", headerRight, animation: 'none' }} />
+              <Stack.Screen name="menu" options={{ title: "Menu", presentation: 'modal', animation: 'fade' }} />
+              <Stack.Screen name="find-closest" options={{ title: "Searching", headerRight, animation: 'fade' }} />
+              <Stack.Screen name="stop/[stopId]" options={{ title: "Stop", headerRight, animation: 'fade' }} />
+              <Stack.Screen name="trip/[tripId]" options={{ title: "Trip", headerRight, animation: 'fade' }} />
+              <Stack.Screen name="+not-found" options={{ title: "Not Found", headerRight, }} />
+            </Stack>
+            <StatusBar style="auto"/>
+          </FavoritesContext.Provider>
+        </ThemeProvider>
+      </QueryClientProvider>
+    </SafeAreaProvider>
   );
 }

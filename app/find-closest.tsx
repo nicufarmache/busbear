@@ -82,8 +82,8 @@ export default function FindClosestScreen() {
   const noError = !location.isError && !stops.isError && !departures.isError;
 
   return (
-    <View className='flex flex-col h-full'>
-      <AppView>
+    <AppView>
+      <View className="flex-1 flex-column content-start gap-4 m-4">
         <View className='flex flex-col gap-2'>
           <Text className='color-primary text-2xl font-bold mb-4'>Finding closest stop</Text>
           { noError && <StartLoader big={true} statuses={STATUSES} position={position + extraPosition} /> }
@@ -121,7 +121,7 @@ export default function FindClosestScreen() {
         {location.isSuccess && stops.isSuccess && departures.isSuccess && (   
           <Redirect href={`/stop/${stops.data[0].id}`} />
         )}
-      </AppView>
-    </View>
+      </View>
+    </AppView>
   );
 }

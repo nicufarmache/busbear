@@ -1,3 +1,4 @@
+import { AppView } from '@/components/AppView';
 import { Card } from '@/components/basic/Card';
 import { SearchRestult } from '@/components/SearchResult';
 import { useLocation } from '@/hooks/useLocation';
@@ -9,7 +10,7 @@ import { ScrollView, Text, TextInput, View } from 'react-native';
 export default function SearchScreen() {
   const [ query, setQuery ] = useState('');
   return (
-    <View className='flex flex-col h-full'>
+    <AppView>
       <ScrollView
         contentContainerClassName='flex flex-col gap-2 p-4'
       >
@@ -21,7 +22,7 @@ export default function SearchScreen() {
         />
         <SearchResults query={query} />
       </ScrollView>
-    </View>
+    </AppView>
   );
 }
 

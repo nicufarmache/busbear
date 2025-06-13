@@ -58,7 +58,6 @@ export function StatusIndicator() {
   );
 
   const updateState = (key: string, state: QueryState<any, any> | null) => {
-    // console.log(key, state)
     if (key === "departures") {
       setDeparturesState(state);
     }

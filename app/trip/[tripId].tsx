@@ -1,3 +1,4 @@
+import { AppView } from '@/components/AppView';
 import { Card } from '@/components/basic/Card';
 import { StartLoader } from '@/components/StartLoader';
 import { useTrip } from '@/hooks/useTrip';
@@ -38,7 +39,6 @@ export default function TripScreen() {
     if ((stopovers?.length ?? 0) === 0) return 0;
     
     const result = data.trip.stopovers.findIndex((stopover, index) => {
-      console.log('checking the interval', getStopoverTime(stopover), getStopoverTime(stopovers[index + 1]));
       return isInInterval(getStopoverTime(stopover), getStopoverTime(stopovers[index + 1]));
     });
 
@@ -51,12 +51,10 @@ export default function TripScreen() {
   }
 
   function onScrollViewLayout(e: LayoutChangeEvent) {
-    console.log('onScrollViewLayout', e.nativeEvent.layout.height);
     setHeight(e.nativeEvent.layout.height);
   }
 
   function onScrollInsideViewLayout(e: LayoutChangeEvent) {
-    console.log('onScrollInsideViewLayout', e.nativeEvent.layout.height);
     setInsideHeight(e.nativeEvent.layout.height);
   }
 
@@ -66,14 +64,13 @@ export default function TripScreen() {
       const halfScreen = height / 2;
       const count = (data?.trip?.stopovers?.length ?? 0) + 1;
       const newHeight = clamp(0, insideHeight, Math.round(insideHeight * position / count) - halfScreen);
-      console.log('Scrolling to', newHeight, 'of', height);
       scrolViewRef.current?.scrollTo({ y: newHeight, animated: true });
     }, 100));
     return () => clearTimeout(timeoutId);
   }, [height, insideHeight, position]);
 
   return (
-    <View className='flex flex-col h-full'>
+    <AppView>
       <View className='flex flex-col gap-2 p-4'>
       { isError && 
           <Card className='bg-muted overflow-hidden relative color-primary p-4 flex-column gap-4 justify-center items-center'>
@@ -108,6 +105,6 @@ export default function TripScreen() {
           </View>
         }
       </ScrollView>
-    </View>
+    </AppView>
   );
 }
