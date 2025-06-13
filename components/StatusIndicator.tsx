@@ -1,10 +1,9 @@
-import { useState, useEffect } from "react";
-import { View } from "react-native";
-import { QueryState, useQueryClient } from "@tanstack/react-query";
-import { cssInterop } from "nativewind";
 import MaterialCommunityIcons from "@expo/vector-icons/MaterialCommunityIcons";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
-import { Pressable } from "react-native";
+import { QueryState, useQueryClient } from "@tanstack/react-query";
+import { cssInterop } from "nativewind";
+import { useEffect, useState } from "react";
+import { Pressable, View } from "react-native";
 
 cssInterop(MaterialIcons, {
   className: {
@@ -59,7 +58,6 @@ export function StatusIndicator() {
   );
 
   const updateState = (key: string, state: QueryState<any, any> | null) => {
-    // console.log(key, state)
     if (key === "departures") {
       setDeparturesState(state);
     }

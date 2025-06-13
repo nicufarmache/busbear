@@ -1,5 +1,5 @@
-import { View, Text } from "react-native";
 import { vars } from 'nativewind';
+import { Text, View } from "react-native";
 
 function Element(props: { label: string, isFirst?:boolean, on?: boolean, loaded?: number, here?: boolean, big?: boolean }) {
   const big = props.big === true;
@@ -18,7 +18,7 @@ function Element(props: { label: string, isFirst?:boolean, on?: boolean, loaded?
         { !props.isFirst && 
           <View key='background' className={`${line} absolute top-[--stop-element-top] h-[--stop-element-max-height] border-muted`}></View> }
         { !props.isFirst && 
-          <View key='foreground' className={`${line} absolute top-[--stop-element-top] h-[--stop-element-height] ${lineHeight == 0 ? 'opacity-0':''} bg-green-400 border-green-400`}></View> }
+          <View key='foreground' className={`${line} absolute top-[--stop-element-top] h-[--stop-element-height] ${lineHeight === 0 ? 'opacity-0':''} bg-green-400 border-green-400`}></View> }
         <View className={`absolute inset-0 z-50 ${circle} ${props.on ? ' border-green-400' : 'border-muted'} `}></View>
       </View>
       <Text className={`${props.here ? 'color-primary' : 'color-primary/50'}  ${big ? 'text-4xl' : 'text-xl'}`}>{props.label}</Text>
