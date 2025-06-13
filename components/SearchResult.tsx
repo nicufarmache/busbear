@@ -7,7 +7,7 @@ import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { Favorite } from '@/hooks/useFavorites';
 import { FavoritesContext } from '@/contexts/Favorites';
 
-export function SearchRestult({ name, stopId }: { name: string, stopId: string }) {
+export function SearchRestult({ name, stopId, replaceRoute = false }: { name: string, stopId: string, replaceRoute?: boolean }) {
   const { favorites, addFavorite, removeFavorite } = useContext(FavoritesContext);
   const starred = favorites?.find((favorite: Favorite) => favorite.stopId === stopId) !== undefined;
   const setAsFavorite = () => {
@@ -19,7 +19,7 @@ export function SearchRestult({ name, stopId }: { name: string, stopId: string }
     }
   }
   return (
-    <Link asChild className="color-primary" href={`/stop/${stopId}`}>
+    <Link asChild replace={replaceRoute} className="color-primary" href={`/stop/${stopId}`}>
       <Button className="bg-muted overflow-hidden relative color-primary p-0 flex-row justify-between items-center">
         <Text className='p-3 color-primary text-xl'>{cleanStopName(name)}</Text>
         <Button className="p-3 m-0" onPress={setAsFavorite}>

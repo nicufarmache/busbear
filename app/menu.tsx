@@ -1,14 +1,15 @@
-import { useContext } from "react";
-import { ScrollView, Text, View, Alert } from "react-native";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { Link } from "expo-router";
-import * as Updates from 'expo-updates';
-import { useColorScheme } from "@/hooks/useColorScheme";
+import { AppView } from "@/components/AppView";
 import { Button } from "@/components/basic/Button";
-import * as Application from 'expo-application';
 import { SearchRestult } from '@/components/SearchResult';
 import { FavoritesContext } from '@/contexts/Favorites';
+import { useColorScheme } from "@/hooks/useColorScheme";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import * as Application from 'expo-application';
+import { Link } from "expo-router";
+import * as Updates from 'expo-updates';
+import { useContext } from "react";
+import { Alert, ScrollView, Text, View } from "react-native";
 
 export default function MenuScreen() {
   const { setColorScheme } = useColorScheme();
@@ -35,11 +36,11 @@ export default function MenuScreen() {
   console.log("favorites:", favorites);
 
   return (
-    <View className='flex flex-col h-full'>
+    <AppView>
       <ScrollView contentContainerClassName='flex flex-col gap-16 p-4'>
         <View className='flex flex-col gap-2 min-h-96'>
           {favorites?.map(({ name, stopId }: { name: string, stopId: string }) =>
-            <SearchRestult key={stopId} name={name} stopId={stopId} />
+            <SearchRestult key={stopId} name={name} stopId={stopId} replaceRoute={true} />
           )}
           <View className="flex flex-row justify-end gap-4 mt-2">
             <Link asChild href="/search">
@@ -75,6 +76,6 @@ export default function MenuScreen() {
           <Button onPress={onFetchUpdateAsync} className="color-primary  bg-green-400"><Text>Check for updates</Text></Button>
         </View>
       </ScrollView>
-    </View>
+    </AppView>
   );
 }
