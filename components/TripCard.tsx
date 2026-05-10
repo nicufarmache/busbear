@@ -12,6 +12,7 @@ type CardProps = {
   product?: string,
   name?: string,
   direction?: string,
+  directionFlag?: string,
   prognosis?: string | null,
   cancelled: boolean,
   time?: string[],
@@ -26,10 +27,10 @@ export function TripCard ({
   product = 'bus',
   name = '?',
   direction = '?',
+  directionFlag = '?',
   prognosis = null,
   cancelled = false,
   time = ['?'],
-  debug,
   onPress
 }: CardProps) {
   const [ showDebug ] = useState(true);
@@ -63,11 +64,9 @@ export function TripCard ({
             .filter(time => time)
             .map((time, index) => <Text key={index} className={`color-primary text-s font-bold opacity-50`}>{time}</Text>)}
         </View>
-        { showDebug && debug && debug.length > 0 && 
-          <View className={`absolute ${ifLarge('bottom-1 left-12', '-bottom-0.5 left-6')} flex-row gap-2`}>
-            {debug.map((text, index) => <Text key={index} className={`color-primary ${ifLarge('text-s', 'text-xs')} font-bold opacity-20`}>{text}</Text>)}
-          </View>
-        }
+        <View className={`absolute ${ifLarge('bottom-1 left-12', '-bottom-0.5 left-6')} flex-row gap-2`}>
+          <Text className={`color-primary ${ifLarge('text-s', 'text-xs')} font-bold opacity-40`}>{directionFlag === '1' ? '←' : (directionFlag === '2' ? '→' : '')}</Text>
+        </View>
       </Card>
     </View>
   )

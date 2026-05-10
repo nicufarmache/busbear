@@ -59,7 +59,7 @@ export default function StopScreen() {
     return data?.departures
     ?.filter(trip => !!trip.when)
     ?.reduce((acc, newTrip) => {
-      const firstIndex = acc.findIndex(trip => (trip.line.name === newTrip.line?.name && trip.direction === newTrip.direction))
+      const firstIndex = acc.findIndex(trip => (trip.line.name === newTrip.line?.name && trip.directionFlag === newTrip.directionFlag))
       const isFirst = firstIndex === -1;
       const isCanceled = newTrip.cancelled === true;
       if (!isFirst && !isCanceled) {
@@ -126,13 +126,13 @@ export default function StopScreen() {
               hasMargin={index === firstSmallCardIndex}
               name={trip.line.name}
               direction={trip.direction}
+              directionFlag={trip.directionFlag}
               product={trip.line.product}
               color={getColor(trip.line).toUpperCase()}
               cancelled={trip.cancelled === true}
               prognosis={trip.prognosisType ?? null}
               time={[trip.when, ...trip.extraTimes ?? []]}
               onPress={() => onTripPress(trip.tripId)}
-                debug={[trip.directionFlag === '1' ? '←' : (trip.directionFlag === '2' ? '→' : '')]}
             />)
         }
         { isSuccess && filteredDepartures?.length === 0 && 
@@ -146,12 +146,18 @@ export default function StopScreen() {
           </Card>
         }
       </ScrollView>
-      <View className="flex flex-row justify-between gap-4 mt-2">
-        <Button onPress={onRefetchPress} className="bg-muted shadow-2xl m-4 p-4">
+      <View className="flex flex-row justify-between gap-0 mt-4 px-4">
+        <Button onPress={onRefetchPress} className="bg-muted shadow-2xl p-4">
           <Text className='color-primary self-start'>Refresh Location</Text>
         </Button>
+        <Link asChild href="/menu">
+          <Button className="bg-muted shadow-2xl p-4 gap-3 flex-row justify-center items-center">
+            <Text className='color-primary'>Fav</Text>
+            <Text className='color-primary'><MaterialIcons name="star" size={16} /></Text>
+          </Button>
+        </Link>
         <Link asChild href="/search">
-          <Button className="bg-muted shadow-2xl m-4 p-4 gap-3 flex-row justify-center items-center">
+          <Button className="bg-muted shadow-2xl p-4 gap-3 flex-row justify-center items-center">
             <Text className='color-primary'>Search</Text>
             <Text className='color-primary'><MaterialIcons name="search" size={16} /></Text>
           </Button>
