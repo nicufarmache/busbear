@@ -77,13 +77,6 @@ export function StatusIndicator() {
     const unsubscribe = queryCache.subscribe((event) => {
       if (event.type !== "updated") return;
       const key = event.query.queryKey[0];
-      console.log(
-        "Event:",
-        event.type,
-        key,
-        event.query.state.fetchStatus,
-        event.query.state.status,
-      );
       updateState(key, event.query.state);
     });
     return unsubscribe;

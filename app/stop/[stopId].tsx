@@ -11,7 +11,7 @@ import { unique } from '@/lib/unique';
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { useQueryClient } from '@tanstack/react-query';
 import { Link, useLocalSearchParams, useRouter } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { RefreshControl } from 'react-native-web-refresh-control';
 
@@ -92,16 +92,6 @@ export default function StopScreen() {
 
   const firstSmallCardIndex = useMemo(() => filteredDepartures?.findIndex(trip => !trip.isFirst), [filteredDepartures])
   const showMaxItems = useMemo(() => Math.max((firstSmallCardIndex ?? 0) + 10, 40), [firstSmallCardIndex])
-
-  useEffect(() => {
-    console.log("Selected changed:", selected);
-  }, [selected]);
-
-  useEffect(() => {
-    console.log("firstSmallCardIndex changed");
-  }, [firstSmallCardIndex]);
-
-  console.log("filteredDepartures:", filteredDepartures);
 
   return (
     <AppView>
