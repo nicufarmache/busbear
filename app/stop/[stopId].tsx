@@ -101,6 +101,8 @@ export default function StopScreen() {
     console.log("firstSmallCardIndex changed");
   }, [firstSmallCardIndex]);
 
+  console.log("filteredDepartures:", filteredDepartures);
+
   return (
     <AppView>
       <ScrollView 
@@ -127,6 +129,7 @@ export default function StopScreen() {
               name={trip.line.name}
               direction={trip.direction}
               directionFlag={trip.directionFlag}
+              platform={!(['subway','tram','bus'].includes(trip.line.product)) && trip.platform}
               product={trip.line.product}
               color={getColor(trip.line).toUpperCase()}
               cancelled={trip.cancelled === true}
