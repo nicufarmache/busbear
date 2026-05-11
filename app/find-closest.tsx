@@ -97,7 +97,7 @@ export default function FindClosestScreen() {
     return () => clearInterval(interval);
   }, [position]);
 
-  const noError = !location.isError && !stops.isError && !departures.isError;
+  const noError = !location.isError && !stops.isError && !departures.isError && !fastStart.isError;
 
   return (
     <AppView>
@@ -110,6 +110,16 @@ export default function FindClosestScreen() {
               <Text className='color-primary/50 text-2xl'>Error getting location</Text>
               <Text className='color-primary/50 text-md'>Please make sure you have enabled location services</Text>
               <Text className='color-primary/50 text-md'>Details: {location.error.message}</Text>
+              <Button onPress={onRestart} className="bg-muted shadow-2xl m-4 p-4 mr-auto">
+                <Text className='color-primary self-start'>Retry</Text>
+              </Button>
+            </Card>
+          }
+          { fastStart.isError && 
+            <Card className='bg-muted overflow-hidden relative color-primary p-4 flex-column gap-4 justify-center items-center'>
+              <Text className='color-primary/50 text-2xl'>Error fetching stops</Text>
+              <Text className='color-primary/50 text-md'>Please try again later</Text>
+              <Text className='color-primary/50 text-md'>Details: {fastStart.error.message}</Text>
               <Button onPress={onRestart} className="bg-muted shadow-2xl m-4 p-4 mr-auto">
                 <Text className='color-primary self-start'>Retry</Text>
               </Button>
