@@ -139,7 +139,7 @@ export default function StopScreen() {
           </Card>
         }
       </ScrollView>
-      <View className="flex flex-row justify-between gap-0 mt-4 px-4">
+      <View className="flex flex-row justify-between gap-0 my-4 px-4">
         <Button onPress={onRefetchPress} className="bg-muted shadow-2xl p-4">
           <Text className='color-primary self-start'>Refresh Location</Text>
         </Button>
