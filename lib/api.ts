@@ -1,5 +1,6 @@
 import type { Departures, Location, Station, Stop, TripWithRealtimeData } from 'hafas-client';
 const BASE_URL = 'https://v6-vbb.nicu.ro/';
+const BASE_URL_FAST_START = 'http://berlin-transit-api.nicu.ro/';
 
 const delay = async (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -88,4 +89,20 @@ export async function fetchDeparturesWithRetry(params: { stopId: string, results
 
 export async function fetchTrip(params: { id: string }): Promise<TripWithRealtimeData> {
   return fetchData(`trips/${params.id}`, {});
+}
+
+export async function fetchFastStart(params: {
+  latitude: string,
+  longitude: string,
+}): Promise<ReadonlyArray<Station | Stop | Location>> {
+
+  const url = new URL('fast-start', BASE_URL_FAST_START);
+  url.searchParams.set('latitude', params.latitude);
+  url.searchParams.set('longitude', params.longitude);
+  const response = await fetch(url.toString());
+  if (!response.ok) {
+    throw new Error('Failed to fetch data');
+  }
+  const data = await response.json();
+  return data;
 }

@@ -3,6 +3,7 @@ import { Button } from "@/components/basic/Button";
 import { Card } from "@/components/basic/Card";
 import { Timeline } from "@/components/Timeline";
 import { useDepartures } from "@/hooks/useDepartures";
+import { useFastStart } from "@/hooks/useFastStart";
 import { useLocation } from "@/hooks/useLocation";
 import { useStop } from "@/hooks/useStop";
 import { useStops } from "@/hooks/useStops";
@@ -28,18 +29,35 @@ export default function FindClosestScreen() {
   const [extraPosition, setExtraPosition] = useState(0);
   const queryClient = useQueryClient();
   const location = useLocation();
-  const stopsEnabled = !!(
+  const fastStartEnabled = !!(
     (location?.isSuccess ?? false) &&
     location?.data?.latitude &&
     location?.data?.longitude
   )
+  // const fastStartEnabled = false
+
+  const fastStart = useFastStart({
+    latitude: location?.data?.latitude,
+    longitude: location?.data?.longitude,
+    results: 1,
+    enabled: fastStartEnabled,
+  });
+
+  // const stopsEnabled = !!(
+  //   (location?.isSuccess ?? false) &&
+  //   location?.data?.latitude &&
+  //   location?.data?.longitude
+  // )
+  const stopsEnabled = false
+  
   const stops = useStops({
     latitude: location?.data?.latitude,
     longitude: location?.data?.longitude,
     results: 1,
     enabled: stopsEnabled,
   });
-  const departuresEnabled = !!(stopsEnabled && stops.data?.[0]?.id);
+  // const departuresEnabled = !!(stopsEnabled && stops.data?.[0]?.id);
+  const departuresEnabled = false
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const stop = useStop({ id: stops.data?.[0]?.id ?? '', enabled: departuresEnabled });
   const departures = useDepartures({ stopId: stops.data?.[0]?.id, enabled: departuresEnabled })
