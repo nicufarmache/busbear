@@ -1,4 +1,4 @@
-import type { TripWithRealtimeData, Station, Location, Stop, Departures } from 'hafas-client';
+import type { Departures, Location, Station, Stop, TripWithRealtimeData } from 'hafas-client';
 const BASE_URL = 'https://v6-vbb.nicu.ro/';
 
 const delay = async (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
@@ -16,13 +16,10 @@ export function cleanStopName(name: string) {
 }
 
 export async function fetchData(path: string, params: Record<string, string | boolean | number> = {}): Promise<any> {
-  console.log('Fetching data...')
   const url = buildUrl(path, params);
-  console.log('URL:', url)
   // await new Promise(res => setTimeout(res, 1_000));
   const response = await fetch(url);
   if (!response.ok) {
-    console.log('Error response:', response)
     throw new Error('Failed to fetch data');
   }
   const data = await response.json();

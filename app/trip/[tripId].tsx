@@ -1,11 +1,12 @@
 import { AppView } from '@/components/AppView';
+import { Button } from '@/components/basic/Button';
 import { Card } from '@/components/basic/Card';
-import { StartLoader } from '@/components/StartLoader';
+import { RenderItem, Timeline } from '@/components/Timeline';
 import { useTrip } from '@/hooks/useTrip';
 import { cleanStopName } from '@/lib/api';
-import { isInInterval } from '@/lib/time';
+import { formatTimeAbsolute, isInInterval } from '@/lib/time';
 import { useQueryClient } from '@tanstack/react-query';
-import { useLocalSearchParams } from 'expo-router';
+import { Link, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { LayoutChangeEvent, ScrollView, Text, View } from 'react-native';
 import { RefreshControl } from 'react-native-web-refresh-control';
@@ -22,7 +23,7 @@ export default function TripScreen() {
   const queryClient = useQueryClient();
   const [ height, setHeight ] = useState(0);
   const [ insideHeight, setInsideHeight ] = useState(0);
-  const [ timeoutId, setTimeoutId ] = useState<NodeJS.Timeout | undefined>(undefined);
+  const [ timeoutId, setTimeoutId ] = useState<number | undefined>(undefined);
   const scrolViewRef = useRef<ScrollView>(null);
   const { tripId } = useLocalSearchParams<{ tripId: string }>();
   const { 
@@ -38,7 +39,7 @@ export default function TripScreen() {
     const stopovers = data.trip.stopovers;
     if ((stopovers?.length ?? 0) === 0) return 0;
     
-    const result = data.trip.stopovers.findIndex((stopover, index) => {
+    const result = data.trip.stopovers.findIndex((stopover: any, index: number) => {
       return isInInterval(getStopoverTime(stopover), getStopoverTime(stopovers[index + 1]));
     });
 
@@ -69,6 +70,20 @@ export default function TripScreen() {
     return () => clearTimeout(timeoutId);
   }, [height, insideHeight, position]);
 
+  const renderItem: RenderItem<any> = (item, index, here, big) => {
+    return (
+      <View className={`flex flex-row gap-2 justify-start items-center pr-8`}>
+        <Link asChild className="color-primary" href={`/stop/${item.stop?.id}`}>
+          <Button className='flex flex-row gap-2 justify-between items-center flex-grow flex-shrink p-2 max-h-14'>
+            <Text className={`flex-shrink scroll ${here ? 'color-primary' : 'color-primary/50'}  ${big ? 'text-4xl' : 'text-xl'}`}>{cleanStopName(item.stop?.name ?? '')}</Text>
+            <Text className={`${here ? 'color-primary' : 'color-primary/50'}  text-lg font-bold`}>{formatTimeAbsolute(getStopoverTime(item))}</Text>
+          </Button>
+        </Link>
+      </View>
+
+    );
+  }
+
   return (
     <AppView>
       <View className='flex flex-col gap-2 p-4'>
@@ -98,9 +113,10 @@ export default function TripScreen() {
       >
         { isSuccess && data.trip?.stopovers && (data.trip.stopovers?.length ?? 0) > 0 &&
           <View onLayout={onScrollInsideViewLayout}>
-            <StartLoader
-              statuses={data.trip.stopovers.map(stopover => ({ label: cleanStopName(stopover.stop?.name ?? '') }))}
+            <Timeline
+              statuses={data.trip.stopovers}
               position={position}
+              renderItem={renderItem}
             />
           </View>
         }

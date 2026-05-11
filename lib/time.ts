@@ -1,4 +1,4 @@
-import { interval, intervalToDuration, isWithinInterval, format } from 'date-fns';
+import { format, interval, intervalToDuration, isWithinInterval } from 'date-fns';
 
 export function formatTime(time: string, showMoreThan1Hour = true) {
   const date = new Date(time);
@@ -11,6 +11,11 @@ export function formatTime(time: string, showMoreThan1Hour = true) {
   if (!diff.hours && (diff.minutes ?? 0) < 0) return `Now`;
   if (!diff.hours) return `${diff.minutes}'`;
   if (showMoreThan1Hour) return `${format(date, 'HH:mm')}`;
+}
+
+export function formatTimeAbsolute(time: string) {
+  const date = new Date(time);
+  return `${format(date, 'HH:mm')}`;
 }
 
 export function isInInterval(time1: string, time2: string) {

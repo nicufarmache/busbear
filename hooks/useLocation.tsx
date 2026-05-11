@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query';
 import * as ExpoLocation from 'expo-location';
 
 async function getLocation() {
@@ -10,7 +10,6 @@ async function getLocation() {
   // await new Promise(res => setTimeout(res, 1_000));
 
   const location = await ExpoLocation.getCurrentPositionAsync({ accuracy: ExpoLocation.Accuracy.BestForNavigation });
-  console.log('Location:', location.coords.latitude.toString(), location.coords.longitude.toString())
   return {
     latitude: location.coords.latitude.toString(),
     longitude: location.coords.longitude.toString(),

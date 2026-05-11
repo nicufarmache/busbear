@@ -1,7 +1,7 @@
 import { AppView } from "@/components/AppView";
 import { Button } from "@/components/basic/Button";
 import { Card } from "@/components/basic/Card";
-import { StartLoader } from "@/components/StartLoader";
+import { Timeline } from "@/components/Timeline";
 import { useDepartures } from "@/hooks/useDepartures";
 import { useLocation } from "@/hooks/useLocation";
 import { useStop } from "@/hooks/useStop";
@@ -11,7 +11,7 @@ import { Redirect } from "expo-router";
 import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 
-let interval: NodeJS.Timeout | undefined;
+let interval: number | undefined;
 
 const PROGRESS_STEP = 0.03;
 const PROGRESS_MAX = 0.9;
@@ -86,7 +86,7 @@ export default function FindClosestScreen() {
       <View className="flex-1 flex-column content-start gap-4 m-4">
         <View className='flex flex-col gap-2'>
           <Text className='color-primary text-2xl font-bold mb-4'>Finding closest stop</Text>
-          { noError && <StartLoader big={true} statuses={STATUSES} position={position + extraPosition} /> }
+          { noError && <Timeline big={true} statuses={STATUSES} position={position + extraPosition} /> }
           { location.isError && 
             <Card className='bg-muted overflow-hidden relative color-primary p-4 flex-column gap-4 justify-center items-center'>
               <Text className='color-primary/50 text-2xl'>Error getting location</Text>

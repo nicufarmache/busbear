@@ -16,7 +16,6 @@ async function storageGetFavorites() {
 
 async function storageSetFavorites(favorites: Favorite[]) {
   await AsyncStorage.setItem("favorites", JSON.stringify(favorites));
-  console.log("storageSetFavorites:", favorites);
 }
 
 export function useFavorites() {

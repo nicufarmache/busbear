@@ -41,6 +41,10 @@ module.exports = {
           DEFAULT: 'hsl(var(--card))',
           foreground: 'hsl(var(--card-foreground))',
         },
+        track: {
+          DEFAULT: 'hsl(var(--track))',
+          foreground: 'hsl(var(--track-foreground))',
+        },
       },
       borderWidth: {
         hairline: hairlineWidth(),

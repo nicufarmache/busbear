@@ -33,8 +33,6 @@ export default function MenuScreen() {
     setColorScheme(theme)
   }
 
-  console.log("favorites:", favorites);
-
   return (
     <AppView>
       <ScrollView contentContainerClassName='flex flex-col gap-16 p-4'>
