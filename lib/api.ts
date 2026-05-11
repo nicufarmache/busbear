@@ -1,6 +1,6 @@
 import type { Departures, Location, Station, Stop, TripWithRealtimeData } from 'hafas-client';
 const BASE_URL = 'https://v6-vbb.nicu.ro/';
-const BASE_URL_FAST_START = 'http://berlin-transit-api.nicu.ro/';
+const BASE_URL_FAST_START = 'https://berlin-transit-api.nicu.ro/';
 
 const delay = async (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
