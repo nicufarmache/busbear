@@ -34,6 +34,8 @@ export default function Root({ children }: PropsWithChildren) {
 const responsiveBackground = `
 body {
   background-color: #fff;
+  max-width: 650px;
+  margin-inline: auto !important;
 }
 @media (prefers-color-scheme: dark) {
   body {

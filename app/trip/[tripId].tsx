@@ -72,7 +72,7 @@ export default function TripScreen() {
 
   const renderItem: RenderItem<any> = (item, index, here, big) => {
     return (
-      <View className={`flex flex-row gap-2 justify-start items-center pr-8`}>
+      <View className={`flex flex-row flex-grow gap-2 justify-start items-center pr-8`}>
         <Link asChild className="color-primary" href={`/stop/${item.stop?.id}`}>
           <Button className='flex flex-row gap-2 justify-between items-center flex-grow flex-shrink p-2 max-h-14'>
             <Text className={`flex-shrink scroll ${here ? 'color-primary' : 'color-primary/50'}  ${big ? 'text-4xl' : 'text-xl'}`}>{cleanStopName(item.stop?.name ?? '')}</Text>
