@@ -1,7 +1,7 @@
-import { useQuery } from '@tanstack/react-query'
 import { fetchStops } from '@/lib/api';
+import { useQuery } from '@tanstack/react-query';
 
-type StopsQueryOptions = {
+export type StopsQueryOptions = {
   latitude?: string
   longitude?: string
   results?: number

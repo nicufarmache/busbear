@@ -139,20 +139,23 @@ export default function StopScreen() {
           </Card>
         }
       </ScrollView>
-      <View className="flex flex-row justify-between gap-0 my-4 px-4">
-        <Button onPress={onRefetchPress} className="bg-muted shadow-2xl p-4">
-          <Text className='color-primary self-start'>Refresh Location</Text>
+      <View className="flex flex-row justify-center gap-6 my-4 px-4">
+        <Link asChild href="/search">
+          <Button className="bg-muted shadow-2xl p-4 gap-2 flex-row justify-center items-center">
+            <Text className='color-primary'><MaterialIcons name="search" size={16} /></Text>
+          </Button>
+        </Link>
+        <Button onPress={onRefetchPress} className="bg-accent shadow-2xl p-4 gap-2 flex-row justify-center items-center">
+          <Text className='color-primary'><MaterialIcons name="refresh" size={16} /></Text>
         </Button>
-        <Link asChild href="/menu">
-          <Button className="bg-muted shadow-2xl p-4 gap-3 flex-row justify-center items-center">
-            <Text className='color-primary'>Fav</Text>
+        <Link asChild href="/favorites">
+          <Button className="bg-muted shadow-2xl p-4 gap-2 flex-row justify-center items-center">
             <Text className='color-primary'><MaterialIcons name="star" size={16} /></Text>
           </Button>
         </Link>
-        <Link asChild href="/search">
-          <Button className="bg-muted shadow-2xl p-4 gap-3 flex-row justify-center items-center">
-            <Text className='color-primary'>Search</Text>
-            <Text className='color-primary'><MaterialIcons name="search" size={16} /></Text>
+        <Link asChild href="/settings">
+          <Button className="bg-muted shadow-2xl p-4 gap-2 flex-row justify-center items-center">
+            <Text className='color-primary'><MaterialIcons name="settings" size={16} /></Text>
           </Button>
         </Link>
       </View>
