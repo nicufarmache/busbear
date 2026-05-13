@@ -48,6 +48,9 @@ function calculateClassName(state: Record<any, any> | undefined | null) {
 export function StatusIndicator() {
   const queryClient = useQueryClient();
   const queryCache = queryClient.getQueryCache();
+  const [fastStartState, setFastStartState] = useState<Record<any, any> | null>(
+    null,
+  );
   const [departuresState, setDeparturesState] = useState<Record<
     any,
     any
@@ -67,6 +70,9 @@ export function StatusIndicator() {
     if (key === "location") {
       setLocationsState(state);
     }
+    if (key === "fast-start") {
+      setFastStartState(state);
+    }
   };
 
   useEffect(() => {
@@ -85,7 +91,7 @@ export function StatusIndicator() {
   return (
     <View>
       <Pressable
-        className="w-32 flex-row justify-between p-2 rounded-2xl bg-muted shadow-2xl shadow-muted/50 opacity-20"
+        className="w-32 flex-row justify-between p-2 shadow-2xl shadow-muted/50"
         onPressIn={() => queryClient.invalidateQueries()}
       >
         <MaterialIcons
@@ -94,13 +100,18 @@ export function StatusIndicator() {
           size={24}
         />
         <MaterialCommunityIcons
-          className={calculateClassName(stopsState)}
-          name="bus-stop-covered"
+          className={calculateClassName(fastStartState)}
+          name="fast-forward"
           size={24}
         />
-        <MaterialIcons
+        <MaterialCommunityIcons
+          className={calculateClassName(stopsState)}
+          name="alpha-h-circle-outline"
+          size={24}
+        />
+        <MaterialCommunityIcons
           className={calculateClassName(departuresState)}
-          name="departure-board"
+          name="bus-multiple"
           size={24}
         />
       </Pressable>

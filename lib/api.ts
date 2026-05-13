@@ -99,10 +99,15 @@ export async function fetchFastStart(params: {
   const url = new URL('fast-start', BASE_URL_FAST_START);
   url.searchParams.set('latitude', params.latitude);
   url.searchParams.set('longitude', params.longitude);
-  const response = await fetch(url.toString());
+  const urlString = url.toString();
+  console.log('fetchFastStart: urlString', urlString)
+  const response = await fetch(urlString);
   if (!response.ok) {
     throw new Error('Failed to fetch data');
   }
   const data = await response.json();
+  if (data?.status === 'error') {
+    throw new Error(data?.message ?? 'Generic error')
+  }
   return data;
 }

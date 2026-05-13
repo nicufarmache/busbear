@@ -1,14 +1,16 @@
 import { AppView } from '@/components/AppView';
 import { Card } from '@/components/basic/Card';
-import { SearchRestult } from '@/components/SearchResult';
+import { StopRow } from '@/components/StopRow';
 import { useLocation } from '@/hooks/useLocation';
 import { useLocations } from '@/hooks/useLocations';
 import { useStops } from '@/hooks/useStops';
+import { useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
 import { ScrollView, Text, TextInput, View } from 'react-native';
 
 export default function SearchScreen() {
   const [ query, setQuery ] = useState('');
+  const { type = 'default' } = useLocalSearchParams<{ type?: 'default' | 'favorites' }>();
   return (
     <AppView>
       <ScrollView
@@ -20,13 +22,13 @@ export default function SearchScreen() {
           value={query}
           onChangeText={setQuery}
         />
-        <SearchResults query={query} />
+        <SearchResults query={query} type={type} />
       </ScrollView>
     </AppView>
   );
 }
 
-function SearchResults({ query }: { query: string }) {
+function SearchResults({ query, type = 'default' }: { query: string, type?: string }) {
   const {
     isPending,
     isFetching,
@@ -68,7 +70,7 @@ function SearchResults({ query }: { query: string }) {
               <View className='flex flex-col gap-2'>
               <Text className='color-primary mb-4 text-2xl font-bold'>Results: {isFetching && '↺'}</Text>
                 {data.map((result, index) => (
-                  <SearchRestult key={result?.id ?? `${Math.random()}`} name={result.name ?? '?'} stopId={result?.id ?? ''} />
+                  <StopRow key={result?.id ?? `${Math.random()}`} name={result.name ?? '?'} stopId={result?.id ?? ''} shouldNavigate={type === 'default'} />
                 ))}
               </View>
             }
@@ -98,7 +100,7 @@ function SearchResults({ query }: { query: string }) {
               <View className='flex flex-col gap-2'>
                 <Text className='color-primary mb-4 text-2xl font-bold'>Nearby stops:</Text>
                 {stops.data.map((result, index) => (
-                  <SearchRestult key={result?.id ?? `${Math.random()}`}  name={result.name ?? '?'} stopId={result?.id ?? ''} />
+                  <StopRow key={result?.id ?? `${Math.random()}`}  name={result.name ?? '?'} stopId={result?.id ?? ''} shouldNavigate={type === 'default'} />
                 ))}
               </View>
             }

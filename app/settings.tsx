@@ -1,19 +1,14 @@
 import { AppView } from "@/components/AppView";
 import { Button } from "@/components/basic/Button";
-import { SearchRestult } from '@/components/SearchResult';
-import { FavoritesContext } from '@/contexts/Favorites';
 import { useColorScheme } from "@/hooks/useColorScheme";
-import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Application from 'expo-application';
-import { Link } from "expo-router";
 import * as Updates from 'expo-updates';
-import { useContext } from "react";
 import { Alert, Platform, ScrollView, Text, View } from "react-native";
 
-export default function MenuScreen() {
+export default function SettingsScreen() {
   const { setColorScheme } = useColorScheme();
-  const { favorites } = useContext(FavoritesContext);
+
   async function onFetchUpdateAsync() {
     try {
       const update = await Updates.checkForUpdateAsync();
@@ -36,22 +31,6 @@ export default function MenuScreen() {
   return (
     <AppView>
       <ScrollView contentContainerClassName='flex flex-col gap-16 p-4'>
-        <View className='flex flex-col gap-2 min-h-96'>
-          {favorites?.map(({ name, stopId }: { name: string, stopId: string }) =>
-            <SearchRestult key={stopId} name={name} stopId={stopId} replaceRoute={true} />
-          )}
-          <View className="flex flex-row justify-end gap-4 mt-2">
-            <Link asChild href="/search">
-              <Button className="bg-muted overflow-hidden relative color-primary p-3 gap-3 flex-row justify-center items-center">
-                <Text className='color-primary text-xl'>{favorites?.length ? 'Add more favorites' : 'Add favorites'}</Text>
-                <Text className='color-primary text-xl'><MaterialIcons name="add" size={24} /></Text>
-              </Button>
-            </Link>
-          </View>
-        </View>
-        <View className="flex flex-row justify-end gap-4">
-
-        </View>
         <View className="flex flex-row justify-between gap-4">
           <Button
             onPress={() => updateColorScheme("light")}

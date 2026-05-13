@@ -5,15 +5,14 @@ import { NAV_THEME } from "@/constants/colors";
 import { FavoritesContext } from '@/contexts/Favorites';
 import { useColorScheme } from "@/hooks/useColorScheme";
 import { useFavorites } from '@/hooks/useFavorites';
-import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { DefaultTheme, Theme, ThemeProvider } from "@react-navigation/native";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Stack, router } from "expo-router";
+import { Stack } from "expo-router";
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from "react";
-import { Platform, Pressable, View } from "react-native";
+import { Platform } from "react-native";
 // import { SafeAreaView } from "react-native-safe-area-context";
 import * as SystemUI from "expo-system-ui";
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
@@ -47,15 +46,7 @@ export const unstable_settings = {
 
 const headerRight = () => {
   return (
-    <View className="flex flex-row gap-4 items-center justify-center web:mr-4" style={{ marginTop: 0 }}>
-      <StatusIndicator />
-        <Pressable
-          className="flex flex-row gap-4 items-center justify-center mt-0.5"
-          onPressIn={() => router.navigate("/menu")}
-        >
-        <MaterialIcons className="color-primary" name="menu" size={24} />
-        </Pressable>
-    </View>
+    <StatusIndicator />
   )
 };
 
@@ -102,12 +93,14 @@ export default function RootLayout() {
         <ThemeProvider value={isDarkColorScheme ? DARK_THEME : LIGHT_THEME}>
           <FavoritesContext.Provider value={favoritesHookValue}>
             <Stack>
-              <Stack.Screen name="index" options={{ title: "Start", headerRight, animation: 'none' }} />
-              <Stack.Screen name="menu" options={{ title: "Menu", presentation: 'modal', animation: 'fade' }} />
-              <Stack.Screen name="find-closest" options={{ title: "Searching", headerRight, animation: 'fade' }} />
-              <Stack.Screen name="stop/[stopId]" options={{ title: "Stop", headerRight, animation: 'fade' }} />
-              <Stack.Screen name="trip/[tripId]" options={{ title: "Trip", headerRight, animation: 'fade' }} />
-              <Stack.Screen name="+not-found" options={{ title: "Not Found", headerRight, }} />
+              <Stack.Screen name="index" options={{ title: "Start", animation: 'none' }} />
+              <Stack.Screen name="settings" options={{ title: "Settings" }} />
+              <Stack.Screen name="favorites" options={{ title: "Favorites" }} />
+              <Stack.Screen name="search" options={{ title: "Search" }} />
+              <Stack.Screen name="find-closest" options={{ title: "Searching", headerRight, animation: 'none'  }} />
+              <Stack.Screen name="stop/[stopId]" options={{ title: "Stop", headerRight }} />
+              <Stack.Screen name="trip/[tripId]" options={{ title: "Trip", headerRight }} />
+              <Stack.Screen name="+not-found" options={{ title: "Not Found" }} />
             </Stack>
             <StatusBar style="auto"/>
           </FavoritesContext.Provider>
