@@ -1,13 +1,14 @@
 import { AppView } from "@/components/AppView";
 import { Button } from "@/components/basic/Button";
-import { useColorScheme } from "@/hooks/useColorScheme";
+import { useAppColorScheme } from "@/hooks/useAppColorScheme";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Application from 'expo-application';
 import * as Updates from 'expo-updates';
-import { Alert, Platform, ScrollView, Text, View } from "react-native";
+import { Alert, Platform, ScrollView, Text, View, useColorScheme } from "react-native";
 
 export default function SettingsScreen() {
-  const { setColorScheme } = useColorScheme();
+  const { setColorScheme } = useAppColorScheme();
+  const systemColorScheme = useColorScheme();
 
   async function onFetchUpdateAsync() {
     try {
@@ -23,26 +24,40 @@ export default function SettingsScreen() {
     }
   }
 
-  async function updateColorScheme(theme: "light" | "dark") {
-    AsyncStorage.setItem("theme", theme);
-    setColorScheme(theme)
+  async function updateColorScheme(theme: "light" | "dark" | "system") {
+    if (theme === "system") {
+      AsyncStorage.removeItem("theme");
+      console.log('updateColorScheme: system:', systemColorScheme)
+      setColorScheme(systemColorScheme ?? 'light');
+      return;
+    } else {
+      AsyncStorage.setItem("theme", theme);
+      setColorScheme(theme)
+    }
   }
 
   return (
     <AppView>
       <ScrollView contentContainerClassName='flex flex-col gap-16 p-4'>
         <View className="flex flex-row justify-between gap-4">
+          <Text className="color-primary">Color theme</Text>
           <Button
             onPress={() => updateColorScheme("light")}
-            className="bg-green-100 flex-1"
+            className="bg-gray-100 flex-1"
           >
-            <Text className="color-green-800 text-center">Light mode</Text>
+            <Text className="color-gray-800 text-center">Light</Text>
           </Button>
           <Button
             onPress={() => updateColorScheme("dark")}
-            className="bg-green-800 flex-1"
+            className="bg-gray-800 flex-1"
           >
-            <Text className="color-green-100 text-center">Dark mode</Text>
+            <Text className="color-gray-100 text-center">Dark</Text>
+          </Button>
+          <Button
+            onPress={() => updateColorScheme("system")}
+            className="bg-gray-500 flex-1"
+          >
+            <Text className="color-gray-100 text-center">System</Text>
           </Button>
         </View>
         { Platform.OS !== 'web' &&

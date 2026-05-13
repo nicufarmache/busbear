@@ -3,7 +3,7 @@ import "@/global.css";
 import { StatusIndicator } from "@/components/StatusIndicator";
 import { NAV_THEME } from "@/constants/colors";
 import { FavoritesContext } from '@/contexts/Favorites';
-import { useColorScheme } from "@/hooks/useColorScheme";
+import { useAppColorScheme } from '@/hooks/useAppColorScheme';
 import { useFavorites } from '@/hooks/useFavorites';
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { DefaultTheme, Theme, ThemeProvider } from "@react-navigation/native";
@@ -12,7 +12,7 @@ import { Stack } from "expo-router";
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from "react";
-import { Platform } from "react-native";
+import { Platform, useColorScheme } from 'react-native';
 // import { SafeAreaView } from "react-native-safe-area-context";
 import * as SystemUI from "expo-system-ui";
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
@@ -52,7 +52,8 @@ const headerRight = () => {
 
 
 export default function RootLayout() {
-  const { colorScheme, setColorScheme, isDarkColorScheme } = useColorScheme();
+  let systemColorScheme = useColorScheme();
+  const { setColorScheme, isDarkColorScheme } = useAppColorScheme();
   const [isColorSchemeLoaded, setIsColorSchemeLoaded] = useState(false);
   const queryClient = new QueryClient();
   const favoritesHookValue = useFavorites();
@@ -60,24 +61,27 @@ export default function RootLayout() {
 
   useEffect(() => {
     (async () => {
-      const theme = await AsyncStorage.getItem("theme");
+      const storageTheme = await AsyncStorage.getItem("theme");
+      console.log('AsyncStorage theme:', storageTheme)
+      console.log('SystemUI theme:', systemColorScheme)
+
+      const theme = (() => {
+        if (storageTheme === 'light') return 'light';
+        if (storageTheme === 'dark') return 'dark';
+        if (systemColorScheme === 'light') return 'light';
+        if (systemColorScheme === 'dark') return 'dark';
+        return 'light';
+      })();
+
       SystemUI.setBackgroundColorAsync(theme === "dark" ? "black" : "white");
       if (Platform.OS === "web") {
         // Adds the background color to the html element to prevent white background on overscroll.
         document.documentElement.classList.add("bg-background");
       }
-      if (!theme) {
-        AsyncStorage.setItem("theme", colorScheme);
-        setIsColorSchemeLoaded(true);
-        return;
-      }
-      const colorTheme = theme === "dark" ? "dark" : "light";
-      if (colorTheme !== colorScheme) {
-        setColorScheme(colorTheme);
-        setIsColorSchemeLoaded(true);
-        return;
-      }
+
+      setColorScheme(theme);
       setIsColorSchemeLoaded(true);
+      return;
     })().finally(() => {
       SplashScreen.hide();
     });

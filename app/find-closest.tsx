@@ -17,6 +17,8 @@ let interval: number | undefined;
 const PROGRESS_STEP = 0.03;
 const PROGRESS_MAX = 0.9;
 
+const USE_FAST_START = false;
+
 const STATUSES = [
   { label: 'Getting Location' },
   { label: 'Finding Stop' },
@@ -28,13 +30,13 @@ export default function FindClosestScreen() {
   const [position, setPosition] = useState(0);
   const [extraPosition, setExtraPosition] = useState(0);
   const queryClient = useQueryClient();
+
   const location = useLocation();
-  const fastStartEnabled = !!(
-    (location?.isSuccess ?? false) &&
-    location?.data?.latitude &&
-    location?.data?.longitude
-  )
-  // const fastStartEnabled = false
+  const fastStartEnabled = USE_FAST_START && !!(
+      (location?.isSuccess ?? false) &&
+      location?.data?.latitude &&
+      location?.data?.longitude
+    )
 
   const fastStart = useFastStart({
     latitude: location?.data?.latitude,
@@ -43,12 +45,11 @@ export default function FindClosestScreen() {
     enabled: fastStartEnabled,
   });
 
-  // const stopsEnabled = !!(
-  //   (location?.isSuccess ?? false) &&
-  //   location?.data?.latitude &&
-  //   location?.data?.longitude
-  // )
-  const stopsEnabled = false
+  const stopsEnabled = !USE_FAST_START && !!(
+    (location?.isSuccess ?? false) &&
+    location?.data?.latitude &&
+    location?.data?.longitude
+  )
   
   const stops = useStops({
     latitude: location?.data?.latitude,
@@ -56,8 +57,8 @@ export default function FindClosestScreen() {
     results: 1,
     enabled: stopsEnabled,
   });
-  // const departuresEnabled = !!(stopsEnabled && stops.data?.[0]?.id);
-  const departuresEnabled = false
+  
+  const departuresEnabled = !USE_FAST_START && !!(stopsEnabled && stops.data?.[0]?.id);
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const stop = useStop({ id: stops.data?.[0]?.id ?? '', enabled: departuresEnabled });
   const departures = useDepartures({ stopId: stops.data?.[0]?.id, enabled: departuresEnabled })
