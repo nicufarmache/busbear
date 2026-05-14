@@ -1,27 +1,46 @@
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { TabList, Tabs, TabSlot, TabTrigger } from 'expo-router/ui';
-import { StyleSheet, Text } from 'react-native';
+import { Pressable, StyleSheet, Text } from 'react-native';
+
+type TabButtonProps = {
+  isFocused?: boolean;
+  icon: React.ComponentProps<typeof MaterialIcons>['name'];
+  label: string;
+  onPress?: () => void;
+  onLongPress?: () => void;
+};
+
+function TabButton({ isFocused, icon, label, onPress, onLongPress }: TabButtonProps) {
+  return (
+    <Pressable
+      onPress={onPress}
+      onLongPress={onLongPress}
+      className={isFocused ? 
+          "flex flex-col items-center justify-center gap-1 w-[80px] h-[56px] rounded-full border-primary/5 border border-solid bg-muted/60 backdrop-blur-sm"
+        : "flex flex-col items-center justify-center gap-1 w-[80px] h-[56px] rounded-full border-primary/0 border border-solid"}
+    >
+      <MaterialIcons className={isFocused ? "text-primary" : "text-primary/50"} name={icon} size={24} />
+      <Text className={isFocused ? "text-xs text-center text-primary" : "text-xs text-center text-primary/50"}>{label}</Text>
+    </Pressable>
+  );
+}
 
 export function TabNavigator() {
   return (
     <Tabs>
       <TabSlot />
-      <TabList style={styles.tabList}>
-        <TabTrigger name="index" href="/" style={styles.tab}>
-          <MaterialIcons name="home" style={styles.icon} size={24} />
-          <Text style={styles.label}>Home</Text>
+      <TabList className="flex flex-row justify-center gap-1 p-1 fixed bottom-8 left-1/2 -translate-x-1/2 bg-background/50 backdrop-blur-md border-primary/10 border border-solid rounded-full">
+        <TabTrigger name="index" href="/" asChild>
+          <TabButton icon="home" label="Home" />
         </TabTrigger>
-        <TabTrigger name="favorites" href="/favorites" style={styles.tab}>
-          <MaterialIcons name="star" style={styles.icon} size={32} />
-          <Text style={styles.label}>Favorites</Text>
+        <TabTrigger name="favorites" href="/favorites" asChild>
+          <TabButton icon="star" label="Favorites" />
         </TabTrigger>
-        <TabTrigger name="settings" href="/settings" style={styles.tab}>
-          <MaterialIcons name="settings" style={styles.icon} size={32} />
-          <Text style={styles.label}>Settings</Text>
+        <TabTrigger name="settings" href="/settings" asChild>
+          <TabButton icon="settings" label="Settings" />
         </TabTrigger>
-        <TabTrigger name="search" href="/search" style={styles.tab}>
-          <MaterialIcons name="search" style={styles.icon} size={32} />
-          <Text style={styles.label}>Search</Text>
+        <TabTrigger name="search" href="/search" asChild>
+          <TabButton icon="search" label="Search" />
         </TabTrigger>
       </TabList>
     </Tabs>
@@ -33,13 +52,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     gap: 8,
-    padding: 8,
+    padding: 4,
     position: 'fixed',
     bottom: 20,
     left: '50%',
-    backgroundColor: 'rgba(64, 64, 64, 0.4)',
+    backgroundColor: 'hsl(var(--background) / 40%)',
     backdropFilter: 'blur(4px)',
-    borderColor: 'rgba(128, 128, 128, 0.2)',
+    borderColor: 'hsl(var(--background))',
     borderWidth: 2,
     borderRadius: 100,
     transform: 'translate(-50%, 0)',
@@ -50,19 +69,21 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     flexDirection: 'column',
     gap: 2,
-    height: 60,
+    height: 50,
+    width: 70,
     borderRadius: 100,
-    padding: 16,
-    backgroundColor: 'rgba(64, 64, 64, 0.4)',
-    borderColor: 'rgba(128, 128, 128, 0.2)',
+    borderColor: 'rgba(255, 255, 255, 0)',
     borderWidth: 1,
+  },
+  tabActive: {
+    backgroundColor: 'rgba(255, 255, 255, 0.15)',
+    borderColor: 'rgba(255, 255, 255, 0.15)',
     backdropFilter: 'blur(2px)',
   },
   icon: {
-    color: '#fff',
+    color: 'hsl(var(--primary) / 50%)',
   },
-  label: {
-    fontSize: 10,
-    color: '#fff',
+  iconActive: {
+    color: 'hsl(var(--primary))',
   },
 });

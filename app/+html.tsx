@@ -39,6 +39,7 @@ body {
   max-width: 650px;
   margin-inline: auto !important;
 }
+
 @media (prefers-color-scheme: dark) {
   body {
     background-color: #000;
