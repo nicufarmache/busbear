@@ -11,7 +11,7 @@ export const useFastStart = (options: StopsQueryOptions) => {
     queryKey: ['fast-start', options.latitude ?? '', options.longitude ?? ''],
     queryFn: async () => {
       const data = await fetchFastStart({ latitude: options.latitude ?? '', longitude: options.longitude ?? ''})
-      console.log('useFastStart: data', data)
+      // console.log('useFastStart: data', data)
       console.log('useFastStart: has stops', !!data?.stops);
       console.log('useFastStart: has stop id', !!data?.stops?.[0]?.id);
       console.log('useFastStart: has departures', !!data?.departures);

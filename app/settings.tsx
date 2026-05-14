@@ -38,27 +38,31 @@ export default function SettingsScreen() {
 
   return (
     <AppView>
-      <ScrollView contentContainerClassName='flex flex-col gap-16 p-4'>
-        <View className="flex flex-row justify-between gap-4">
+      <ScrollView contentContainerClassName='flex flex-col gap-8'>
+        <Text className='color-primary text-2xl font-bold mb-4'>Settings</Text>
+        <View className="flex flex-col justify-between gap-4">
           <Text className="color-primary">Color theme</Text>
-          <Button
-            onPress={() => updateColorScheme("light")}
-            className="bg-gray-100 flex-1"
-          >
-            <Text className="color-gray-800 text-center">Light</Text>
-          </Button>
-          <Button
-            onPress={() => updateColorScheme("dark")}
-            className="bg-gray-800 flex-1"
-          >
-            <Text className="color-gray-100 text-center">Dark</Text>
-          </Button>
-          <Button
-            onPress={() => updateColorScheme("system")}
-            className="bg-gray-500 flex-1"
-          >
-            <Text className="color-gray-100 text-center">System</Text>
-          </Button>
+          <View className="flex flex-row gap-4">
+            <Button
+              onPress={() => updateColorScheme("light")}
+              className="bg-gray-100 flex-1"
+            >
+              <Text className="color-gray-800 text-center">Light</Text>
+            </Button>
+            <Button
+              onPress={() => updateColorScheme("dark")}
+              className="bg-gray-800 flex-1"
+            >
+              <Text className="color-gray-100 text-center">Dark</Text>
+            </Button>
+            <Button
+              onPress={() => updateColorScheme("system")}
+              className="bg-gray-500 flex-1"
+            >
+              <Text className="color-gray-100 text-center">System</Text>
+            </Button>
+          </View>
+          
         </View>
         { Platform.OS !== 'web' &&
           <View className="flex flex-row gap-4 align-center justify-between">

@@ -1,5 +1,4 @@
 import { AppView } from '@/components/AppView';
-import { Button } from '@/components/basic/Button';
 import { Card } from '@/components/basic/Card';
 import { FilterBar } from '@/components/FilterBar';
 import { TripCard } from '@/components/TripCard';
@@ -8,11 +7,10 @@ import { useStop } from '@/hooks/useStop';
 import { getColor } from '@/lib/colors';
 import { sortBy } from '@/lib/sort';
 import { unique } from '@/lib/unique';
-import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { useQueryClient } from '@tanstack/react-query';
-import { Link, useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { ScrollView, Text } from 'react-native';
 import { RefreshControl } from 'react-native-web-refresh-control';
 
 export default function StopScreen() {
@@ -96,7 +94,7 @@ export default function StopScreen() {
   return (
     <AppView>
       <ScrollView 
-        contentContainerClassName='flex flex-col gap-2 p-4' 
+        contentContainerClassName='flex flex-col gap-2' 
         refreshControl={<RefreshControl refreshing={false} onRefresh={onRefetchPress} />}
       >
         <Text className='color-primary mb-4 text-2xl font-bold'>{stop.isSuccess ? stop.data?.name ?? '???' : '...'}</Text>
@@ -139,26 +137,6 @@ export default function StopScreen() {
           </Card>
         }
       </ScrollView>
-      <View className="flex flex-row justify-center gap-6 my-4 px-4">
-        <Link asChild href="/search">
-          <Button className="bg-muted shadow-2xl p-4 gap-2 flex-row justify-center items-center">
-            <Text className='color-primary'><MaterialIcons name="search" size={16} /></Text>
-          </Button>
-        </Link>
-        <Button onPress={onRefetchPress} className="bg-accent shadow-2xl p-4 gap-2 flex-row justify-center items-center">
-          <Text className='color-primary'><MaterialIcons name="refresh" size={16} /></Text>
-        </Button>
-        <Link asChild href="/favorites">
-          <Button className="bg-muted shadow-2xl p-4 gap-2 flex-row justify-center items-center">
-            <Text className='color-primary'><MaterialIcons name="star" size={16} /></Text>
-          </Button>
-        </Link>
-        <Link asChild href="/settings">
-          <Button className="bg-muted shadow-2xl p-4 gap-2 flex-row justify-center items-center">
-            <Text className='color-primary'><MaterialIcons name="settings" size={16} /></Text>
-          </Button>
-        </Link>
-      </View>
     </AppView>
   );
 }

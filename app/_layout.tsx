@@ -8,9 +8,8 @@ import { useFavorites } from '@/hooks/useFavorites';
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { DefaultTheme, Theme, ThemeProvider } from "@react-navigation/native";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Stack } from "expo-router";
+import { TabNavigator } from '@/components/TabNavigator';
 import * as SplashScreen from 'expo-splash-screen';
-import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from "react";
 import { Platform, useColorScheme } from 'react-native';
 // import { SafeAreaView } from "react-native-safe-area-context";
@@ -41,7 +40,7 @@ export {
 } from "expo-router";
 
 export const unstable_settings = {
-  initialRouteName: 'index',
+  initialRouteName: '(stack)',
 };
 
 const headerRight = () => {
@@ -96,17 +95,7 @@ export default function RootLayout() {
       <QueryClientProvider client={queryClient}>
         <ThemeProvider value={isDarkColorScheme ? DARK_THEME : LIGHT_THEME}>
           <FavoritesContext.Provider value={favoritesHookValue}>
-            <Stack>
-              <Stack.Screen name="index" options={{ title: "Start", animation: 'none' }} />
-              <Stack.Screen name="settings" options={{ title: "Settings" }} />
-              <Stack.Screen name="favorites" options={{ title: "Favorites" }} />
-              <Stack.Screen name="search" options={{ title: "Search" }} />
-              <Stack.Screen name="find-closest" options={{ title: "Searching", headerRight, animation: 'none'  }} />
-              <Stack.Screen name="stop/[stopId]" options={{ title: "Stop", headerRight }} />
-              <Stack.Screen name="trip/[tripId]" options={{ title: "Trip", headerRight }} />
-              <Stack.Screen name="+not-found" options={{ title: "Not Found" }} />
-            </Stack>
-            <StatusBar style="auto"/>
+          <TabNavigator />
           </FavoritesContext.Provider>
         </ThemeProvider>
       </QueryClientProvider>

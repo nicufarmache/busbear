@@ -5,7 +5,11 @@ export function AppView(props: { children: React.ReactNode }) {
   const insets = useSafeAreaInsets();
 
   return (
-    <View className='flex flex-col h-full' style={{ paddingBottom: insets.bottom }}>
+    <View className='flex flex-col flex-grow h-full m-4' style={{ 
+      paddingTop: insets.top,
+      paddingLeft: insets.left,
+      paddingRight: insets.right,
+    }}>
       {props.children}
     </View>
   );

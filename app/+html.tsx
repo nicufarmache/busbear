@@ -23,7 +23,7 @@ export default function Root({ children }: PropsWithChildren) {
         <ScrollViewStyleReset />
 
         {/* Using raw CSS styles as an escape-hatch to ensure the background color never flickers in dark-mode. */}
-        <style dangerouslySetInnerHTML={{ __html: responsiveBackground }} />
+        <style dangerouslySetInnerHTML={{ __html: webStyles }} />
         {/* Add any additional <head> elements that you want globally available on web... */}
       </head>
       <body>{children}</body>
@@ -31,12 +31,15 @@ export default function Root({ children }: PropsWithChildren) {
   );
 }
 
-const responsiveBackground = `
+const webStyles = `
 body {
+  --expo-router-tabs-background-color: hsl(var(--muted));
+
   background-color: #fff;
   max-width: 650px;
   margin-inline: auto !important;
 }
+
 @media (prefers-color-scheme: dark) {
   body {
     background-color: #000;

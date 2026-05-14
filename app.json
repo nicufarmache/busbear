@@ -7,7 +7,6 @@
     "icon": "./assets/images/icon.png",
     "scheme": "berlintransitboard",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
       "splash": {
@@ -23,7 +22,6 @@
       "bundleIdentifier": "com.nicufrm.BerlinTransitBoard"
     },
     "android": {
-      "edgeToEdgeEnabled": true,
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#FFAD47"
@@ -75,7 +73,8 @@
             "enforceNavigationBarContrast": false
           }
         }
-      ]
+      ],
+      "expo-image"
     ],
     "experiments": {
       "typedRoutes": true
