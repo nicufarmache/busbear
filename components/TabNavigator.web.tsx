@@ -1,6 +1,6 @@
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { TabList, Tabs, TabSlot, TabTrigger } from 'expo-router/ui';
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, Text } from 'react-native';
 
 type TabButtonProps = {
   isFocused?: boolean;
@@ -28,7 +28,7 @@ function TabButton({ isFocused, icon, label, onPress, onLongPress }: TabButtonPr
 export function TabNavigator() {
   return (
     <Tabs>
-      <TabSlot />
+      <TabSlot style={{ flex: 1 }} />
       <TabList className="flex flex-row justify-center gap-1 p-1 fixed bottom-8 left-1/2 -translate-x-1/2 bg-background/50 backdrop-blur-md border-primary/10 border border-solid rounded-full">
         <TabTrigger name="index" href="/" asChild>
           <TabButton icon="home" label="Home" />
@@ -46,44 +46,3 @@ export function TabNavigator() {
     </Tabs>
   );
 }
-
-const styles = StyleSheet.create({
-  tabList: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    gap: 8,
-    padding: 4,
-    position: 'fixed',
-    bottom: 20,
-    left: '50%',
-    backgroundColor: 'hsl(var(--background) / 40%)',
-    backdropFilter: 'blur(4px)',
-    borderColor: 'hsl(var(--background))',
-    borderWidth: 2,
-    borderRadius: 100,
-    transform: 'translate(-50%, 0)',
-  },
-  tab: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexDirection: 'column',
-    gap: 2,
-    height: 50,
-    width: 70,
-    borderRadius: 100,
-    borderColor: 'rgba(255, 255, 255, 0)',
-    borderWidth: 1,
-  },
-  tabActive: {
-    backgroundColor: 'rgba(255, 255, 255, 0.15)',
-    borderColor: 'rgba(255, 255, 255, 0.15)',
-    backdropFilter: 'blur(2px)',
-  },
-  icon: {
-    color: 'hsl(var(--primary) / 50%)',
-  },
-  iconActive: {
-    color: 'hsl(var(--primary))',
-  },
-});
