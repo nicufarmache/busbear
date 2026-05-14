@@ -86,7 +86,7 @@ export default function TripScreen() {
 
   return (
     <AppView>
-      <View className='flex flex-col gap-2 p-4'>
+      <View className='flex flex-col gap-2'>
       { isError && 
           <Card className='bg-muted overflow-hidden relative color-primary p-4 flex-column gap-4 justify-center items-center'>
             <Text className='color-primary/50 text-2xl'>Error fetching departures</Text>
@@ -108,7 +108,7 @@ export default function TripScreen() {
       <ScrollView 
         ref={scrolViewRef}
         onLayout={onScrollViewLayout}
-        contentContainerClassName='flex flex-col gap-2 p-4' 
+        contentContainerClassName='flex flex-col gap-2' 
         refreshControl={<RefreshControl refreshing={false} onRefresh={onRefetchPress} />}
       >
         { isSuccess && data.trip?.stopovers && (data.trip.stopovers?.length ?? 0) > 0 &&

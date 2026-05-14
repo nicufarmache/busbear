@@ -12,7 +12,8 @@ export default function FavoritesScreen() {
 
   return (
     <AppView>
-      <ScrollView contentContainerClassName='flex flex-col gap-16 p-4'>
+      <Text className='color-primary text-2xl font-bold mb-4'>Favorites</Text>
+      <ScrollView contentContainerClassName='flex flex-col gap-16'>
         <View className='flex flex-col gap-2 min-h-96'>
           {favorites?.map(({ name, stopId }: { name: string, stopId: string }) =>
             <StopRow key={stopId} name={name} stopId={stopId} replaceRoute={false} shouldNavigate={true} showFavorite={false} showDelete={true} />

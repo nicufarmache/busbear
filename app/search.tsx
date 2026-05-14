@@ -14,12 +14,14 @@ export default function SearchScreen() {
   return (
     <AppView>
       <ScrollView
-        contentContainerClassName='flex flex-col gap-2 p-4'
+        contentContainerClassName='flex flex-col gap-2'
       >
+        <Text className='color-primary text-2xl font-bold mb-4'>Search</Text>
         <TextInput
           className={`bg-muted ${query === '' ? 'color-primary/20' : 'color-primary'} placeholder:color-primary/20 text-4xl p-4 rounded-lg mb-10`}
-          placeholder='Search for a location'
+          placeholder='Search for a location...'
           value={query}
+          autoFocus={true}
           onChangeText={setQuery}
         />
         <SearchResults query={query} type={type} />
@@ -36,7 +38,12 @@ function SearchResults({ query, type = 'default' }: { query: string, type?: stri
     isSuccess,
     error,
     data,
-  } = useLocations({ query: query ?? '', addresses: false, enabled: !!query });
+  } = useLocations({ 
+    query: query ?? '',
+    addresses: false,
+    results: 20,
+    enabled: !!query 
+  });
   const location = useLocation();
   const stopsEnabled = !!(
     (location?.isSuccess ?? false) &&
@@ -46,7 +53,7 @@ function SearchResults({ query, type = 'default' }: { query: string, type?: stri
   const stops = useStops({
     latitude: location?.data?.latitude,
     longitude: location?.data?.longitude,
-    results: 10,
+    results: 20,
     enabled: stopsEnabled,
   });
 
