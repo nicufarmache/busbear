@@ -1,6 +1,8 @@
+import { useAppColorScheme } from '@/hooks/useAppColorScheme';
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
+import { BlurView } from 'expo-blur';
 import { TabList, Tabs, TabSlot, TabTrigger } from 'expo-router/ui';
-import { Pressable, Text } from 'react-native';
+import { Pressable, StyleSheet, Text } from 'react-native';
 
 type TabButtonProps = {
   isFocused?: boolean;
@@ -26,12 +28,19 @@ function TabButton({ isFocused, icon, label, onPress, onLongPress }: TabButtonPr
 }
 
 export function TabNavigator() {
+  const { isDarkColorScheme } = useAppColorScheme();
   return (
     <Tabs style={{ flex: 1 }}>
       <TabSlot style={{ flex: 1 }} />
-      <TabList className="flex flex-row justify-center gap-1 p-1 left-1/2 -translate-x-1/2 bg-background/50 backdrop-blur-md border-primary/10 border border-solid rounded-full"
-        style={{ position: 'absolute', bottom: 40}}
+      <TabList
+        className="flex flex-row justify-center gap-1 p-1 bg-background/30 border-primary/10 border border-solid rounded-full"
+        style={{ position: 'absolute', bottom: 40, alignSelf: 'center', overflow: 'hidden' }}
       >
+        <BlurView
+          intensity={50}
+          tint={isDarkColorScheme ? "dark" : "light"}
+          style={StyleSheet.absoluteFill}
+        />
         <TabTrigger name="index" href="/" asChild>
           <TabButton icon="home" label="Home" />
         </TabTrigger>
