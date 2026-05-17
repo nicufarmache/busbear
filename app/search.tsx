@@ -1,32 +1,28 @@
-import { AppView } from '@/components/AppView';
 import { Card } from '@/components/basic/Card';
+import { ScrollAppView } from '@/components/ScrollAppView';
 import { StopRow } from '@/components/StopRow';
 import { useLocation } from '@/hooks/useLocation';
 import { useLocations } from '@/hooks/useLocations';
 import { useStops } from '@/hooks/useStops';
 import { useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
-import { ScrollView, Text, TextInput, View } from 'react-native';
+import { Text, TextInput, View } from 'react-native';
 
 export default function SearchScreen() {
   const [ query, setQuery ] = useState('');
   const { type = 'default' } = useLocalSearchParams<{ type?: 'default' | 'favorites' }>();
   return (
-    <AppView>
-      <ScrollView
-        contentContainerClassName='flex flex-col gap-2'
-      >
-        <Text className='color-primary text-2xl font-bold mb-4'>Search</Text>
-        <TextInput
-          className={`bg-muted ${query === '' ? 'color-primary/20' : 'color-primary'} placeholder:color-primary/20 text-4xl p-4 rounded-lg mb-10`}
-          placeholder='Search for a location...'
-          value={query}
-          autoFocus={true}
-          onChangeText={setQuery}
-        />
-        <SearchResults query={query} type={type} />
-      </ScrollView>
-    </AppView>
+    <ScrollAppView>
+      <Text className='color-primary text-2xl font-bold mb-4'>Search</Text>
+      <TextInput
+        className={`bg-muted ${query === '' ? 'color-primary/20' : 'color-primary'} placeholder:color-primary/20 text-4xl p-4 rounded-lg mb-10`}
+        placeholder='Search for a location...'
+        value={query}
+        autoFocus={true}
+        onChangeText={setQuery}
+      />
+      <SearchResults query={query} type={type} />
+    </ScrollAppView>
   );
 }
 

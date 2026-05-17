@@ -1,6 +1,6 @@
-import { AppView } from '@/components/AppView';
 import { Card } from '@/components/basic/Card';
 import { FilterBar } from '@/components/FilterBar';
+import { ScrollAppView } from '@/components/ScrollAppView';
 import { TripCard } from '@/components/TripCard';
 import { useDepartures } from '@/hooks/useDepartures';
 import { useStop } from '@/hooks/useStop';
@@ -10,7 +10,7 @@ import { unique } from '@/lib/unique';
 import { useQueryClient } from '@tanstack/react-query';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { ScrollView, Text } from 'react-native';
+import { Text } from 'react-native';
 import { RefreshControl } from 'react-native-web-refresh-control';
 
 export default function StopScreen() {
@@ -92,51 +92,48 @@ export default function StopScreen() {
   const showMaxItems = useMemo(() => Math.max((firstSmallCardIndex ?? 0) + 10, 40), [firstSmallCardIndex])
 
   return (
-    <AppView>
-      <ScrollView 
-        contentContainerClassName='flex flex-col gap-2' 
-        refreshControl={<RefreshControl refreshing={false} onRefresh={onRefetchPress} />}
-      >
-        <Text className='color-primary mb-4 text-2xl font-bold'>{stop.isSuccess ? stop.data?.name ?? '???' : '...'}</Text>
-        { lineList.length > 1 &&  
-          <FilterBar elements={lineList} onChange={(selected) => setSelected(selected)} /> }
-        { isError && 
-          <Card className='bg-muted overflow-hidden relative color-primary p-4 flex-column gap-4 justify-center items-center'>
-            <Text className='color-primary/50 text-2xl'>Error fetching departures</Text>
-            <Text className='color-primary/50 text-md'>Please try again later</Text>
-            <Text className='color-primary/50 text-md'>Details: {error.message}</Text>
-          </Card>
-        }
-        { isSuccess && filteredDepartures
-            ?.slice(0, showMaxItems)
-            ?.map((trip, index) => 
-            <TripCard
-              key={`${index}`}
-              type={trip.isFirst ? 'large' : 'small'}
-              hasMargin={index === firstSmallCardIndex}
-              name={trip.line.name}
-              direction={trip.direction}
-              directionFlag={trip.directionFlag}
-              platform={!(['subway','tram','bus'].includes(trip.line.product)) && trip.platform}
-              product={trip.line.product}
-              color={getColor(trip.line).toUpperCase()}
-              cancelled={trip.cancelled === true}
-              prognosis={trip.prognosisType ?? null}
-              time={[trip.when, ...trip.extraTimes ?? []]}
-              onPress={() => onTripPress(trip.tripId)}
-            />)
-        }
-        { isSuccess && filteredDepartures?.length === 0 && 
-          <Card className='bg-muted overflow-hidden relative color-primary pr-2 flex-row gap-2 justify-center items-center h-32'>
-            <Text className='color-primary/50 text-2xl'>No departures found</Text>
-          </Card>
-        }
-        { isPending &&
-          <Card className='bg-muted overflow-hidden relative color-primary pr-2 flex-row gap-2 justify-center items-center h-32'>
-            <Text className='color-primary/50 text-2xl'>Loading...</Text>
-          </Card>
-        }
-      </ScrollView>
-    </AppView>
+    <ScrollAppView 
+      refreshControl={<RefreshControl refreshing={false} onRefresh={onRefetchPress} />}
+    >
+      <Text className='color-primary mb-4 text-2xl font-bold'>{stop.isSuccess ? stop.data?.name ?? '???' : '...'}</Text>
+      { lineList.length > 1 &&  
+        <FilterBar elements={lineList} onChange={(selected) => setSelected(selected)} /> }
+      { isError && 
+        <Card className='bg-muted overflow-hidden relative color-primary p-4 flex-column gap-4 justify-center items-center'>
+          <Text className='color-primary/50 text-2xl'>Error fetching departures</Text>
+          <Text className='color-primary/50 text-md'>Please try again later</Text>
+          <Text className='color-primary/50 text-md'>Details: {error.message}</Text>
+        </Card>
+      }
+      { isSuccess && filteredDepartures
+          ?.slice(0, showMaxItems)
+          ?.map((trip, index) => 
+          <TripCard
+            key={`${index}`}
+            type={trip.isFirst ? 'large' : 'small'}
+            hasMargin={index === firstSmallCardIndex}
+            name={trip.line.name}
+            direction={trip.direction}
+            directionFlag={trip.directionFlag}
+            platform={!(['subway','tram','bus'].includes(trip.line.product)) && trip.platform}
+            product={trip.line.product}
+            color={getColor(trip.line).toUpperCase()}
+            cancelled={trip.cancelled === true}
+            prognosis={trip.prognosisType ?? null}
+            time={[trip.when, ...trip.extraTimes ?? []]}
+            onPress={() => onTripPress(trip.tripId)}
+          />)
+      }
+      { isSuccess && filteredDepartures?.length === 0 && 
+        <Card className='bg-muted overflow-hidden relative color-primary pr-2 flex-row gap-2 justify-center items-center h-32'>
+          <Text className='color-primary/50 text-2xl'>No departures found</Text>
+        </Card>
+      }
+      { isPending &&
+        <Card className='bg-muted overflow-hidden relative color-primary pr-2 flex-row gap-2 justify-center items-center h-32'>
+          <Text className='color-primary/50 text-2xl'>Loading...</Text>
+        </Card>
+      }
+    </ScrollAppView>
   );
 }

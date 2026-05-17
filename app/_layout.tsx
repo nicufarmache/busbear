@@ -1,6 +1,7 @@
 import "@/global.css";
 
 import { StatusIndicator } from "@/components/StatusIndicator";
+import { TabNavigator } from '@/components/TabNavigator';
 import { NAV_THEME } from "@/constants/colors";
 import { FavoritesContext } from '@/contexts/Favorites';
 import { useAppColorScheme } from '@/hooks/useAppColorScheme';
@@ -8,7 +9,6 @@ import { useFavorites } from '@/hooks/useFavorites';
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { DefaultTheme, Theme, ThemeProvider } from "@react-navigation/native";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { TabNavigator } from '@/components/TabNavigator';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useState } from "react";
 import { Platform, useColorScheme } from 'react-native';

@@ -1,5 +1,5 @@
-import { AppView } from "@/components/AppView";
 import { Button } from "@/components/basic/Button";
+import { ScrollAppView } from "@/components/ScrollAppView";
 import { StopRow } from '@/components/StopRow';
 import { FavoritesContext } from '@/contexts/Favorites';
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
@@ -11,7 +11,7 @@ export default function FavoritesScreen() {
   const { favorites } = useContext(FavoritesContext);
 
   return (
-    <AppView>
+    <ScrollAppView>
       <Text className='color-primary text-2xl font-bold mb-4'>Favorites</Text>
       <ScrollView contentContainerClassName='flex flex-col gap-16'>
         <View className='flex flex-col gap-2 min-h-96'>
@@ -28,6 +28,6 @@ export default function FavoritesScreen() {
           </View>
         </View>
       </ScrollView>
-    </AppView>
+    </ScrollAppView>
   );
 }
