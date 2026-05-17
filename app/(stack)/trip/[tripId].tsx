@@ -1,6 +1,6 @@
-import { AppView } from '@/components/AppView';
 import { Button } from '@/components/basic/Button';
 import { Card } from '@/components/basic/Card';
+import { ScrollAppView } from '@/components/ScrollAppView';
 import { RenderItem, Timeline } from '@/components/Timeline';
 import { useTrip } from '@/hooks/useTrip';
 import { cleanStopName } from '@/lib/api';
@@ -85,42 +85,41 @@ export default function TripScreen() {
   }
 
   return (
-    <AppView>
-      <View className='flex flex-col gap-2'>
-      { isError && 
-          <Card className='bg-muted overflow-hidden relative color-primary p-4 flex-column gap-4 justify-center items-center'>
-            <Text className='color-primary/50 text-2xl'>Error fetching departures</Text>
-            <Text className='color-primary/50 text-md'>Please try again later</Text>
-            <Text className='color-primary/50 text-md'>Details: {error.message}</Text>
-          </Card>
-        }
-        { isPending &&
-          <Card className='bg-muted overflow-hidden relative color-primary pr-2 flex-row gap-2 justify-center items-center h-32'>
-            <Text className='color-primary/50 text-2xl'>Loading...</Text>
-          </Card>
-        }
-        { isSuccess && data.trip?.stopovers && (data.trip.stopovers?.length ?? 0) > 0 &&
-          <>
-            <Text className='sticky top-0 color-primary mb-4 text-2xl font-bold'>{data.trip.line?.name} {data.trip.direction}</Text>
-          </>
-        }
-      </View>
-      <ScrollView 
-        ref={scrolViewRef}
-        onLayout={onScrollViewLayout}
-        contentContainerClassName='flex flex-col gap-2' 
-        refreshControl={<RefreshControl refreshing={false} onRefresh={onRefetchPress} />}
-      >
-        { isSuccess && data.trip?.stopovers && (data.trip.stopovers?.length ?? 0) > 0 &&
-          <View onLayout={onScrollInsideViewLayout}>
-            <Timeline
-              statuses={data.trip.stopovers}
-              position={position}
-              renderItem={renderItem}
-            />
-          </View>
-        }
-      </ScrollView>
-    </AppView>
+    <ScrollAppView
+      header={
+        <View className='flex flex-col gap-2'>
+          { isError && 
+            <Card className='bg-muted overflow-hidden relative color-primary p-4 flex-column gap-4 justify-center items-center'>
+              <Text className='color-primary/50 text-2xl'>Error fetching departures</Text>
+              <Text className='color-primary/50 text-md'>Please try again later</Text>
+              <Text className='color-primary/50 text-md'>Details: {error.message}</Text>
+            </Card>
+          }
+          { isPending &&
+            <Card className='bg-muted overflow-hidden relative color-primary pr-2 flex-row gap-2 justify-center items-center h-32'>
+              <Text className='color-primary/50 text-2xl'>Loading...</Text>
+            </Card>
+          }
+          { isSuccess && data.trip?.stopovers && (data.trip.stopovers?.length ?? 0) > 0 &&
+            <>
+              <Text className='sticky top-0 color-primary mb-4 text-2xl font-bold'>{data.trip.line?.name} {data.trip.direction}</Text>
+            </>
+          }
+        </View>
+      }
+      scrolViewRef={scrolViewRef}
+      onLayout={onScrollViewLayout}
+      refreshControl={<RefreshControl refreshing={false} onRefresh={onRefetchPress} />}
+    >
+      { isSuccess && data.trip?.stopovers && (data.trip.stopovers?.length ?? 0) > 0 &&
+        <View onLayout={onScrollInsideViewLayout}>
+          <Timeline
+            statuses={data.trip.stopovers}
+            position={position}
+            renderItem={renderItem}
+          />
+        </View>
+      }
+    </ScrollAppView>
   );
 }

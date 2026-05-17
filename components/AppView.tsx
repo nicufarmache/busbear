@@ -3,13 +3,18 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export function AppView(props: { children: React.ReactNode }) {
   const insets = useSafeAreaInsets();
+  const sidePadding = 10;
 
   return (
-    <View className='flex flex-col flex-grow h-full m-4' style={{ 
-      paddingTop: insets.top,
-      paddingLeft: insets.left,
-      paddingRight: insets.right,
-    }}>
+    <View 
+      className='flex flex-col flex-grow h-full gap-2'
+      style={{ 
+        paddingLeft: insets.left + sidePadding,
+        paddingRight: insets.right + sidePadding,
+        paddingTop: insets.top,
+        paddingBottom: 300,
+      }}
+    >
       {props.children}
     </View>
   );

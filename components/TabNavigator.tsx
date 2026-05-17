@@ -1,24 +1,59 @@
-import { NativeTabs } from 'expo-router/unstable-native-tabs';
+import { useAppColorScheme } from '@/hooks/useAppColorScheme';
+import MaterialIcons from "@expo/vector-icons/MaterialIcons";
+import { BlurView } from 'expo-blur';
+import { TabList, Tabs, TabSlot, TabTrigger } from 'expo-router/ui';
+import { Pressable, StyleSheet, Text } from 'react-native';
+
+type TabButtonProps = {
+  isFocused?: boolean;
+  icon: React.ComponentProps<typeof MaterialIcons>['name'];
+  label: string;
+  onPress?: () => void;
+  onLongPress?: () => void;
+};
+
+function TabButton({ isFocused, icon, label, onPress, onLongPress }: TabButtonProps) {
+  return (
+    <Pressable
+      onPress={onPress}
+      onLongPress={onLongPress}
+      className={isFocused ? 
+          "flex flex-col items-center justify-center gap-1 w-[80px] h-[56px] rounded-full border-primary/5 border border-solid bg-muted/60 backdrop-blur-sm"
+        : "flex flex-col items-center justify-center gap-1 w-[80px] h-[56px] rounded-full border-primary/0 border border-solid"}
+    >
+      <MaterialIcons className={isFocused ? "text-primary" : "text-primary/50"} name={icon} size={24} />
+      <Text className={isFocused ? "text-xs text-center text-primary" : "text-xs text-center text-primary/50"}>{label}</Text>
+    </Pressable>
+  );
+}
 
 export function TabNavigator() {
+  const { isDarkColorScheme } = useAppColorScheme();
   return (
-    <NativeTabs>
-      <NativeTabs.Trigger name="(stack)">
-        <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf="house.fill" md="home" />
-      </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="favorites">
-        <NativeTabs.Trigger.Label>Favorites</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf="star" md="star" />
-      </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="settings">
-        <NativeTabs.Trigger.Icon sf="gear" md="settings" />
-        <NativeTabs.Trigger.Label>Settings</NativeTabs.Trigger.Label>
-      </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="search" role="search">
-        <NativeTabs.Trigger.Icon sf="magnifyingglass" md="search" />
-        <NativeTabs.Trigger.Label>Search</NativeTabs.Trigger.Label>
-      </NativeTabs.Trigger>
-    </NativeTabs>
+    <Tabs style={{ flex: 1 }}>
+      <TabSlot style={{ flex: 1 }} />
+      <TabList
+        className="flex flex-row justify-center gap-1 p-1 bg-background/30 border-primary/10 border border-solid rounded-full"
+        style={{ position: 'absolute', bottom: 40, alignSelf: 'center', overflow: 'hidden' }}
+      >
+        <BlurView
+          intensity={50}
+          tint={isDarkColorScheme ? "dark" : "light"}
+          style={StyleSheet.absoluteFill}
+        />
+        <TabTrigger name="index" href="/" asChild>
+          <TabButton icon="home" label="Home" />
+        </TabTrigger>
+        <TabTrigger name="favorites" href="/favorites" asChild>
+          <TabButton icon="star" label="Favorites" />
+        </TabTrigger>
+        <TabTrigger name="settings" href="/settings" asChild>
+          <TabButton icon="settings" label="Settings" />
+        </TabTrigger>
+        <TabTrigger name="search" href="/search" asChild>
+          <TabButton icon="search" label="Search" />
+        </TabTrigger>
+      </TabList>
+    </Tabs>
   );
 }

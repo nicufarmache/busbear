@@ -4,11 +4,10 @@ import { useAppColorScheme } from "@/hooks/useAppColorScheme";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Application from 'expo-application';
 import * as Updates from 'expo-updates';
-import { Alert, Platform, ScrollView, Text, View, useColorScheme } from "react-native";
+import { Alert, Platform, ScrollView, Text, View } from "react-native";
 
 export default function SettingsScreen() {
-  const { setColorScheme } = useAppColorScheme();
-  const systemColorScheme = useColorScheme();
+  const {setStorageTheme } = useAppColorScheme();
 
   async function onFetchUpdateAsync() {
     try {
@@ -27,12 +26,10 @@ export default function SettingsScreen() {
   async function updateColorScheme(theme: "light" | "dark" | "system") {
     if (theme === "system") {
       AsyncStorage.removeItem("theme");
-      console.log('updateColorScheme: system:', systemColorScheme)
-      setColorScheme(systemColorScheme ?? 'light');
-      return;
+      setStorageTheme(null);
     } else {
       AsyncStorage.setItem("theme", theme);
-      setColorScheme(theme)
+      setStorageTheme(theme);
     }
   }
 
