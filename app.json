@@ -9,32 +9,12 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
-      "splash": {
-        "image": "./assets/images/splash.png",
-        "resizeMode": "contain",
-        "backgroundColor": "#FFAD47",
-        "dark": {
-          "image": "./assets/images/splash-bg.png",
-          "resizeMode": "contain",
-          "backgroundColor": "#000000"
-        }
-      },
       "bundleIdentifier": "com.nicufrm.BerlinTransitBoard"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#FFAD47"
-      },
-      "splash": {
-        "image": "./assets/images/splash.png",
-        "resizeMode": "native",
-        "backgroundColor": "#FFAD47",
-        "dark": {
-          "image": "./assets/images/splash-bg.png",
-          "resizeMode": "native",
-          "backgroundColor": "#000000"
-        }
       },
       "permissions": [
         "android.permission.ACCESS_COARSE_LOCATION",
@@ -74,10 +54,27 @@
           }
         }
       ],
-      "expo-image"
+      "expo-image",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash.png",
+          "backgroundColor": "#FFAD47",
+          "resizeMode": "contain",
+          "dark": {
+            "image": "./assets/images/splash-bg.png",
+            "backgroundColor": "#000000"
+          },
+          "android": {
+            "resizeMode": "native"
+          }
+        }
+      ],
+      "expo-status-bar"
     ],
     "experiments": {
-      "typedRoutes": true
+      "typedRoutes": true,
+      "reactCompiler": true
     },
     "extra": {
       "eas": {

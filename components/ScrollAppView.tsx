@@ -8,11 +8,12 @@ export function ScrollAppView(props: {
   onLayout?: (e: LayoutChangeEvent) => void,
   refreshControl?: React.ReactElement<RefreshControlProps, string | React.JSXElementConstructor<any>> | undefined 
 }) {
+  const { children, header, onLayout, refreshControl, scrolViewRef } = props;
   const insets = useSafeAreaInsets();
   const sidePadding = 10;
   const bottomPadding = 100;
 
-  const hasHeader = !!props.header;
+  const hasHeader = !!header;
 
   return (
     <View className='flex flex-col flex-grow h-full gap-2'>
@@ -25,7 +26,7 @@ export function ScrollAppView(props: {
           }} 
           className='flex flex-col gap-2'
         >
-          {props.header}
+          {header}
         </View>
       }
       <ScrollView 
@@ -35,12 +36,12 @@ export function ScrollAppView(props: {
           paddingRight: insets.right + sidePadding,
           paddingBottom: insets.bottom + bottomPadding,
         }}
-        ref={props.scrolViewRef}
-        refreshControl={props.refreshControl}
-        onLayout={props.onLayout}
+        ref={scrolViewRef}
+        refreshControl={refreshControl}
+        onLayout={onLayout}
         contentContainerClassName='flex flex-col gap-2' 
       >
-        {props.children}
+        {children}
       </ScrollView>
     </View>
   );

@@ -94,7 +94,6 @@ export default function FindClosestScreen() {
   useEffect(() => {
     if (interval) clearInterval(interval);
     let internalExtraPosition = 0;
-    setExtraPosition(0);
     if (position < STATUSES.length) {
       interval = setInterval(() => {
         internalExtraPosition = internalExtraPosition + PROGRESS_STEP
