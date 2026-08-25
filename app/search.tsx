@@ -73,7 +73,7 @@ function SearchResults({ query, type = 'default' }: { query: string, type?: stri
               <View className='flex flex-col gap-2'>
               <Text className='color-primary mb-4 text-2xl font-bold'>Results: {isFetching && '↺'}</Text>
                 {data.map((result, index) => (
-                  <StopRow key={result?.id ?? `${Math.random()}`} name={result.name ?? '?'} stopId={result?.id ?? ''} shouldNavigate={type === 'default'} />
+                  <StopRow key={result?.id ?? `result-${index}`} name={result.name ?? '?'} stopId={result?.id ?? ''} shouldNavigate={type === 'default'} />
                 ))}
               </View>
             }
@@ -103,7 +103,7 @@ function SearchResults({ query, type = 'default' }: { query: string, type?: stri
               <View className='flex flex-col gap-2'>
                 <Text className='color-primary mb-4 text-2xl font-bold'>Nearby stops:</Text>
                 {stops.data.map((result, index) => (
-                  <StopRow key={result?.id ?? `${Math.random()}`}  name={result.name ?? '?'} stopId={result?.id ?? ''} shouldNavigate={type === 'default'} />
+                  <StopRow key={result?.id ?? `nearby-${index}`}  name={result.name ?? '?'} stopId={result?.id ?? ''} shouldNavigate={type === 'default'} />
                 ))}
               </View>
             }
@@ -112,4 +112,3 @@ function SearchResults({ query, type = 'default' }: { query: string, type?: stri
     </>
   );
 }
-

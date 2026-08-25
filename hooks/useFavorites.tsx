@@ -19,7 +19,7 @@ async function storageSetFavorites(favorites: Favorite[]) {
 }
 
 export function useFavorites() {
-  const [favorites, setFavorites] = useState<Record<string, any> | null>(null);
+  const [favorites, setFavorites] = useState<Favorite[] | null>(null);
 
   useEffect(() => {
     (async () => {
@@ -31,15 +31,36 @@ export function useFavorites() {
   return {
     favorites,
     addFavorite: async (newFavorite: Favorite) => {
-      const newFavorites = favorites?.filter((favorite: any) => favorite.stopId !== newFavorite.stopId) ?? [];
+      const newFavorites = favorites?.filter((favorite: Favorite) => favorite.stopId !== newFavorite.stopId) ?? [];
       newFavorites.push(newFavorite);
       setFavorites(newFavorites);
       await storageSetFavorites(newFavorites);
     },
     removeFavorite: async (stopIdToRemove: string) => {
-      const newFavorites = favorites?.filter((favorite: any) => favorite.stopId !== stopIdToRemove) ?? [];
+      const newFavorites = favorites?.filter((favorite: Favorite) => favorite.stopId !== stopIdToRemove) ?? [];
       setFavorites(newFavorites);
       await storageSetFavorites(newFavorites);
+    },
+    importFavorites: async (imported: Favorite[]): Promise<number> => {
+      if (!Array.isArray(imported) || imported.length === 0) return 0;
+      const current = favorites ?? (await storageGetFavorites());
+      const map = new Map<string, Favorite>();
+      current.forEach((fav) => {
+        if (fav && fav.stopId) map.set(fav.stopId, fav);
+      });
+      let addedCount = 0;
+      imported.forEach((fav) => {
+        if (fav && fav.stopId && fav.name) {
+          if (!map.has(fav.stopId)) {
+            addedCount++;
+          }
+          map.set(fav.stopId, fav);
+        }
+      });
+      const merged = Array.from(map.values());
+      setFavorites(merged);
+      await storageSetFavorites(merged);
+      return addedCount;
     },
   };
 }

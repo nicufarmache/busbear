@@ -12,9 +12,21 @@ export default function Root({ children }: PropsWithChildren) {
         <meta charSet="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <title>busbear.app – Berlin Transit & Departures</title>
+        <meta name="description" content="Live transit departures and real-time boards for Berlin U-Bahn, S-Bahn, Tram, and Bus." />
+
+        {/* OpenGraph & Social Cards */}
+        <meta property="og:title" content="busbear.app – Berlin Transit & Departures" />
+        <meta property="og:description" content="Live transit departures and real-time boards for Berlin U-Bahn, S-Bahn, Tram, and Bus." />
+        <meta property="og:site_name" content="BusBear" />
+        <meta property="og:url" content="https://busbear.app" />
+        <meta name="theme-color" content="#FFAD47" />
 
         {/* Link the PWA manifest file. */}
         <link rel="manifest" href="/manifest.json" />
+
+        {/* Inline script to safely migrate localStorage if accessed via legacy btb.nicu.ro origin */}
+        <script dangerouslySetInnerHTML={{ __html: legacyMigrationScript }} />
 
         {/*
           Disable body scrolling on web. This makes ScrollView components work closer to how they do on native.
@@ -24,12 +36,31 @@ export default function Root({ children }: PropsWithChildren) {
 
         {/* Using raw CSS styles as an escape-hatch to ensure the background color never flickers in dark-mode. */}
         <style dangerouslySetInnerHTML={{ __html: webStyles }} />
-        {/* Add any additional <head> elements that you want globally available on web... */}
       </head>
       <body>{children}</body>
     </html>
   );
 }
+
+const legacyMigrationScript = `
+(function() {
+  if (typeof window !== 'undefined' && window.location.hostname === 'btb.nicu.ro') {
+    try {
+      if (window.location.pathname.indexOf('privacy') !== -1) {
+        window.location.replace('https://busbear.app/privacy.html' + window.location.search);
+        return;
+      }
+
+      if (window.location.pathname !== '/legacy-migration.html') {
+        window.location.replace('/legacy-migration.html' + window.location.search);
+        return;
+      }
+    } catch (e) {
+      window.location.replace('https://busbear.app');
+    }
+  }
+})();
+`;
 
 const webStyles = `
 body {
@@ -45,3 +76,4 @@ body {
     background-color: #000;
   }
 }`;
+

@@ -1,40 +1,20 @@
 {
   "expo": {
-    "name": "Berlin Transit Board",
-    "slug": "BerlinTransitBoard",
-    "version": "2.1.4",
+    "name": "BusBear",
+    "slug": "busbear",
+    "version": "2.1.5",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "berlintransitboard",
+    "scheme": "busbear",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
-      "splash": {
-        "image": "./assets/images/splash.png",
-        "resizeMode": "contain",
-        "backgroundColor": "#FFAD47",
-        "dark": {
-          "image": "./assets/images/splash-bg.png",
-          "resizeMode": "contain",
-          "backgroundColor": "#000000"
-        }
-      },
       "bundleIdentifier": "com.nicufrm.BerlinTransitBoard"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#FFAD47"
-      },
-      "splash": {
-        "image": "./assets/images/splash.png",
-        "resizeMode": "native",
-        "backgroundColor": "#FFAD47",
-        "dark": {
-          "image": "./assets/images/splash-bg.png",
-          "resizeMode": "native",
-          "backgroundColor": "#000000"
-        }
+        "backgroundColor": "#F5EEDE"
       },
       "permissions": [
         "android.permission.ACCESS_COARSE_LOCATION",
@@ -74,10 +54,27 @@
           }
         }
       ],
-      "expo-image"
+      "expo-image",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash.png",
+          "backgroundColor": "#F5EEDE",
+          "resizeMode": "contain",
+          "dark": {
+            "image": "./assets/images/splash-bg.png",
+            "backgroundColor": "#F5EEDE"
+          },
+          "android": {
+            "resizeMode": "native"
+          }
+        }
+      ],
+      "expo-status-bar"
     ],
     "experiments": {
-      "typedRoutes": true
+      "typedRoutes": true,
+      "reactCompiler": true
     },
     "extra": {
       "eas": {
