@@ -1,5 +1,5 @@
 {
-  "name": "berlin-transit-board",
+  "name": "busbear-app",
   "main": "expo-router/entry",
   "version": "2.1.1",
   "scripts": {

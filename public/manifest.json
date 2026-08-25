@@ -1,12 +1,13 @@
 {
-  "background_color": "#FFAD47",
+  "background_color": "#F5EEDE",
+  "theme_color": "#FFAD47",
   "display": "standalone",
   "lang": "en",
-  "name": "Berlin Transit Board",
-  "short_name": "BerlinTransitBoard",
+  "name": "busbear.app",
+  "short_name": "BusBear",
   "start_url": "/?utm_source=web_app_manifest",
   "orientation": "portrait",
-  "description": "Show you the next available trains or buses at the stop closest to you.",
+  "description": "Real-time departures and transit boards for Berlin U-Bahn, S-Bahn, Tram, and Bus.",
   "icons": [
     {
       "src": "pwa-assets/icon.png",
