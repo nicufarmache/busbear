@@ -51,10 +51,22 @@ const legacyMigrationScript = `
         return;
       }
 
-      if (window.location.pathname !== '/legacy-migration.html') {
-        window.location.replace('/legacy-migration.html' + window.location.search);
-        return;
+      var payload = {};
+      var favs = localStorage.getItem('favorites');
+      var theme = localStorage.getItem('theme');
+      if (favs) {
+        try { payload.favorites = JSON.parse(favs); } catch (e) { payload.favorites = []; }
       }
+      if (theme) { payload.theme = theme; }
+
+      var target = 'https://busbear.app' + window.location.pathname + window.location.search;
+      var hasData = (payload.favorites && payload.favorites.length > 0) || payload.theme;
+      if (hasData) {
+        target += '#migration=' + encodeURIComponent(JSON.stringify(payload));
+      } else {
+        target += '#migrated=true';
+      }
+      window.location.replace(target);
     } catch (e) {
       window.location.replace('https://busbear.app');
     }
