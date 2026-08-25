@@ -11,7 +11,7 @@ export default function Root({ children }: PropsWithChildren) {
       <head>
         <meta charSet="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
         <title>busbear.app – Berlin Transit & Departures</title>
         <meta name="description" content="Live transit departures and real-time boards for Berlin U-Bahn, S-Bahn, Tram, and Bus." />
 
@@ -20,7 +20,9 @@ export default function Root({ children }: PropsWithChildren) {
         <meta property="og:description" content="Live transit departures and real-time boards for Berlin U-Bahn, S-Bahn, Tram, and Bus." />
         <meta property="og:site_name" content="BusBear" />
         <meta property="og:url" content="https://busbear.app" />
-        <meta name="theme-color" content="#FFAD47" />
+        <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 
         {/* Link the PWA manifest file. */}
         <link rel="manifest" href="/manifest.json" />

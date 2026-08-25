@@ -1,6 +1,6 @@
 {
-  "background_color": "#F5EEDE",
-  "theme_color": "#FFAD47",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "display": "standalone",
   "lang": "en",
   "name": "busbear.app",
