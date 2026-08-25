@@ -11,6 +11,7 @@ export function ScrollAppView(props: {
   const { children, header, onLayout, refreshControl, scrolViewRef } = props;
   const insets = useSafeAreaInsets();
   const sidePadding = 10;
+  const topPadding = 12;
   const bottomPadding = 100;
 
   const hasHeader = !!header;
@@ -20,7 +21,7 @@ export function ScrollAppView(props: {
       {hasHeader && 
         <View 
           style={{
-            paddingTop: insets.top,
+            paddingTop: insets.top + topPadding,
             paddingLeft: insets.left + sidePadding,
             paddingRight: insets.right + sidePadding,
           }} 
@@ -31,7 +32,7 @@ export function ScrollAppView(props: {
       }
       <ScrollView 
         contentContainerStyle={{ 
-          paddingTop: hasHeader ? 0 : insets.top,
+          paddingTop: hasHeader ? 0 : insets.top + topPadding,
           paddingLeft: insets.left + sidePadding,
           paddingRight: insets.right + sidePadding,
           paddingBottom: insets.bottom + bottomPadding,

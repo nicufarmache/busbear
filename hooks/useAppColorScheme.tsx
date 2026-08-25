@@ -22,9 +22,13 @@ export function useAppColorScheme() {
     })();
 
     SystemUI.setBackgroundColorAsync(theme === "dark" ? "black" : "white");
-    if (Platform.OS === "web") {
+    if (Platform.OS === "web" && typeof document !== "undefined") {
       // Adds the background color to the html element to prevent white background on overscroll.
       document.documentElement.classList.add("bg-background");
+      const themeColorMetaList = document.querySelectorAll('meta[name="theme-color"]');
+      themeColorMetaList.forEach((meta) => {
+        meta.setAttribute("content", theme === "dark" ? "#000000" : "#ffffff");
+      });
     }
 
     setColorScheme(theme);
