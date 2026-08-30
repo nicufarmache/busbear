@@ -38,6 +38,8 @@ export const unstable_settings = {
   initialRouteName: '(stack)',
 };
 
+const queryClient = new QueryClient();
+
 export default function RootLayout() {
   const { isDarkColorScheme, setStorageTheme } = useAppColorScheme();
   const [isColorSchemeLoaded, setIsColorSchemeLoaded] = useState(false);
@@ -49,7 +51,6 @@ export default function RootLayout() {
     favoritesCount: 0,
   });
 
-  const queryClient = new QueryClient();
   const favoritesHookValue = useFavorites();
 
   useEffect(() => {
