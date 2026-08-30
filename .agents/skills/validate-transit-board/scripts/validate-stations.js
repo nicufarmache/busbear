@@ -122,13 +122,32 @@ async function testStation(stopName, stopId) {
   });
 }
 
+async function testSearch(query) {
+  console.log(`\n========================================`);
+  console.log(`TESTING SEARCH API: "${query}"`);
+  console.log(`========================================`);
+
+  const searchUrl = `https://v6-vbb.nicu.ro/locations?query=${encodeURIComponent(query)}&results=10&addresses=false`;
+  const res = await fetch(searchUrl);
+  if (!res.ok) throw new Error(`Failed to search locations for "${query}"`);
+  const results = await res.json();
+  console.log(`[PASS] Fetched ${results.length} search results for "${query}".`);
+
+  if (results.length === 0) throw new Error(`Expected search results for "${query}", got 0`);
+
+  results.slice(0, 3).forEach((item, i) => {
+    console.log(`  ${i + 1}. [STOP] ${item.name} (ID: ${item.id}) [Type: ${item.type}]`);
+  });
+}
+
 async function runSuite() {
   try {
     console.log(`Starting Validation Test Suite...\n`);
     await testStation('S Ostkreuz Bhf', '900120003');
     await testStation('Wrangelstr.', '900014153');
+    await testSearch('Ostkreuz');
     console.log(`\n========================================`);
-    console.log(`ALL STATION VALIDATION TESTS PASSED!`);
+    console.log(`ALL DATA & SEARCH VALIDATION TESTS PASSED!`);
     console.log(`========================================\n`);
   } catch (err) {
     console.error(`\nTEST FAILED:`, err);
