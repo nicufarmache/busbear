@@ -1,32 +1,29 @@
 import { formatTime } from "@/lib/time";
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { vars } from 'nativewind';
-import { useState } from "react";
 import { Text, View } from "react-native";
 import { Card } from "./basic/Card";
 
 type CardProps = {
-  type?: 'small' | 'large',
+  type: 'large' | 'small',
   hasMargin?: boolean,
-  color?: string,
-  product?: string,
-  name?: string,
+  name: string,
   direction?: string,
   directionFlag?: string,
   platform?: string,
+  product?: string,
+  color?: string,
+  cancelled?: boolean,
   prognosis?: string | null,
-  cancelled: boolean,
   time?: string[],
-  debug?: string[],
-  onPress?: () => void,
+  onPress?: () => void
 }
 
 export function TripCard ({
   type = 'small',
   hasMargin = false,
-  color = '#770000',
-  product = 'bus',
-  name = '',
+  name = '?',
+  color = '#777777',
   direction = '',
   directionFlag = '',
   platform = '',
@@ -35,8 +32,6 @@ export function TripCard ({
   time = ['?'],
   onPress
 }: CardProps) {
-  const [ showDebug ] = useState(true);
-
   const ifLarge = (large: string, small?:string) => (type === 'large' ? large: small ?? '');
   const ifLongName = (large: string, small?:string) => (name.length > 3 ? large: small ?? '');
 

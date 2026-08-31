@@ -8,7 +8,7 @@ export function AppView(props: { children: React.ReactNode }) {
 
   return (
     <View 
-      className='flex flex-col flex-grow h-full gap-2'
+      className='bg-background flex flex-col flex-grow h-full gap-2'
       style={{ 
         paddingLeft: insets.left + sidePadding,
         paddingRight: insets.right + sidePadding,

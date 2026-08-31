@@ -8,6 +8,8 @@ import { useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
 import { Text, TextInput, View } from 'react-native';
 
+import Animated, { FadeInDown, FadeOut, LinearTransition } from 'react-native-reanimated';
+
 export default function SearchScreen() {
   const [ query, setQuery ] = useState('');
   const { type = 'default' } = useLocalSearchParams<{ type?: 'default' | 'favorites' }>();
@@ -73,7 +75,14 @@ function SearchResults({ query, type = 'default' }: { query: string, type?: stri
               <View className='flex flex-col gap-2'>
               <Text className='color-primary mb-4 text-2xl font-bold'>Results: {isFetching && '↺'}</Text>
                 {data.map((result, index) => (
-                  <StopRow key={result?.id ?? `result-${index}`} name={result.name ?? '?'} stopId={result?.id ?? ''} shouldNavigate={type === 'default'} />
+                  <Animated.View
+                    key={result?.id ?? `result-${index}`}
+                    layout={LinearTransition.duration(150)}
+                    entering={FadeInDown.duration(160).delay(Math.min(index * 20, 160))}
+                    exiting={FadeOut.duration(120)}
+                  >
+                    <StopRow name={result.name ?? '?'} stopId={result?.id ?? ''} shouldNavigate={type === 'default'} />
+                  </Animated.View>
                 ))}
               </View>
             }
@@ -103,7 +112,14 @@ function SearchResults({ query, type = 'default' }: { query: string, type?: stri
               <View className='flex flex-col gap-2'>
                 <Text className='color-primary mb-4 text-2xl font-bold'>Nearby stops:</Text>
                 {stops.data.map((result, index) => (
-                  <StopRow key={result?.id ?? `nearby-${index}`}  name={result.name ?? '?'} stopId={result?.id ?? ''} shouldNavigate={type === 'default'} />
+                  <Animated.View
+                    key={result?.id ?? `nearby-${index}`}
+                    layout={LinearTransition.duration(150)}
+                    entering={FadeInDown.duration(160).delay(Math.min(index * 20, 160))}
+                    exiting={FadeOut.duration(120)}
+                  >
+                    <StopRow name={result.name ?? '?'} stopId={result?.id ?? ''} shouldNavigate={type === 'default'} />
+                  </Animated.View>
                 ))}
               </View>
             }

@@ -3,6 +3,7 @@ import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { BlurView } from 'expo-blur';
 import { TabList, Tabs, TabSlot, TabTrigger } from 'expo-router/ui';
 import { Pressable, StyleSheet, Text } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
 
 type TabButtonProps = {
   isFocused?: boolean;
@@ -13,16 +14,38 @@ type TabButtonProps = {
 };
 
 function TabButton({ isFocused, icon, label, onPress, onLongPress }: TabButtonProps) {
+  const scale = useSharedValue(1);
+
+  const animatedStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: scale.value }],
+  }));
+
+  const handlePressIn = () => {
+    // eslint-disable-next-line react-hooks/immutability
+    scale.value = withTiming(0.92, { duration: 60 });
+  };
+
+  const handlePressOut = () => {
+    // eslint-disable-next-line react-hooks/immutability
+    scale.value = withSpring(1, { damping: 14, stiffness: 350 });
+  };
+
   return (
     <Pressable
       onPress={onPress}
       onLongPress={onLongPress}
-      className={isFocused ? 
-          "flex flex-col items-center justify-center gap-1 w-[80px] h-[56px] rounded-full border-primary/5 border border-solid bg-muted/60 backdrop-blur-sm"
-        : "flex flex-col items-center justify-center gap-1 w-[80px] h-[56px] rounded-full border-primary/0 border border-solid"}
+      onPressIn={handlePressIn}
+      onPressOut={handlePressOut}
     >
-      <MaterialIcons className={isFocused ? "text-primary" : "text-primary/50"} name={icon} size={24} />
-      <Text className={isFocused ? "text-xs text-center text-primary" : "text-xs text-center text-primary/50"}>{label}</Text>
+      <Animated.View
+        style={animatedStyle}
+        className={isFocused ? 
+            "flex flex-col items-center justify-center gap-1 w-[80px] h-[56px] rounded-full border-primary/5 border border-solid bg-muted/60 backdrop-blur-sm"
+          : "flex flex-col items-center justify-center gap-1 w-[80px] h-[56px] rounded-full border-primary/0 border border-solid"}
+      >
+        <MaterialIcons className={isFocused ? "text-primary" : "text-primary/50"} name={icon} size={24} />
+        <Text className={isFocused ? "text-xs text-center text-primary" : "text-xs text-center text-primary/50"}>{label}</Text>
+      </Animated.View>
     </Pressable>
   );
 }

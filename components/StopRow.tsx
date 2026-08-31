@@ -24,14 +24,15 @@ export function StopRow({
 }) {
   const { favorites, addFavorite, removeFavorite } = useContext(FavoritesContext);
   const starred = favorites?.find((favorite: Favorite) => favorite.stopId === stopId) !== undefined;
+
   const setAsFavorite = () => {
     if (starred) {
       removeFavorite(stopId);
-
     } else {
       addFavorite({ name, stopId });
     }
-  }
+  };
+
   return (
     <View className="flex flex-row gap-2 justify-start items-center">
       { shouldNavigate &&
@@ -48,14 +49,14 @@ export function StopRow({
       }
       { showFavorite &&
         <Button className="bg-muted color-primary p-2 flex-row justify-center items-center" onPress={setAsFavorite}>
-            <Text className='color-primary text-md'><MaterialIcons name={starred ? 'star' : 'star-border'} size={24} /></Text>
+          <Text className='color-primary text-md'><MaterialIcons name={starred ? 'star' : 'star-border'} size={24} /></Text>
         </Button>
       }
       { showDelete &&
         <Button className="bg-muted color-primary p-2 flex-row justify-center items-center" onPress={setAsFavorite}>
-            <Text className='color-primary text-md'><MaterialIcons name={starred ? 'delete' : 'star-border'} size={24} /></Text>
+          <Text className='color-primary text-md'><MaterialIcons name={starred ? 'delete' : 'star-border'} size={24} /></Text>
         </Button>
       }
     </View>
-  )
+  );
 }

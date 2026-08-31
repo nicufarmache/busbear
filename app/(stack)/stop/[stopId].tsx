@@ -13,6 +13,8 @@ import { useMemo, useState } from 'react';
 import { Text } from 'react-native';
 import { RefreshControl } from 'react-native-web-refresh-control';
 
+import Animated, { FadeInDown, FadeOut, LinearTransition } from 'react-native-reanimated';
+
 export default function StopScreen() {
   const [selected, setSelected] = useState<string[]>([]);
   const queryClient = useQueryClient();
@@ -108,21 +110,27 @@ export default function StopScreen() {
       { isSuccess && filteredDepartures
           ?.slice(0, showMaxItems)
           ?.map((trip, index) => 
-          <TripCard
-            key={`${index}`}
-            type={trip.isFirst ? 'large' : 'small'}
-            hasMargin={index === firstSmallCardIndex}
-            name={trip.line.name}
-            direction={trip.direction}
-            directionFlag={trip.directionFlag}
-            platform={!(['subway','tram','bus'].includes(trip.line.product)) && trip.platform}
-            product={trip.line.product}
-            color={getColor(trip.line).toUpperCase()}
-            cancelled={trip.cancelled === true}
-            prognosis={trip.prognosisType ?? null}
-            time={[trip.when, ...trip.extraTimes ?? []]}
-            onPress={() => onTripPress(trip.tripId)}
-          />)
+          <Animated.View
+            key={`${trip.tripId || trip.line?.name || 'trip'}-${trip.direction || ''}-${index}`}
+            layout={LinearTransition.duration(150)}
+            entering={FadeInDown.duration(160).delay(Math.min(index * 20, 160))}
+            exiting={FadeOut.duration(120)}
+          >
+            <TripCard
+              type={trip.isFirst ? 'large' : 'small'}
+              hasMargin={index === firstSmallCardIndex}
+              name={trip.line.name}
+              direction={trip.direction}
+              directionFlag={trip.directionFlag}
+              platform={!(['subway','tram','bus'].includes(trip.line.product)) && trip.platform}
+              product={trip.line.product}
+              color={getColor(trip.line).toUpperCase()}
+              cancelled={trip.cancelled === true}
+              prognosis={trip.prognosisType ?? null}
+              time={[trip.when, ...trip.extraTimes ?? []]}
+              onPress={() => onTripPress(trip.tripId)}
+            />
+          </Animated.View>)
       }
       { isSuccess && filteredDepartures?.length === 0 && 
         <Card className='bg-muted overflow-hidden relative color-primary pr-2 flex-row gap-2 justify-center items-center h-32'>

@@ -17,7 +17,7 @@ export function ScrollAppView(props: {
   const hasHeader = !!header;
 
   return (
-    <View className='flex flex-col flex-grow h-full gap-2'>
+    <View className='flex flex-col flex-grow h-full gap-2 bg-background'>
       {hasHeader && 
         <View 
           style={{

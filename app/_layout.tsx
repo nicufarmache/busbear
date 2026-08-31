@@ -1,7 +1,6 @@
 import "@/global.css";
 
 import { MigrationSplash } from "@/components/MigrationSplash";
-import { StatusIndicator } from "@/components/StatusIndicator";
 import { TabNavigator } from '@/components/TabNavigator';
 import { NAV_THEME } from "@/constants/colors";
 import { FavoritesContext } from '@/contexts/Favorites';
