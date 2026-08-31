@@ -33,6 +33,7 @@ export const tr: TranslationSchema = {
     actions: {
       goBack: 'Geri',
       findNearest: 'En yakın durağı bul',
+      toggleFavorite: 'Favorilere ekle/çıkar',
     },
     errors: {
       title: 'Kalkış saatleri yüklenirken hata oluştu',
@@ -71,6 +72,9 @@ export const tr: TranslationSchema = {
     title: 'Favoriler',
     addFavorites: 'Favori ekle',
     addMoreFavorites: 'Daha fazla favori ekle',
+    addTitle: 'Favorilere Ekle',
+    addPlaceholder: 'Eklemek için istasyon ara...',
+    addHint: 'Favorilere eklemek veya kaldırmak için bir istasyona dokunun',
   },
   filter: {
     more: '...daha fazla',

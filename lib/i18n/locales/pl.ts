@@ -33,6 +33,7 @@ export const pl: TranslationSchema = {
     actions: {
       goBack: 'Wstecz',
       findNearest: 'Znajdź najbliższy przystanek',
+      toggleFavorite: 'Dodaj/usuń z ulubionych',
     },
     errors: {
       title: 'Błąd podczas pobierania odjazdów',
@@ -71,6 +72,9 @@ export const pl: TranslationSchema = {
     title: 'Ulubione',
     addFavorites: 'Dodaj do ulubionych',
     addMoreFavorites: 'Dodaj więcej ulubionych',
+    addTitle: 'Dodaj do ulubionych',
+    addPlaceholder: 'Szukaj stacji do dodania...',
+    addHint: 'Dotknij stacji, aby dodać lub usunąć ją z ulubionych',
   },
   filter: {
     more: '...więcej',

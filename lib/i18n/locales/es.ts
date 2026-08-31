@@ -31,8 +31,9 @@ export const es: TranslationSchema = {
   },
   stop: {
     actions: {
-      goBack: 'Atrás',
+      goBack: 'Volver',
       findNearest: 'Buscar parada más cercana',
+      toggleFavorite: 'Añadir/eliminar de favoritos',
     },
     errors: {
       title: 'Error al cargar las salidas',
@@ -71,6 +72,9 @@ export const es: TranslationSchema = {
     title: 'Favoritos',
     addFavorites: 'Añadir favoritos',
     addMoreFavorites: 'Añadir más favoritos',
+    addTitle: 'Añadir a Favoritos',
+    addPlaceholder: 'Buscar estaciones para añadir...',
+    addHint: 'Toca una estación para añadirla o eliminarla de favoritos',
   },
   filter: {
     more: '...más',

@@ -33,6 +33,7 @@ export const ro: TranslationSchema = {
     actions: {
       goBack: 'Înapoi',
       findNearest: 'Găsește cea mai apropiată stație',
+      toggleFavorite: 'Adaugă/elimină din favorite',
     },
     errors: {
       title: 'Eroare la încărcarea plecărilor',
@@ -71,6 +72,9 @@ export const ro: TranslationSchema = {
     title: 'Favorite',
     addFavorites: 'Adaugă favorite',
     addMoreFavorites: 'Adaugă mai multe favorite',
+    addTitle: 'Adaugă la Favorite',
+    addPlaceholder: 'Caută stații de adăugat...',
+    addHint: 'Apasă pe o stație pentru a o adăuga sau elimina din favorite',
   },
   filter: {
     more: '...mai mult',

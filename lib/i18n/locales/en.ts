@@ -33,6 +33,7 @@ export const en: TranslationSchema = {
     actions: {
       goBack: 'Go back',
       findNearest: 'Find nearest stop',
+      toggleFavorite: 'Toggle favorite',
     },
     errors: {
       title: 'Error fetching departures',
@@ -71,6 +72,9 @@ export const en: TranslationSchema = {
     title: 'Favorites',
     addFavorites: 'Add favorites',
     addMoreFavorites: 'Add more favorites',
+    addTitle: 'Add to Favorites',
+    addPlaceholder: 'Search stations to add...',
+    addHint: 'Tap a station to add or remove it from favorites',
   },
   filter: {
     more: '...more',

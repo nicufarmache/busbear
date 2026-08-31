@@ -40,6 +40,7 @@ export interface TranslationSchema {
     actions: {
       goBack: string;
       findNearest: string;
+      toggleFavorite: string;
     };
     errors: {
       title: string;
@@ -78,6 +79,9 @@ export interface TranslationSchema {
     title: string;
     addFavorites: string;
     addMoreFavorites: string;
+    addTitle: string;
+    addPlaceholder: string;
+    addHint: string;
   };
   filter: {
     more: string;

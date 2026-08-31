@@ -1,10 +1,12 @@
-import { Button } from '@/components/basic/Button';
 import { Card } from '@/components/basic/Card';
 import { FilterBar } from '@/components/FilterBar';
 import { ScrollAppView } from '@/components/ScrollAppView';
 import { TripCard } from '@/components/TripCard';
+import { FavoritesContext } from '@/contexts/Favorites';
+import { useTranslation } from '@/contexts/I18n';
 import { useAppColorScheme } from '@/hooks/useAppColorScheme';
 import { useDepartures } from '@/hooks/useDepartures';
+import { Favorite } from '@/hooks/useFavorites';
 import { useStop } from '@/hooks/useStop';
 import { cleanStopName } from '@/lib/api';
 import { getColor } from '@/lib/colors';
@@ -12,15 +14,16 @@ import { sortBy } from '@/lib/sort';
 import { unique } from '@/lib/unique';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useQueryClient } from '@tanstack/react-query';
+import * as Haptics from 'expo-haptics';
 import { useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
-import { useTranslation } from '@/contexts/I18n';
-import { useMemo, useState } from 'react';
+import { useContext, useMemo, useState } from 'react';
 import { Pressable, RefreshControl, Text, View } from 'react-native';
 
 import Animated, { FadeInDown, FadeOut, LinearTransition } from 'react-native-reanimated';
 
 export default function StopScreen() {
   const [selected, setSelected] = useState<string[]>([]);
+  const { favorites, addFavorite, removeFavorite } = useContext(FavoritesContext);
   const queryClient = useQueryClient();
   const router = useRouter();
   const navigation = useNavigation();
@@ -28,13 +31,28 @@ export default function StopScreen() {
   const { stopId } = useLocalSearchParams<{ stopId: string }>();
   const stop = useStop({ id: stopId ?? '', enabled: !!stopId });
 
+  const starred = favorites?.find((favorite: Favorite) => favorite.stopId === stopId) !== undefined;
+
   const { 
     isPending,
     isError,
     isSuccess,
     error,
     data,
-  } = useDepartures({ stopId, enabled: !!stopId })
+  } = useDepartures({ stopId, enabled: !!stopId });
+
+  const onFavoritePress = () => {
+    try {
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    } catch {}
+    if (!stopId) return;
+    if (starred) {
+      removeFavorite(stopId);
+    } else {
+      const stopName = stop.data?.name || (data as any)?.departures?.[0]?.stop?.name || 'Stop';
+      addFavorite({ name: cleanStopName(stopName), stopId });
+    }
+  };
 
   function onTripPress(tripId: string) {
     router.push(`/trip/${tripId}`);
@@ -120,6 +138,17 @@ export default function StopScreen() {
           <Text className='color-primary text-2xl font-bold flex-1' numberOfLines={1}>
             {stop.isSuccess ? cleanStopName(stop.data?.name ?? '???') : '...'}
           </Text>
+          <Pressable
+            onPress={onFavoritePress}
+            className="p-2.5 rounded-full bg-muted border border-border/40 active:opacity-60 items-center justify-center"
+            accessibilityLabel={t('stop.actions.toggleFavorite')}
+          >
+            <MaterialIcons
+              name={starred ? 'star' : 'star-border'}
+              size={20}
+              color={starred ? '#eab308' : iconColor}
+            />
+          </Pressable>
           <Pressable
             onPress={onLocatePress}
             className="p-2.5 rounded-full bg-muted border border-border/40 active:opacity-60 items-center justify-center"

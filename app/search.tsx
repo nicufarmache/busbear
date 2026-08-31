@@ -2,12 +2,14 @@ import { Card } from '@/components/basic/Card';
 import { ScrollAppView } from '@/components/ScrollAppView';
 import { StopRow } from '@/components/StopRow';
 import { useTranslation } from '@/contexts/I18n';
+import { useAppColorScheme } from '@/hooks/useAppColorScheme';
 import { useLocation } from '@/hooks/useLocation';
 import { useLocations } from '@/hooks/useLocations';
 import { useStops } from '@/hooks/useStops';
-import { useLocalSearchParams } from 'expo-router';
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
+import { useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
 import React, { useEffect, useState } from 'react';
-import { Text, TextInput, View } from 'react-native';
+import { Pressable, Text, TextInput, View } from 'react-native';
 
 import Animated, { FadeInDown, FadeOut, LinearTransition } from 'react-native-reanimated';
 
@@ -15,7 +17,20 @@ export default function SearchScreen() {
   const [ query, setQuery ] = useState('');
   const [ debouncedQuery, setDebouncedQuery ] = useState('');
   const { type = 'default' } = useLocalSearchParams<{ type?: 'default' | 'favorites' }>();
+  const isFavoritesMode = type === 'favorites';
+  const router = useRouter();
+  const navigation = useNavigation();
+  const { isDarkColorScheme } = useAppColorScheme();
+  const iconColor = isDarkColorScheme ? '#fafafa' : '#09090b';
   const { t } = useTranslation();
+
+  const onBackPress = () => {
+    if (navigation.canGoBack()) {
+      navigation.goBack();
+    } else {
+      router.replace('/favorites');
+    }
+  };
 
   useEffect(() => {
     const handler = setTimeout(() => {
@@ -26,10 +41,28 @@ export default function SearchScreen() {
 
   return (
     <ScrollAppView>
-      <Text className='color-primary text-2xl font-bold mb-4'>{t('search.title')}</Text>
+      <View className="flex flex-row items-center gap-2 mb-2">
+        {isFavoritesMode && (
+          <Pressable
+            onPress={onBackPress}
+            className="p-2 -ml-1 rounded-full active:opacity-60 items-center justify-center"
+            accessibilityLabel={t('stop.actions.goBack')}
+          >
+            <MaterialIcons name="arrow-back" size={24} color={iconColor} />
+          </Pressable>
+        )}
+        <Text className='color-primary text-2xl font-bold flex-1'>
+          {isFavoritesMode ? t('favorites.addTitle') : t('search.title')}
+        </Text>
+      </View>
+      {isFavoritesMode && (
+        <Text className='color-primary/60 text-sm mb-4 -mt-1'>
+          {t('favorites.addHint')}
+        </Text>
+      )}
       <TextInput
-        className={`bg-muted ${query === '' ? 'color-primary/20' : 'color-primary'} placeholder:color-primary/20 text-4xl p-4 rounded-lg mb-10`}
-        placeholder={t('search.placeholder')}
+        className={`bg-muted ${query === '' ? 'color-primary/20' : 'color-primary'} placeholder:color-primary/20 text-4xl p-4 rounded-lg mb-6`}
+        placeholder={isFavoritesMode ? t('favorites.addPlaceholder') : t('search.placeholder')}
         value={query}
         autoFocus={true}
         onChangeText={setQuery}
