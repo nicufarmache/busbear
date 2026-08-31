@@ -40,18 +40,20 @@ export function TabNavigator() {
     <Tabs style={{ flex: 1 }}>
       <TabSlot style={{ flex: 1 }} />
       <TabList
-        className="flex flex-row justify-center gap-1 p-1 bg-background/40 border-primary/10 border border-solid"
+        className="flex flex-row justify-center gap-1 p-1 border-primary/10 border border-solid"
         style={{
           position: 'absolute',
           bottom: 40,
           alignSelf: 'center',
           borderRadius: 9999,
           overflow: 'hidden',
+          backgroundColor: isDarkColorScheme ? 'rgba(20, 20, 24, 0.88)' : 'rgba(255, 255, 255, 0.88)',
         }}
       >
         <BlurView
-          intensity={60}
+          intensity={80}
           tint={isDarkColorScheme ? "dark" : "light"}
+          blurMethod="dimezisBlurView"
           style={[StyleSheet.absoluteFill, { borderRadius: 9999 }]}
         />
         <TabTrigger name="index" href="/" asChild>
