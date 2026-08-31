@@ -23,6 +23,7 @@ export default function FavoritesScreen() {
             layout={LinearTransition.duration(150)}
             entering={FadeInDown.duration(150).delay(Math.min(index * 20, 140))}
             exiting={FadeOut.duration(120)}
+            className="w-full"
           >
             <StopRow name={name} stopId={stopId} replaceRoute={false} shouldNavigate={true} showFavorite={false} showDelete={true} />
           </Animated.View>

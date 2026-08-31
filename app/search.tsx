@@ -92,6 +92,7 @@ function SearchResults({ query, isTyping = false, type = 'default' }: { query: s
                     layout={LinearTransition.duration(150)}
                     entering={FadeInDown.duration(160).delay(Math.min(index * 20, 160))}
                     exiting={FadeOut.duration(120)}
+                    className="w-full"
                   >
                     <StopRow name={result.name ?? '?'} stopId={result?.id ?? ''} shouldNavigate={type === 'default'} />
                   </Animated.View>
@@ -129,6 +130,7 @@ function SearchResults({ query, isTyping = false, type = 'default' }: { query: s
                     layout={LinearTransition.duration(150)}
                     entering={FadeInDown.duration(160).delay(Math.min(index * 20, 160))}
                     exiting={FadeOut.duration(120)}
+                    className="w-full"
                   >
                     <StopRow name={result.name ?? '?'} stopId={result?.id ?? ''} shouldNavigate={type === 'default'} />
                   </Animated.View>
