@@ -31,13 +31,15 @@ export function useFavorites() {
   return {
     favorites,
     addFavorite: async (newFavorite: Favorite) => {
-      const newFavorites = favorites?.filter((favorite: Favorite) => favorite.stopId !== newFavorite.stopId) ?? [];
+      const current = favorites ?? (await storageGetFavorites());
+      const newFavorites = current.filter((favorite: Favorite) => favorite.stopId !== newFavorite.stopId);
       newFavorites.push(newFavorite);
       setFavorites(newFavorites);
       await storageSetFavorites(newFavorites);
     },
     removeFavorite: async (stopIdToRemove: string) => {
-      const newFavorites = favorites?.filter((favorite: Favorite) => favorite.stopId !== stopIdToRemove) ?? [];
+      const current = favorites ?? (await storageGetFavorites());
+      const newFavorites = current.filter((favorite: Favorite) => favorite.stopId !== stopIdToRemove);
       setFavorites(newFavorites);
       await storageSetFavorites(newFavorites);
     },

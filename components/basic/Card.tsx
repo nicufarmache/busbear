@@ -1,15 +1,28 @@
 import { forwardRef } from 'react';
-import { Pressable } from 'react-native';
+import { Pressable, View } from 'react-native';
 
-export const Card = forwardRef<any, any>(({ children, className, ...props }: any, ref) => {
+export const Card = forwardRef<any, any>(({ children, className, onPress, ...props }: any, ref) => {
+  if (onPress) {
+    return (
+      <Pressable
+        ref={ref}
+        onPress={onPress}
+        {...props}
+        className={`rounded-xl active:scale-[0.985] active:opacity-90 ${className ?? ''}`}
+      >
+        {children}
+      </Pressable>
+    );
+  }
+
   return (
-    <Pressable
+    <View
       ref={ref}
       {...props}
-      className={`rounded-xl active:scale-[0.985] active:opacity-90 ${className ?? ''}`}
+      className={`rounded-xl ${className ?? ''}`}
     >
       {children}
-    </Pressable>
+    </View>
   );
 });
 

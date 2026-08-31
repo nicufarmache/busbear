@@ -1,6 +1,8 @@
 import { useAppColorScheme } from '@/hooks/useAppColorScheme';
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { BlurView } from 'expo-blur';
+import { useQueryClient } from '@tanstack/react-query';
+import { useRouter } from 'expo-router';
 import { TabList, Tabs, TabSlot, TabTrigger } from 'expo-router/ui';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
@@ -9,18 +11,24 @@ type TabButtonProps = {
   icon: React.ComponentProps<typeof MaterialIcons>['name'];
   label: string;
   isDark?: boolean;
-  onPress?: () => void;
+  onPress?: (e?: any) => void;
   onLongPress?: () => void;
+  customOnPress?: () => void;
 };
 
-function TabButton({ isFocused, icon, label, isDark, onPress, onLongPress }: TabButtonProps) {
+function TabButton({ isFocused, icon, label, isDark, onPress, onLongPress, customOnPress }: TabButtonProps) {
   const activeColor = isDark ? '#fafafa' : '#09090b';
   const inactiveColor = isDark ? 'rgba(250, 250, 250, 0.5)' : 'rgba(9, 9, 11, 0.5)';
   const iconColor = isFocused ? activeColor : inactiveColor;
 
   return (
     <Pressable
-      onPress={onPress}
+      onPress={(e) => {
+        onPress?.(e);
+        if (customOnPress) {
+          customOnPress();
+        }
+      }}
       onLongPress={onLongPress}
       className={`flex flex-col items-center justify-center gap-1 w-[80px] h-[56px] rounded-full active:opacity-60 ${
         isFocused
@@ -36,6 +44,17 @@ function TabButton({ isFocused, icon, label, isDark, onPress, onLongPress }: Tab
 
 export function TabNavigator() {
   const { isDarkColorScheme } = useAppColorScheme();
+  const router = useRouter();
+  const queryClient = useQueryClient();
+
+  const onHomePress = () => {
+    queryClient.resetQueries({ queryKey: ['location'] });
+    queryClient.resetQueries({ queryKey: ['fast-start'] });
+    queryClient.resetQueries({ queryKey: ['stops'] });
+    queryClient.resetQueries({ queryKey: ['departures'] });
+    router.replace('/find-closest');
+  };
+
   return (
     <Tabs style={{ flex: 1 }}>
       <TabSlot style={{ flex: 1 }} />
@@ -53,11 +72,15 @@ export function TabNavigator() {
         <BlurView
           intensity={80}
           tint={isDarkColorScheme ? "dark" : "light"}
-          blurMethod="dimezisBlurView"
           style={[StyleSheet.absoluteFill, { borderRadius: 9999 }]}
         />
-        <TabTrigger name="index" href="/" asChild>
-          <TabButton isDark={isDarkColorScheme} icon="home" label="Home" />
+        <TabTrigger name="index" href="/find-closest" asChild>
+          <TabButton
+            isDark={isDarkColorScheme}
+            icon="home"
+            label="Home"
+            customOnPress={onHomePress}
+          />
         </TabTrigger>
         <TabTrigger name="favorites" href="/favorites" asChild>
           <TabButton isDark={isDarkColorScheme} icon="star" label="Favorites" />

@@ -1,17 +1,20 @@
+import { Button } from '@/components/basic/Button';
 import { Card } from '@/components/basic/Card';
 import { FilterBar } from '@/components/FilterBar';
 import { ScrollAppView } from '@/components/ScrollAppView';
 import { TripCard } from '@/components/TripCard';
+import { useAppColorScheme } from '@/hooks/useAppColorScheme';
 import { useDepartures } from '@/hooks/useDepartures';
 import { useStop } from '@/hooks/useStop';
+import { cleanStopName } from '@/lib/api';
 import { getColor } from '@/lib/colors';
 import { sortBy } from '@/lib/sort';
 import { unique } from '@/lib/unique';
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useQueryClient } from '@tanstack/react-query';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Text } from 'react-native';
-import { RefreshControl } from 'react-native-web-refresh-control';
+import { Pressable, RefreshControl, Text, View } from 'react-native';
 
 import Animated, { FadeInDown, FadeOut, LinearTransition } from 'react-native-reanimated';
 
@@ -19,22 +22,10 @@ export default function StopScreen() {
   const [selected, setSelected] = useState<string[]>([]);
   const queryClient = useQueryClient();
   const router = useRouter();
+  const navigation = useNavigation();
   const { stopId } = useLocalSearchParams<{ stopId: string }>();
   const stop = useStop({ id: stopId ?? '', enabled: !!stopId });
-  // const {
-  //   isPending,
-  //   isFetching,
-  //   isError,
-  //   isSuccess,
-  //   isStale,
-  //   failureCount,
-  //   isRefetchError,
-  //   fetchStatus,
-  //   status,
-  //   error,
-  //   data,
-  //   refetch
-  // }
+
   const { 
     isPending,
     isError,
@@ -47,19 +38,35 @@ export default function StopScreen() {
     router.push(`/trip/${tripId}`);
   }
 
-  function onRefetchPress() {
-    queryClient.resetQueries();
-    queryClient.invalidateQueries();
-    queryClient.removeQueries();
-    queryClient.clear()
+  function onBackPress() {
+    if (navigation.canGoBack()) {
+      navigation.goBack();
+    } else {
+      router.replace('/');
+    }
+  }
+
+  function onLocatePress() {
+    console.log('>>> ON_LOCATE_PRESS triggered in stop screen');
+    queryClient.resetQueries({ queryKey: ['location'] });
+    queryClient.resetQueries({ queryKey: ['fast-start'] });
+    queryClient.resetQueries({ queryKey: ['stops'] });
+    queryClient.resetQueries({ queryKey: ['departures'] });
     router.replace('/find-closest');
   }
 
+  function onRefetchPress() {
+    if (stopId) {
+      queryClient.invalidateQueries({ queryKey: ['departures', stopId] });
+      queryClient.invalidateQueries({ queryKey: ['stop', stopId] });
+    }
+  }
+
   const processedDepartures = useMemo(() => {
-    return data?.departures
-    ?.filter(trip => !!trip.when)
-    ?.reduce((acc, newTrip) => {
-      const firstIndex = acc.findIndex(trip => (trip.line.name === newTrip.line?.name && trip.directionFlag === newTrip.directionFlag))
+    return (data?.departures as any[])
+    ?.filter((trip: any) => !!trip.when)
+    ?.reduce((acc: any[], newTrip: any) => {
+      const firstIndex = acc.findIndex((trip: any) => (trip.line?.name === newTrip.line?.name && trip.directionFlag === newTrip.directionFlag))
       const isFirst = firstIndex === -1;
       const isCanceled = newTrip.cancelled === true;
       if (!isFirst && !isCanceled) {
@@ -68,36 +75,60 @@ export default function StopScreen() {
       }
       acc.push({... newTrip, isFirst});
       return acc;
-    },[] as any[])
+    }, [] as any[])
     ?.sort((a: any, b: any) => (b.isFirst ? 1 : 0) - (a.isFirst ? 1 : 0));
   }, [data]);
 
   const lineList = useMemo(() => {
-
-    const groupedByName = unique(processedDepartures ?? [], trip => trip.line.name);
-    groupedByName.sort(sortBy([trip => trip.line.name, trip => trip.line.product]));
-    return groupedByName.map(trip => ({
+    const groupedByName = unique(processedDepartures ?? [], (trip: any) => trip.line.name);
+    groupedByName.sort(sortBy([(trip: any) => trip.line.name, (trip: any) => trip.line.product]));
+    return groupedByName.map((trip: any) => ({
       name: trip.line.name,
       label: trip.line.name,
       color: getColor(trip.line),
       hidden: /(IC|ICE|EC)\.*/.test(trip.line.name),
       type: trip.line.product,
     }));
-  },[processedDepartures]);
+  }, [processedDepartures]);
 
   const filteredDepartures = useMemo(() => 
     processedDepartures
-      ?.filter(trip => selected.length === 0 || selected.includes(trip.line.name))
-  , [processedDepartures, selected])
+      ?.filter((trip: any) => selected.length === 0 || selected.includes(trip.line.name))
+  , [processedDepartures, selected]);
 
-  const firstSmallCardIndex = useMemo(() => filteredDepartures?.findIndex(trip => !trip.isFirst), [filteredDepartures])
+  const firstSmallCardIndex = useMemo(() => filteredDepartures?.findIndex((trip: any) => !trip.isFirst), [filteredDepartures]);
   const showMaxItems = useMemo(() => Math.max((firstSmallCardIndex ?? 0) + 10, 40), [firstSmallCardIndex])
+
+  const { isDarkColorScheme } = useAppColorScheme();
+  const iconColor = isDarkColorScheme ? '#fafafa' : '#09090b';
 
   return (
     <ScrollAppView 
+      header={
+        <View className="flex flex-row items-center gap-2">
+          {navigation.canGoBack() && (
+            <Pressable
+              onPress={onBackPress}
+              className="p-2 -ml-1 rounded-full active:opacity-60 items-center justify-center"
+              accessibilityLabel="Go back"
+            >
+              <MaterialIcons name="arrow-back" size={24} color={iconColor} />
+            </Pressable>
+          )}
+          <Text className='color-primary text-2xl font-bold flex-1' numberOfLines={1}>
+            {stop.isSuccess ? cleanStopName(stop.data?.name ?? '???') : '...'}
+          </Text>
+          <Pressable
+            onPress={onLocatePress}
+            className="p-2.5 rounded-full bg-muted border border-border/40 active:opacity-60 items-center justify-center"
+            accessibilityLabel="Find nearest stop"
+          >
+            <MaterialIcons name="my-location" size={20} color={iconColor} />
+          </Pressable>
+        </View>
+      }
       refreshControl={<RefreshControl refreshing={false} onRefresh={onRefetchPress} />}
     >
-      <Text className='color-primary mb-4 text-2xl font-bold'>{stop.isSuccess ? stop.data?.name ?? '???' : '...'}</Text>
       { lineList.length > 1 &&  
         <FilterBar elements={lineList} onChange={(selected) => setSelected(selected)} /> }
       { isError && 
@@ -109,7 +140,7 @@ export default function StopScreen() {
       }
       { isSuccess && filteredDepartures
           ?.slice(0, showMaxItems)
-          ?.map((trip, index) => 
+          ?.map((trip: any, index: number) => 
           <Animated.View
             key={`${trip.tripId || trip.line?.name || 'trip'}-${trip.direction || ''}-${index}`}
             layout={LinearTransition.duration(150)}
@@ -122,7 +153,7 @@ export default function StopScreen() {
               name={trip.line.name}
               direction={trip.direction}
               directionFlag={trip.directionFlag}
-              platform={!(['subway','tram','bus'].includes(trip.line.product)) && trip.platform}
+              platform={!(['subway','tram','bus'].includes(trip.line.product)) ? (trip.platform || undefined) : undefined}
               product={trip.line.product}
               color={getColor(trip.line).toUpperCase()}
               cancelled={trip.cancelled === true}

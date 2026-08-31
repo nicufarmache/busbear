@@ -2,14 +2,15 @@ import { Button } from '@/components/basic/Button';
 import { Card } from '@/components/basic/Card';
 import { ScrollAppView } from '@/components/ScrollAppView';
 import { RenderItem, Timeline } from '@/components/Timeline';
+import { useAppColorScheme } from '@/hooks/useAppColorScheme';
 import { useTrip } from '@/hooks/useTrip';
 import { cleanStopName } from '@/lib/api';
 import { formatTimeAbsolute, isInInterval } from '@/lib/time';
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useQueryClient } from '@tanstack/react-query';
-import { Link, useLocalSearchParams } from 'expo-router';
+import { Link, useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { LayoutChangeEvent, ScrollView, Text, View } from 'react-native';
-import { RefreshControl } from 'react-native-web-refresh-control';
+import { LayoutChangeEvent, Pressable, RefreshControl, ScrollView, Text, View } from 'react-native';
 
 function clamp(min: number, max: number, value: number) {
   return Math.min(Math.max(min, value), max);
@@ -20,10 +21,14 @@ function getStopoverTime (stopover: any): string  {
 }
 
 export default function TripScreen() {
+  const { isDarkColorScheme } = useAppColorScheme();
+  const iconColor = isDarkColorScheme ? '#fafafa' : '#09090b';
   const queryClient = useQueryClient();
+  const router = useRouter();
+  const navigation = useNavigation();
   const [ height, setHeight ] = useState(0);
   const [ insideHeight, setInsideHeight ] = useState(0);
-  const [ timeoutId, setTimeoutId ] = useState<number | undefined>(undefined);
+  const timeoutIdRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const scrolViewRef = useRef<ScrollView>(null);
   const { tripId } = useLocalSearchParams<{ tripId: string }>();
   const { 
@@ -48,7 +53,25 @@ export default function TripScreen() {
   }, [data]);
 
   function onRefetchPress() {
-    queryClient.invalidateQueries();
+    if (tripId) {
+      queryClient.invalidateQueries({ queryKey: ['trip', tripId] });
+    }
+  }
+
+  function onBackPress() {
+    if (navigation.canGoBack()) {
+      navigation.goBack();
+    } else {
+      router.replace('/');
+    }
+  }
+
+  function onLocatePress() {
+    queryClient.resetQueries({ queryKey: ['location'] });
+    queryClient.resetQueries({ queryKey: ['fast-start'] });
+    queryClient.resetQueries({ queryKey: ['stops'] });
+    queryClient.resetQueries({ queryKey: ['departures'] });
+    router.replace('/find-closest');
   }
 
   function onScrollViewLayout(e: LayoutChangeEvent) {
@@ -60,15 +83,17 @@ export default function TripScreen() {
   }
 
   useEffect(() => {
-    if (timeoutId) clearTimeout(timeoutId);
-    setTimeoutId(setTimeout(() => {
+    if (timeoutIdRef.current) clearTimeout(timeoutIdRef.current);
+    timeoutIdRef.current = setTimeout(() => {
       const halfScreen = height / 2;
       const count = (data?.trip?.stopovers?.length ?? 0) + 1;
       const newHeight = clamp(0, insideHeight, Math.round(insideHeight * position / count) - halfScreen);
       scrolViewRef.current?.scrollTo({ y: newHeight, animated: true });
-    }, 100));
-    return () => clearTimeout(timeoutId);
-  }, [height, insideHeight, position]);
+    }, 100);
+    return () => {
+      if (timeoutIdRef.current) clearTimeout(timeoutIdRef.current);
+    };
+  }, [height, insideHeight, position, data?.trip?.stopovers]);
 
   const renderItem: RenderItem<any> = (item, index, here, big) => {
     return (
@@ -101,9 +126,25 @@ export default function TripScreen() {
             </Card>
           }
           { isSuccess && data.trip?.stopovers && (data.trip.stopovers?.length ?? 0) > 0 &&
-            <>
-              <Text className='sticky top-0 color-primary mb-4 text-2xl font-bold'>{data.trip.line?.name} {data.trip.direction}</Text>
-            </>
+            <View className="flex flex-row items-center gap-2 mb-4">
+              <Pressable
+                onPress={onBackPress}
+                className="p-2 -ml-1 rounded-full active:opacity-60 items-center justify-center"
+                accessibilityLabel="Go back"
+              >
+                <MaterialIcons name="arrow-back" size={24} color={iconColor} />
+              </Pressable>
+              <Text className='color-primary text-2xl font-bold flex-1' numberOfLines={1}>
+                {data.trip.line?.name} {data.trip.direction}
+              </Text>
+              <Pressable
+                onPress={onLocatePress}
+                className="p-2.5 rounded-full bg-muted border border-border/40 active:opacity-60 items-center justify-center"
+                accessibilityLabel="Find nearest stop"
+              >
+                <MaterialIcons name="my-location" size={20} color={iconColor} />
+              </Pressable>
+            </View>
           }
         </View>
       }

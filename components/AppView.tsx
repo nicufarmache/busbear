@@ -5,6 +5,7 @@ export function AppView(props: { children: React.ReactNode }) {
   const insets = useSafeAreaInsets();
   const sidePadding = 10;
   const topPadding = 12;
+  const bottomPadding = 100;
 
   return (
     <View 
@@ -13,7 +14,7 @@ export function AppView(props: { children: React.ReactNode }) {
         paddingLeft: insets.left + sidePadding,
         paddingRight: insets.right + sidePadding,
         paddingTop: insets.top + topPadding,
-        paddingBottom: 300,
+        paddingBottom: insets.bottom + bottomPadding,
       }}
     >
       {props.children}

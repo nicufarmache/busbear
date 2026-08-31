@@ -1,4 +1,28 @@
-import type { Departures, Location, Station, Stop, TripWithRealtimeData } from 'hafas-client';
+export type Departure = {
+  tripId?: string;
+  when?: string;
+  direction?: string;
+  directionFlag?: string;
+  platform?: string;
+  cancelled?: boolean;
+  prognosisType?: string | null;
+  line: {
+    name: string;
+    product: string;
+    color?: { bg?: string; fg?: string };
+  };
+  extraTimes?: string[];
+  isFirst?: boolean;
+};
+
+export type FastStartData = {
+  stops?: any[];
+  departures?: any[];
+  realtimeDataUpdatedAt?: number;
+  status?: string;
+  message?: string;
+};
+
 const BASE_URL = 'https://v6-vbb.nicu.ro/';
 const BASE_URL_FAST_START = 'https://berlin-transit-api.nicu.ro/';
 
@@ -37,8 +61,7 @@ export async function fetchLocations(params: {
   linesOfStops?: boolean,
   language?: string,
   pretty?: boolean,
-
-}): Promise<ReadonlyArray<Station | Stop | Location>> {
+}): Promise<any[]> {
   return fetchData('locations', params);
 }
 
@@ -52,15 +75,15 @@ export async function fetchStops(params: {
   linesOfStops?: boolean,
   language?: string,
   pretty?: boolean,
-}): Promise<ReadonlyArray<Station | Stop | Location>> {
+}): Promise<any[]> {
   return fetchData('locations/nearby', params);
 }
 
-export async function fetchStop(params: { id: string }): Promise<Stop> {
+export async function fetchStop(params: { id: string }): Promise<any> {
   return fetchData(`stops/${params.id}`, {});
 }
 
-export async function fetchDepartures(params: { stopId: string, results: string, duration: string }): Promise<Departures> {
+export async function fetchDepartures(params: { stopId: string, results: string, duration: string }): Promise<{ departures: Departure[], realtimeDataUpdatedAt?: number }> {
   const data = await fetchData(`stops/${params.stopId}/departures`, { duration: params.duration, linesOfStops: 'false', remarks: 'false', results: params.results });
   if (!data?.departures) {
     console.log('fetchDepartures: Unexpected response from fetchData')
@@ -69,9 +92,9 @@ export async function fetchDepartures(params: { stopId: string, results: string,
   return data;
 }
 
-export async function fetchDeparturesWithRetry(params: { stopId: string, results: string, duration: string }): Promise<Departures> {
+export async function fetchDeparturesWithRetry(params: { stopId: string, results: string, duration: string }): Promise<{ departures: Departure[], realtimeDataUpdatedAt?: number }> {
   let retryCount = 0;
-  let data: Departures = {
+  let data: { departures: Departure[], realtimeDataUpdatedAt?: number } = {
     departures: [],
     realtimeDataUpdatedAt: 0,
   };
@@ -87,15 +110,14 @@ export async function fetchDeparturesWithRetry(params: { stopId: string, results
   return data;
 }
 
-export async function fetchTrip(params: { id: string }): Promise<TripWithRealtimeData> {
+export async function fetchTrip(params: { id: string }): Promise<any> {
   return fetchData(`trips/${params.id}`, {});
 }
 
 export async function fetchFastStart(params: {
   latitude: string,
   longitude: string,
-}): Promise<ReadonlyArray<Station | Stop | Location>> {
-
+}): Promise<FastStartData> {
   const url = new URL('fast-start', BASE_URL_FAST_START);
   url.searchParams.set('latitude', params.latitude);
   url.searchParams.set('longitude', params.longitude);

@@ -1,5 +1,4 @@
-import { vars } from 'nativewind';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Text, View } from 'react-native';
 import { Button } from './basic/Button';
 
@@ -22,16 +21,21 @@ export function FilterBar( { elements, onChange }: { elements: FilterElement[], 
     return no ?? '';
   }
 
+  const updateSelected = (newSelected: string[]) => {
+    setSelected(newSelected);
+    onChange(newSelected);
+  };
+
   const onElementPress = (element: FilterElement) => {
     const newSelected = [...selected];
     if (newSelected.includes(element.name)) {
-      setSelected(newSelected.filter( el => el!== element.name))
+      updateSelected(newSelected.filter( el => el!== element.name))
     } else {
       newSelected.push(element.name)
       if (newSelected.length === elements.length){
-        setSelected([])
+        updateSelected([])
       } else {
-        setSelected(newSelected)
+        updateSelected(newSelected)
       }
     }
   }
@@ -47,13 +51,9 @@ export function FilterBar( { elements, onChange }: { elements: FilterElement[], 
   }
 
   const deselectAll = () => {
-    setSelected([])
+    updateSelected([])
   }
 
-  useEffect(() => {
-    onChange(selected)
-  }, [selected]);
-  
   return (
     <View className='flex flex-row gap-2 flex-wrap mb-4'>
       { elements
@@ -61,16 +61,16 @@ export function FilterBar( { elements, onChange }: { elements: FilterElement[], 
         .map(element => 
         <Button 
           key={element.name}
-          style={vars({ '--filter-bar-color': element.color ?? '#770000'})} 
-          className={`bg-[--filter-bar-color] border border-1 border-transparent px-4 ${ifSelected(element.name, '', 'opacity-25')}`}
+          style={{ backgroundColor: element.color ?? '#770000' }}
+          className={`border border-transparent px-4 ${ifSelected(element.name, '', 'opacity-25')}`}
           onPress={() => onElementPress(element)}
         >
-          <Text className='text-white'>{ element.name }</Text>
+          <Text className='text-white font-medium'>{ element.name }</Text>
         </Button>) 
       }
       { hasHidden && !showAll &&
         <Button 
-          className={`bg-muted border border-1 border-muted  px-4`}
+          className={`bg-muted border border-border px-4`}
           onPress={showMore}
         >
           <Text className='color-primary'>...more</Text>
@@ -78,7 +78,7 @@ export function FilterBar( { elements, onChange }: { elements: FilterElement[], 
       }
       { hasHidden && showAll &&
         <Button 
-          className={`bg-muted border border-1 border-muted  px-4`}
+          className={`bg-muted border border-border px-4`}
           onPress={showLess}
         >
           <Text className='color-primary'>show less</Text>
@@ -86,7 +86,7 @@ export function FilterBar( { elements, onChange }: { elements: FilterElement[], 
       }
       { selected.length > 0 &&
         <Button 
-          className={`bg-muted border border-1 border-muted  px-4`}
+          className={`bg-muted border border-border px-4`}
           onPress={deselectAll}
         >
           <Text className='color-primary'>reset</Text>

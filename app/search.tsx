@@ -5,14 +5,23 @@ import { useLocation } from '@/hooks/useLocation';
 import { useLocations } from '@/hooks/useLocations';
 import { useStops } from '@/hooks/useStops';
 import { useLocalSearchParams } from 'expo-router';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Text, TextInput, View } from 'react-native';
 
 import Animated, { FadeInDown, FadeOut, LinearTransition } from 'react-native-reanimated';
 
 export default function SearchScreen() {
   const [ query, setQuery ] = useState('');
+  const [ debouncedQuery, setDebouncedQuery ] = useState('');
   const { type = 'default' } = useLocalSearchParams<{ type?: 'default' | 'favorites' }>();
+
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      setDebouncedQuery(query.trim());
+    }, 250);
+    return () => clearTimeout(handler);
+  }, [query]);
+
   return (
     <ScrollAppView>
       <Text className='color-primary text-2xl font-bold mb-4'>Search</Text>
@@ -23,12 +32,12 @@ export default function SearchScreen() {
         autoFocus={true}
         onChangeText={setQuery}
       />
-      <SearchResults query={query} type={type} />
+      <SearchResults query={debouncedQuery} isTyping={query.trim() !== debouncedQuery} type={type} />
     </ScrollAppView>
   );
 }
 
-function SearchResults({ query, type = 'default' }: { query: string, type?: string }) {
+function SearchResults({ query, isTyping = false, type = 'default' }: { query: string, isTyping?: boolean, type?: string }) {
   const {
     isPending,
     isFetching,
