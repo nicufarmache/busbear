@@ -12,9 +12,6 @@ import { Redirect, useLocalSearchParams } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { Text, View } from "react-native";
 
-const PROGRESS_STEP = 0.03;
-const PROGRESS_MAX = 0.9;
-
 const STATUSES = [
   { label: 'Getting Location' },
   { label: 'Finding Stop' },
@@ -24,8 +21,6 @@ const STATUSES = [
 
 export default function FindClosestScreen() {
   const { nofast = '' } = useLocalSearchParams<{ nofast?: '' | 'true' }>();
-  const [extraPosition, setExtraPosition] = useState(0);
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const queryClient = useQueryClient();
   const enableFastStart = nofast !== 'true';
 
@@ -68,14 +63,7 @@ export default function FindClosestScreen() {
     ? (fastStart.data?.stops?.[0]?.id || stops.data?.[0]?.id)
     : stops.data?.[0]?.id;
 
-  const onRestart = () => {
-    queryClient.resetQueries({ queryKey: ['location'] });
-    queryClient.resetQueries({ queryKey: ['fast-start'] });
-    queryClient.resetQueries({ queryKey: ['stops'] });
-    queryClient.resetQueries({ queryKey: ['departures'] });
-  };
-
-  const position = (() => {
+  const currentStep = (() => {
     if (!location.isSuccess) return 1;
     if (enableFastStart) {
       if (!fastStart.isSuccess) return 2;
@@ -87,38 +75,40 @@ export default function FindClosestScreen() {
     }
   })();
 
+  const [displayPosition, setDisplayPosition] = useState(1);
+  const currentStepRef = useRef(currentStep);
+  currentStepRef.current = currentStep;
+
+  useEffect(() => {
+    setDisplayPosition((prev) => Math.max(prev, currentStep));
+
+    if (currentStep >= 4) return;
+
+    const interval = setInterval(() => {
+      setDisplayPosition((prev) => {
+        const step = currentStepRef.current;
+        if (step >= 4) return 4;
+        const maxForStep = step + 0.85;
+        const base = Math.max(prev, step);
+        const next = base + 0.025;
+        return next > maxForStep ? maxForStep : next;
+      });
+    }, 50);
+
+    return () => clearInterval(interval);
+  }, [currentStep]);
+
+  const onRestart = () => {
+    setDisplayPosition(1);
+    queryClient.resetQueries({ queryKey: ['location'] });
+    queryClient.resetQueries({ queryKey: ['fast-start'] });
+    queryClient.resetQueries({ queryKey: ['stops'] });
+    queryClient.resetQueries({ queryKey: ['departures'] });
+  };
+
   const canRedirect = enableFastStart
     ? (location.isSuccess && fastStart.isSuccess && !!targetStopId)
     : (location.isSuccess && stops.isSuccess && departures.isSuccess && !!targetStopId);
-
-  useEffect(() => {
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-      intervalRef.current = null;
-    }
-    setExtraPosition(0);
-    let internalExtraPosition = 0;
-    if (position < STATUSES.length) {
-      intervalRef.current = setInterval(() => {
-        internalExtraPosition = internalExtraPosition + PROGRESS_STEP;
-        if (internalExtraPosition > PROGRESS_MAX) { 
-          internalExtraPosition = PROGRESS_MAX;
-          if (intervalRef.current) {
-            clearInterval(intervalRef.current);
-            intervalRef.current = null;
-          }
-        }
-        setExtraPosition(internalExtraPosition);
-      }, 50);
-    }
-
-    return () => {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
-        intervalRef.current = null;
-      }
-    };
-  }, [position]);
 
   const noError = !location.isError && !stops.isError && !departures.isError && !fastStart.isError;
 
@@ -127,7 +117,7 @@ export default function FindClosestScreen() {
       <View className="flex-1 flex-column content-start gap-4 m-4">
         <View className='flex flex-col gap-2'>
           <Text className='color-primary text-2xl font-bold mb-4'>Finding closest stop</Text>
-          { noError && <Timeline big={true} statuses={STATUSES} position={position + extraPosition} /> }
+          { noError && <Timeline big={true} statuses={STATUSES} position={displayPosition} /> }
           { location.isError && 
             <Card className='bg-muted overflow-hidden relative color-primary p-4 flex-column gap-4 justify-center items-center'>
               <Text className='color-primary/50 text-2xl'>Error getting location</Text>

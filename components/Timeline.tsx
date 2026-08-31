@@ -1,8 +1,6 @@
 import { vars } from 'nativewind';
 import type { ReactNode } from 'react';
-import { useEffect } from 'react';
 import { Text, View } from "react-native";
-import Animated, { useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 
 export type RenderItem<T> = (item: T, index: number, here?: boolean, big?: boolean) => ReactNode;
 
@@ -35,27 +33,6 @@ function Element<T>(props: {
   const lineHeight = (props.loaded ?? 0) * lineMaxHeight;
   const lineTop = (big ? 4 : 2) - lineMaxHeight;
 
-  const pulseScale = useSharedValue(1);
-
-  useEffect(() => {
-    if (props.here) {
-      pulseScale.value = withRepeat(
-        withSequence(
-          withTiming(1.2, { duration: 750 }),
-          withTiming(1.0, { duration: 750 })
-        ),
-        -1,
-        true
-      );
-    } else {
-      pulseScale.value = 1;
-    }
-  }, [props.here, pulseScale]);
-
-  const animatedCircleStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: pulseScale.value }],
-  }));
-
   return (
     <View className={`flex flex-row ${big ? 'web:h-[112px] native:h-32 gap-4  w-64 ' : 'web:h-[56px] native:h-16 gap-2 w-full px-0'} justify-start items-center`} style={vars({ 
       '--stop-element-max-height': `${lineMaxHeight}px`,
@@ -67,7 +44,7 @@ function Element<T>(props: {
           <View key='background' className={`${line} absolute top-[--stop-element-top] h-[--stop-element-max-height] border-muted`}></View> }
         { !props.isFirst && 
           <View key='foreground' className={`${line} absolute top-[--stop-element-top] h-[--stop-element-height] ${lineHeight === 0 ? 'opacity-0':''} bg-green-400 border-green-400`}></View> }
-        <Animated.View style={props.here ? animatedCircleStyle : undefined} className={`absolute inset-0 z-50 ${circle} ${props.on || props.here ? ' border-green-400' : 'border-muted'} `}></Animated.View>
+        <View className={`absolute inset-0 z-50 ${circle} ${props.on || props.here ? ' border-green-400' : 'border-muted'} `}></View>
       </View>
       { props.renderItem(props.item, props.index, props.here, props.big) }
     </View>
