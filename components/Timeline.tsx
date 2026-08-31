@@ -39,7 +39,7 @@ function Element<T>(props: {
       '--stop-element-height': `${lineHeight}px`,
       '--stop-element-top': `${lineTop}px`,
     })}>
-      <View className={`flex flex-col ${big ? 'w-8 h-8 gap-4' : 'w-4 h-4 gap-2'}  justify-center items-center`}>
+      <View className={`flex flex-col ${big ? 'w-8 h-8 gap-4' : 'w-4 h-4 gap-2'} shrink-0 justify-center items-center`}>
         { !props.isFirst && 
           <View key='background' className={`${line} absolute top-[--stop-element-top] h-[--stop-element-max-height] border-muted`}></View> }
         { !props.isFirst && 
@@ -64,7 +64,7 @@ export function Timeline<T>(props: {
   }));
 
   return (
-    <View className={`flex flex-col-reverse justify-center items-center ${props.big ? 'py-16' : ''}`}>
+    <View className={`flex flex-col-reverse justify-center items-center w-full ${props.big ? 'py-16' : ''}`}>
       { statuses.map((status, index) => 
         <Element 
           key={index} 

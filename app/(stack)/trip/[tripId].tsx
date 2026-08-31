@@ -1,10 +1,10 @@
-import { Button } from '@/components/basic/Button';
 import { Card } from '@/components/basic/Card';
 import { ScrollAppView } from '@/components/ScrollAppView';
 import { Timeline } from '@/components/Timeline';
 import { useTranslation } from '@/contexts/I18n';
 import { useAppColorScheme } from '@/hooks/useAppColorScheme';
 import { useTrip } from '@/hooks/useTrip';
+import { cleanStopName } from '@/lib/api';
 import { formatTimeAbsolute, isInInterval } from '@/lib/time';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useQueryClient } from '@tanstack/react-query';
@@ -112,10 +112,18 @@ export default function TripScreen() {
     const time = getStopoverTime(stopover);
 
     return (
-      <Link asChild href={`/stop/${stopover.stop.id}`} key={stopover.stop.id} className='w-full'>
-        <Pressable className='flex flex-row justify-between w-full h-full items-center pl-4'>
-          <Text className={`${here ? 'color-primary font-semibold': (isPast ? 'color-primary/30' : 'color-primary/60')} text-xl`}>{stopover.stop.name}</Text>
-          <Text className={`${here ? 'color-primary font-semibold': (isPast ? 'color-primary/30' : 'color-primary/60')} text-xl`}>{formatTimeAbsolute(time)}</Text>
+      <Link asChild href={`/stop/${stopover.stop.id}`} key={stopover.stop.id} className='flex-1'>
+        <Pressable className='flex-1 flex-row justify-between h-full items-center pl-3 pr-1'>
+          <Text
+            className={`${here ? 'color-primary font-semibold': (isPast ? 'color-primary/30' : 'color-primary/60')} text-xl flex-1 mr-2`}
+            numberOfLines={1}
+            ellipsizeMode="tail"
+          >
+            {cleanStopName(stopover.stop.name)}
+          </Text>
+          <Text className={`${here ? 'color-primary font-semibold': (isPast ? 'color-primary/30' : 'color-primary/60')} text-xl shrink-0 tabular-nums`}>
+            {formatTimeAbsolute(time)}
+          </Text>
         </Pressable>
       </Link>
     );
