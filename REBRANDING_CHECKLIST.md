@@ -54,10 +54,10 @@ Use this checklist to track the migration from **Berlin Transit Board** to **bus
 - [x] **3.2 Splash Screen**
   - [x] Update `assets/images/splash.png` (Light mode splash).
   - [x] Update `assets/images/splash-bg.png` / `splash-icon.png` (Dark mode splash).
-- [ ] **3.3 Web & PWA Assets**
+- [x] **3.3 Web & PWA Assets**
   - [x] Update `assets/images/favicon.png`.
   - [x] Update `public/pwa-assets/icon.png` (1024×1024 any + maskable).
-  - [ ] Update `public/pwa-assets/screenshot-narrow.png` and `screenshot-wide.png`.
+  - [x] Update `public/pwa-assets/screenshot-narrow.png` and `screenshot-wide.png`.
 
 ---
 
