@@ -36,7 +36,8 @@ const buildUrl = (path: string, params: Record<string, string | boolean | number
   return url.toString();
 };
 
-export function cleanStopName(name: string) {
+export function cleanStopName(name?: string | null): string {
+  if (!name || typeof name !== 'string') return '';
   return name.replaceAll(' (Berlin)', '').replaceAll('(Berlin)', '');
 }
 

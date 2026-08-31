@@ -1,4 +1,5 @@
 import { useTranslation } from "@/contexts/I18n";
+import { cleanStopName } from "@/lib/api";
 import { formatTime } from "@/lib/time";
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { Text, View } from "react-native";
@@ -49,7 +50,7 @@ export function TripCard ({
         <Text className={`text-white ${ifLarge(ifLongName('text-4xl','text-5xl android:pt-2'), 'text-2xl')} font-bold text-center`}>{name}</Text>
       </View>
       <View className={`flex-grow ${ifLarge('px-1')} flex justify-center basis-0 shrink-1 min-w-0 overflow-hidden`}>
-        <Text className={`color-primary ${ifLarge('text-2xl line-clamp-2', 'text-lg line-clamp-1')} font-normal`}>{direction}</Text>
+        <Text className={`color-primary ${ifLarge('text-2xl line-clamp-2', 'text-lg line-clamp-1')} font-normal`}>{cleanStopName(direction)}</Text>
       </View>
       <View className={`shrink-0 flex flex-row items-center pl-2 gap-0 ${ifLarge('pb-4')}`}>
         { !prognosis && <MaterialCommunityIcons className="color-primary opacity-20" name="signal-off" size={16} /> }

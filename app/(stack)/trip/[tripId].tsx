@@ -155,7 +155,7 @@ export default function TripScreen() {
                 <MaterialIcons name="arrow-back" size={24} color={iconColor} />
               </Pressable>
               <Text className='color-primary text-2xl font-bold flex-1' numberOfLines={1}>
-                {data.trip.line?.name} {data.trip.direction}
+                {data.trip.line?.name} {cleanStopName(data.trip.direction)}
               </Text>
               <Pressable
                 onPress={onLocatePress}

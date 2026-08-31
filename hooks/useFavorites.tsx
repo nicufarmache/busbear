@@ -1,3 +1,4 @@
+import { cleanStopName } from "@/lib/api";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useEffect, useState } from "react";
 
@@ -9,7 +10,11 @@ export type Favorite = {
 async function storageGetFavorites() {
   const favorites = await AsyncStorage.getItem("favorites");
   if (favorites) {
-    return JSON.parse(favorites) as Favorite[];
+    const list = JSON.parse(favorites) as Favorite[];
+    return list.map((fav) => ({
+      ...fav,
+      name: cleanStopName(fav.name),
+    }));
   }
   return [];
 }
@@ -31,9 +36,13 @@ export function useFavorites() {
   return {
     favorites,
     addFavorite: async (newFavorite: Favorite) => {
+      const cleaned = {
+        ...newFavorite,
+        name: cleanStopName(newFavorite.name),
+      };
       const current = favorites ?? (await storageGetFavorites());
-      const newFavorites = current.filter((favorite: Favorite) => favorite.stopId !== newFavorite.stopId);
-      newFavorites.push(newFavorite);
+      const newFavorites = current.filter((favorite: Favorite) => favorite.stopId !== cleaned.stopId);
+      newFavorites.push(cleaned);
       setFavorites(newFavorites);
       await storageSetFavorites(newFavorites);
     },
@@ -48,7 +57,7 @@ export function useFavorites() {
       const current = favorites ?? (await storageGetFavorites());
       const map = new Map<string, Favorite>();
       current.forEach((fav) => {
-        if (fav && fav.stopId) map.set(fav.stopId, fav);
+        if (fav && fav.stopId) map.set(fav.stopId, { ...fav, name: cleanStopName(fav.name) });
       });
       let addedCount = 0;
       imported.forEach((fav) => {
@@ -56,7 +65,7 @@ export function useFavorites() {
           if (!map.has(fav.stopId)) {
             addedCount++;
           }
-          map.set(fav.stopId, fav);
+          map.set(fav.stopId, { stopId: fav.stopId, name: cleanStopName(fav.name) });
         }
       });
       const merged = Array.from(map.values());
