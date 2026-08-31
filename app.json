@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "BusBear",
-    "slug": "busbear",
+    "slug": "BerlinTransitBoard",
     "version": "2.1.5",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
