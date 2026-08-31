@@ -14,7 +14,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Text, View } from "react-native";
 
 export default function FindClosestScreen() {
-  const { nofast = '' } = useLocalSearchParams<{ nofast?: '' | 'true' }>();
+  const { nofast = '', preview = '' } = useLocalSearchParams<{ nofast?: '' | 'true'; preview?: string }>();
   const queryClient = useQueryClient();
   const { t } = useTranslation();
   const enableFastStart = nofast !== 'true';
@@ -27,7 +27,7 @@ export default function FindClosestScreen() {
   ], [t]);
 
   const location = useLocation();
-  const fastStartEnabled = enableFastStart && !!(
+  const fastStartEnabled = !preview && enableFastStart && !!(
       (location?.isSuccess ?? false) &&
       location?.data?.latitude &&
       location?.data?.longitude
@@ -39,13 +39,13 @@ export default function FindClosestScreen() {
     enabled: fastStartEnabled,
   });
 
-  const stopsEnabled = enableFastStart
+  const stopsEnabled = !preview && (enableFastStart
     ? !!fastStart.data?.stops
     : !!(
         (location?.isSuccess ?? false) &&
         location?.data?.latitude &&
         location?.data?.longitude
-      )
+      ));
 
   const stops = useStops({
     latitude: location?.data?.latitude,
@@ -54,9 +54,9 @@ export default function FindClosestScreen() {
     enabled: stopsEnabled,
   });
 
-  const departuresEnabled = enableFastStart
+  const departuresEnabled = !preview && (enableFastStart
     ? !!(fastStart.data?.stops?.[0]?.id && fastStart.data?.departures)
-    : !!(stopsEnabled && stops.data?.[0]?.id);
+    : !!(stopsEnabled && stops.data?.[0]?.id));
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const stop = useStop({ id: stops.data?.[0]?.id ?? '', enabled: departuresEnabled });
   const departures = useDepartures({ stopId: stops.data?.[0]?.id, enabled: departuresEnabled })
@@ -66,6 +66,7 @@ export default function FindClosestScreen() {
     : stops.data?.[0]?.id;
 
   const currentStep = (() => {
+    if (preview) return Number(preview) || 2;
     if (!location.isSuccess) return 1;
     if (enableFastStart) {
       if (!fastStart.isSuccess) return 2;
@@ -77,11 +78,15 @@ export default function FindClosestScreen() {
     }
   })();
 
-  const [displayPosition, setDisplayPosition] = useState(1);
+  const [displayPosition, setDisplayPosition] = useState(preview ? (Number(preview) || 2.4) : 1);
   const currentStepRef = useRef(currentStep);
   currentStepRef.current = currentStep;
 
   useEffect(() => {
+    if (preview) {
+      setDisplayPosition(Number(preview) || 2.4);
+      return;
+    }
     setDisplayPosition((prev) => Math.max(prev, currentStep));
 
     if (currentStep >= 4) return;
@@ -98,7 +103,7 @@ export default function FindClosestScreen() {
     }, 50);
 
     return () => clearInterval(interval);
-  }, [currentStep]);
+  }, [currentStep, preview]);
 
   const onRestart = () => {
     setDisplayPosition(1);
@@ -108,9 +113,9 @@ export default function FindClosestScreen() {
     queryClient.resetQueries({ queryKey: ['departures'] });
   };
 
-  const canRedirect = enableFastStart
+  const canRedirect = !preview && (enableFastStart
     ? (location.isSuccess && fastStart.isSuccess && !!targetStopId)
-    : (location.isSuccess && stops.isSuccess && departures.isSuccess && !!targetStopId);
+    : (location.isSuccess && stops.isSuccess && departures.isSuccess && !!targetStopId));
 
   const noError = !location.isError && !stops.isError && !departures.isError && !fastStart.isError;
 
