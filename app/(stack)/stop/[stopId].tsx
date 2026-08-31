@@ -13,6 +13,7 @@ import { unique } from '@/lib/unique';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useQueryClient } from '@tanstack/react-query';
 import { useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
+import { useTranslation } from '@/contexts/I18n';
 import { useMemo, useState } from 'react';
 import { Pressable, RefreshControl, Text, View } from 'react-native';
 
@@ -23,6 +24,7 @@ export default function StopScreen() {
   const queryClient = useQueryClient();
   const router = useRouter();
   const navigation = useNavigation();
+  const { t } = useTranslation();
   const { stopId } = useLocalSearchParams<{ stopId: string }>();
   const stop = useStop({ id: stopId ?? '', enabled: !!stopId });
 
@@ -80,14 +82,14 @@ export default function StopScreen() {
   }, [data]);
 
   const lineList = useMemo(() => {
-    const groupedByName = unique(processedDepartures ?? [], (trip: any) => trip.line.name);
-    groupedByName.sort(sortBy([(trip: any) => trip.line.name, (trip: any) => trip.line.product]));
+    const groupedByName = unique(processedDepartures ?? [], (trip: any) => trip.line?.name);
+    groupedByName.sort(sortBy([(trip: any) => trip.line?.name, (trip: any) => trip.line?.product]));
     return groupedByName.map((trip: any) => ({
-      name: trip.line.name,
-      label: trip.line.name,
+      name: trip.line?.name,
+      label: trip.line?.name,
       color: getColor(trip.line),
-      hidden: /(IC|ICE|EC)\.*/.test(trip.line.name),
-      type: trip.line.product,
+      hidden: /(IC|ICE|EC)\.*/.test(trip.line?.name),
+      type: trip.line?.product,
     }));
   }, [processedDepartures]);
 
@@ -110,7 +112,7 @@ export default function StopScreen() {
             <Pressable
               onPress={onBackPress}
               className="p-2 -ml-1 rounded-full active:opacity-60 items-center justify-center"
-              accessibilityLabel="Go back"
+              accessibilityLabel={t('stop.actions.goBack')}
             >
               <MaterialIcons name="arrow-back" size={24} color={iconColor} />
             </Pressable>
@@ -121,7 +123,7 @@ export default function StopScreen() {
           <Pressable
             onPress={onLocatePress}
             className="p-2.5 rounded-full bg-muted border border-border/40 active:opacity-60 items-center justify-center"
-            accessibilityLabel="Find nearest stop"
+            accessibilityLabel={t('stop.actions.findNearest')}
           >
             <MaterialIcons name="my-location" size={20} color={iconColor} />
           </Pressable>
@@ -133,9 +135,9 @@ export default function StopScreen() {
         <FilterBar elements={lineList} onChange={(selected) => setSelected(selected)} /> }
       { isError && 
         <Card className='bg-muted overflow-hidden relative color-primary p-4 flex-column gap-4 justify-center items-center'>
-          <Text className='color-primary/50 text-2xl'>Error fetching departures</Text>
-          <Text className='color-primary/50 text-md'>Please try again later</Text>
-          <Text className='color-primary/50 text-md'>Details: {error.message}</Text>
+          <Text className='color-primary/50 text-2xl'>{t('stop.errors.title')}</Text>
+          <Text className='color-primary/50 text-md'>{t('stop.errors.tryAgainLater')}</Text>
+          <Text className='color-primary/50 text-md'>{t('stop.errors.details', { details: error.message })}</Text>
         </Card>
       }
       { isSuccess && filteredDepartures

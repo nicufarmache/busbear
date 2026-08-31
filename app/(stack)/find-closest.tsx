@@ -2,6 +2,7 @@ import { AppView } from "@/components/AppView";
 import { Button } from "@/components/basic/Button";
 import { Card } from "@/components/basic/Card";
 import { Timeline } from "@/components/Timeline";
+import { useTranslation } from "@/contexts/I18n";
 import { useDepartures } from "@/hooks/useDepartures";
 import { useFastStart } from "@/hooks/useFastStart";
 import { useLocation } from "@/hooks/useLocation";
@@ -9,20 +10,21 @@ import { useStop } from "@/hooks/useStop";
 import { useStops } from "@/hooks/useStops";
 import { useQueryClient } from "@tanstack/react-query";
 import { Redirect, useLocalSearchParams } from "expo-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Text, View } from "react-native";
-
-const STATUSES = [
-  { label: 'Getting Location' },
-  { label: 'Finding Stop' },
-  { label: 'Getting Departures' },
-  { label: 'Done' },
-];
 
 export default function FindClosestScreen() {
   const { nofast = '' } = useLocalSearchParams<{ nofast?: '' | 'true' }>();
   const queryClient = useQueryClient();
+  const { t } = useTranslation();
   const enableFastStart = nofast !== 'true';
+
+  const statuses = useMemo(() => [
+    { label: t('findClosest.steps.gettingLocation') },
+    { label: t('findClosest.steps.findingStop') },
+    { label: t('findClosest.steps.gettingDepartures') },
+    { label: t('findClosest.steps.done') },
+  ], [t]);
 
   const location = useLocation();
   const fastStartEnabled = enableFastStart && !!(
@@ -116,45 +118,45 @@ export default function FindClosestScreen() {
     <AppView>
       <View className="flex-1 flex-column content-start gap-4 m-4">
         <View className='flex flex-col gap-2'>
-          <Text className='color-primary text-2xl font-bold mb-4'>Finding closest stop</Text>
-          { noError && <Timeline big={true} statuses={STATUSES} position={displayPosition} /> }
+          <Text className='color-primary text-2xl font-bold mb-4'>{t('findClosest.title')}</Text>
+          { noError && <Timeline big={true} statuses={statuses} position={displayPosition} /> }
           { location.isError && 
             <Card className='bg-muted overflow-hidden relative color-primary p-4 flex-column gap-4 justify-center items-center'>
-              <Text className='color-primary/50 text-2xl'>Error getting location</Text>
-              <Text className='color-primary/50 text-md'>Please make sure you have enabled location services</Text>
-              <Text className='color-primary/50 text-md'>Details: {location.error.message}</Text>
+              <Text className='color-primary/50 text-2xl'>{t('findClosest.errors.locationTitle')}</Text>
+              <Text className='color-primary/50 text-md'>{t('findClosest.errors.locationMessage')}</Text>
+              <Text className='color-primary/50 text-md'>{t('findClosest.errors.details', { details: location.error.message })}</Text>
               <Button onPress={onRestart} className="bg-muted shadow-2xl m-4 p-4 mr-auto">
-                <Text className='color-primary self-start'>Retry</Text>
+                <Text className='color-primary self-start'>{t('findClosest.actions.retry')}</Text>
               </Button>
             </Card>
           }
           { fastStart.isError && 
             <Card className='bg-muted overflow-hidden relative color-primary p-4 flex-column gap-4 justify-center items-center'>
-              <Text className='color-primary/50 text-2xl'>Error fetching stops</Text>
-              <Text className='color-primary/50 text-md'>Please try again later</Text>
-              <Text className='color-primary/50 text-md'>Details: {fastStart.error.message}</Text>
+              <Text className='color-primary/50 text-2xl'>{t('findClosest.errors.stopsTitle')}</Text>
+              <Text className='color-primary/50 text-md'>{t('findClosest.errors.tryAgainLater')}</Text>
+              <Text className='color-primary/50 text-md'>{t('findClosest.errors.details', { details: fastStart.error.message })}</Text>
               <Button onPress={onRestart} className="bg-muted shadow-2xl m-4 p-4 mr-auto">
-                <Text className='color-primary self-start'>Retry</Text>
+                <Text className='color-primary self-start'>{t('findClosest.actions.retry')}</Text>
               </Button>
             </Card>
           }
           { stops.isError && 
             <Card className='bg-muted overflow-hidden relative color-primary p-4 flex-column gap-4 justify-center items-center'>
-              <Text className='color-primary/50 text-2xl'>Error fetching stops</Text>
-              <Text className='color-primary/50 text-md'>Please try again later</Text>
-              <Text className='color-primary/50 text-md'>Details: {stops.error.message}</Text>
+              <Text className='color-primary/50 text-2xl'>{t('findClosest.errors.stopsTitle')}</Text>
+              <Text className='color-primary/50 text-md'>{t('findClosest.errors.tryAgainLater')}</Text>
+              <Text className='color-primary/50 text-md'>{t('findClosest.errors.details', { details: stops.error.message })}</Text>
               <Button onPress={onRestart} className="bg-muted shadow-2xl m-4 p-4 mr-auto">
-                <Text className='color-primary self-start'>Retry</Text>
+                <Text className='color-primary self-start'>{t('findClosest.actions.retry')}</Text>
               </Button>
             </Card>
           }
           { departures.isError && 
             <Card className='bg-muted overflow-hidden relative color-primary p-4 flex-column gap-4 justify-center items-center'>
-              <Text className='color-primary/50 text-2xl'>Error fetching departures</Text>
-              <Text className='color-primary/50 text-md'>Please try again later</Text>
-              <Text className='color-primary/50 text-md'>Details: {departures.error.message}</Text>
+              <Text className='color-primary/50 text-2xl'>{t('findClosest.errors.departuresTitle')}</Text>
+              <Text className='color-primary/50 text-md'>{t('findClosest.errors.tryAgainLater')}</Text>
+              <Text className='color-primary/50 text-md'>{t('findClosest.errors.details', { details: departures.error.message })}</Text>
               <Button onPress={onRestart} className="bg-muted shadow-2xl m-4 p-4 mr-auto">
-                <Text className='color-primary self-start'>Retry</Text>
+                <Text className='color-primary self-start'>{t('findClosest.actions.retry')}</Text>
               </Button>
             </Card>
           }

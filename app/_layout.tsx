@@ -4,6 +4,7 @@ import { MigrationSplash } from "@/components/MigrationSplash";
 import { TabNavigator } from '@/components/TabNavigator';
 import { NAV_THEME } from "@/constants/colors";
 import { FavoritesContext } from '@/contexts/Favorites';
+import { I18nProvider } from '@/contexts/I18n';
 import { useAppColorScheme } from '@/hooks/useAppColorScheme';
 import { useFavorites } from '@/hooks/useFavorites';
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -118,14 +119,16 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <QueryClientProvider client={queryClient}>
         <ThemeProvider value={isDarkColorScheme ? DARK_THEME : LIGHT_THEME}>
-          <FavoritesContext.Provider value={favoritesHookValue}>
-            <TabNavigator />
-            <MigrationSplash
-              visible={migrationState.visible}
-              favoritesCount={migrationState.favoritesCount}
-              onClose={() => setMigrationState((prev) => ({ ...prev, visible: false }))}
-            />
-          </FavoritesContext.Provider>
+          <I18nProvider>
+            <FavoritesContext.Provider value={favoritesHookValue}>
+              <TabNavigator />
+              <MigrationSplash
+                visible={migrationState.visible}
+                favoritesCount={migrationState.favoritesCount}
+                onClose={() => setMigrationState((prev) => ({ ...prev, visible: false }))}
+              />
+            </FavoritesContext.Provider>
+          </I18nProvider>
         </ThemeProvider>
       </QueryClientProvider>
     </SafeAreaProvider>

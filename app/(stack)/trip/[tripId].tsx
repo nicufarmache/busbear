@@ -1,10 +1,10 @@
 import { Button } from '@/components/basic/Button';
 import { Card } from '@/components/basic/Card';
 import { ScrollAppView } from '@/components/ScrollAppView';
-import { RenderItem, Timeline } from '@/components/Timeline';
+import { Timeline } from '@/components/Timeline';
+import { useTranslation } from '@/contexts/I18n';
 import { useAppColorScheme } from '@/hooks/useAppColorScheme';
 import { useTrip } from '@/hooks/useTrip';
-import { cleanStopName } from '@/lib/api';
 import { formatTimeAbsolute, isInInterval } from '@/lib/time';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useQueryClient } from '@tanstack/react-query';
@@ -26,6 +26,7 @@ export default function TripScreen() {
   const queryClient = useQueryClient();
   const router = useRouter();
   const navigation = useNavigation();
+  const { t } = useTranslation();
   const [ height, setHeight ] = useState(0);
   const [ insideHeight, setInsideHeight ] = useState(0);
   const timeoutIdRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -83,29 +84,40 @@ export default function TripScreen() {
   }
 
   useEffect(() => {
-    if (timeoutIdRef.current) clearTimeout(timeoutIdRef.current);
-    timeoutIdRef.current = setTimeout(() => {
-      const halfScreen = height / 2;
-      const count = (data?.trip?.stopovers?.length ?? 0) + 1;
-      const newHeight = clamp(0, insideHeight, Math.round(insideHeight * position / count) - halfScreen);
-      scrolViewRef.current?.scrollTo({ y: newHeight, animated: true });
-    }, 100);
+    if (scrolViewRef.current && height && insideHeight && position > 0) {
+      if (timeoutIdRef.current) {
+        clearTimeout(timeoutIdRef.current);
+      }
+      timeoutIdRef.current = setTimeout(() => {
+        const itemHeight = 64;
+        const targetOffset = (position - 1) * itemHeight - (height / 2) + (itemHeight / 2);
+        const maxScroll = Math.max(0, insideHeight - height);
+        const clampedOffset = clamp(0, maxScroll, targetOffset);
+
+        scrolViewRef.current?.scrollTo({
+          y: clampedOffset,
+          animated: true,
+        });
+      }, 500);
+    }
     return () => {
-      if (timeoutIdRef.current) clearTimeout(timeoutIdRef.current);
+      if (timeoutIdRef.current) {
+        clearTimeout(timeoutIdRef.current);
+      }
     };
-  }, [height, insideHeight, position, data?.trip?.stopovers]);
+  }, [position, height, insideHeight]);
 
-  const renderItem: RenderItem<any> = (item, index, here, big) => {
+  function renderItem(stopover: any, index: number, here?: boolean) {
+    const isPast = position > index + 1;
+    const time = getStopoverTime(stopover);
+
     return (
-      <View className={`flex flex-row flex-grow flex-shrink gap-2 justify-start items-center`}>
-        <Link asChild className="color-primary" href={`/stop/${item.stop?.id}`}>
-          <Button className='flex flex-row gap-2 justify-between items-center flex-grow flex-shrink p-2 max-h-14'>
-            <Text className={`flex-shrink scroll ${here ? 'color-primary' : 'color-primary/50'}  ${big ? 'text-4xl' : 'text-xl'}`}>{cleanStopName(item.stop?.name ?? '')}</Text>
-            <Text className={`${here ? 'color-primary' : 'color-primary/50'}  text-lg font-bold`}>{formatTimeAbsolute(getStopoverTime(item))}</Text>
-          </Button>
-        </Link>
-      </View>
-
+      <Link asChild href={`/stop/${stopover.stop.id}`} key={stopover.stop.id} className='w-full'>
+        <Pressable className='flex flex-row justify-between w-full h-full items-center pl-4'>
+          <Text className={`${here ? 'color-primary font-semibold': (isPast ? 'color-primary/30' : 'color-primary/60')} text-xl`}>{stopover.stop.name}</Text>
+          <Text className={`${here ? 'color-primary font-semibold': (isPast ? 'color-primary/30' : 'color-primary/60')} text-xl`}>{formatTimeAbsolute(time)}</Text>
+        </Pressable>
+      </Link>
     );
   }
 
@@ -115,9 +127,9 @@ export default function TripScreen() {
         <View className='flex flex-col gap-2'>
           { isError && 
             <Card className='bg-muted overflow-hidden relative color-primary p-4 flex-column gap-4 justify-center items-center'>
-              <Text className='color-primary/50 text-2xl'>Error fetching departures</Text>
-              <Text className='color-primary/50 text-md'>Please try again later</Text>
-              <Text className='color-primary/50 text-md'>Details: {error.message}</Text>
+              <Text className='color-primary/50 text-2xl'>{t('trip.errors.title')}</Text>
+              <Text className='color-primary/50 text-md'>{t('trip.errors.tryAgainLater')}</Text>
+              <Text className='color-primary/50 text-md'>{t('trip.errors.details', { details: error.message })}</Text>
             </Card>
           }
           { isPending &&
@@ -130,7 +142,7 @@ export default function TripScreen() {
               <Pressable
                 onPress={onBackPress}
                 className="p-2 -ml-1 rounded-full active:opacity-60 items-center justify-center"
-                accessibilityLabel="Go back"
+                accessibilityLabel={t('trip.actions.goBack')}
               >
                 <MaterialIcons name="arrow-back" size={24} color={iconColor} />
               </Pressable>
@@ -140,7 +152,7 @@ export default function TripScreen() {
               <Pressable
                 onPress={onLocatePress}
                 className="p-2.5 rounded-full bg-muted border border-border/40 active:opacity-60 items-center justify-center"
-                accessibilityLabel="Find nearest stop"
+                accessibilityLabel={t('trip.actions.findNearest')}
               >
                 <MaterialIcons name="my-location" size={20} color={iconColor} />
               </Pressable>

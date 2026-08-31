@@ -1,4 +1,5 @@
 import { useAppColorScheme } from '@/hooks/useAppColorScheme';
+import { useTranslation } from '@/contexts/I18n';
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { BlurView } from 'expo-blur';
 import { useQueryClient } from '@tanstack/react-query';
@@ -44,6 +45,7 @@ function TabButton({ isFocused, icon, label, isDark, onPress, onLongPress, custo
 
 export function TabNavigator() {
   const { isDarkColorScheme } = useAppColorScheme();
+  const { t } = useTranslation();
   const router = useRouter();
   const queryClient = useQueryClient();
 
@@ -78,18 +80,18 @@ export function TabNavigator() {
           <TabButton
             isDark={isDarkColorScheme}
             icon="home"
-            label="Home"
+            label={t('common.tabs.home')}
             customOnPress={onHomePress}
           />
         </TabTrigger>
         <TabTrigger name="favorites" href="/favorites" asChild>
-          <TabButton isDark={isDarkColorScheme} icon="star" label="Favorites" />
+          <TabButton isDark={isDarkColorScheme} icon="star" label={t('common.tabs.favorites')} />
         </TabTrigger>
         <TabTrigger name="settings" href="/settings" asChild>
-          <TabButton isDark={isDarkColorScheme} icon="settings" label="Settings" />
+          <TabButton isDark={isDarkColorScheme} icon="settings" label={t('common.tabs.settings')} />
         </TabTrigger>
         <TabTrigger name="search" href="/search" asChild>
-          <TabButton isDark={isDarkColorScheme} icon="search" label="Search" />
+          <TabButton isDark={isDarkColorScheme} icon="search" label={t('common.tabs.search')} />
         </TabTrigger>
       </TabList>
     </Tabs>

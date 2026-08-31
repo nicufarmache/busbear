@@ -1,3 +1,4 @@
+import { useTranslation } from '@/contexts/I18n';
 import { useState } from 'react';
 import { Text, View } from 'react-native';
 import { Button } from './basic/Button';
@@ -12,6 +13,7 @@ type FilterElement = {
 type FilterOnChange = (selected:  string[]) => void;
 
 export function FilterBar( { elements, onChange }: { elements: FilterElement[], onChange: FilterOnChange } ) {
+  const { t } = useTranslation();
   const [ selected, setSelected ] = useState<string[]>([])
   const [ showAll, setShowAll ] = useState(false);
 
@@ -73,7 +75,7 @@ export function FilterBar( { elements, onChange }: { elements: FilterElement[], 
           className={`bg-muted border border-border px-4`}
           onPress={showMore}
         >
-          <Text className='color-primary'>...more</Text>
+          <Text className='color-primary'>{t('filter.more')}</Text>
         </Button>
       }
       { hasHidden && showAll &&
@@ -81,7 +83,7 @@ export function FilterBar( { elements, onChange }: { elements: FilterElement[], 
           className={`bg-muted border border-border px-4`}
           onPress={showLess}
         >
-          <Text className='color-primary'>show less</Text>
+          <Text className='color-primary'>{t('filter.showLess')}</Text>
         </Button>
       }
       { selected.length > 0 &&
@@ -89,7 +91,7 @@ export function FilterBar( { elements, onChange }: { elements: FilterElement[], 
           className={`bg-muted border border-border px-4`}
           onPress={deselectAll}
         >
-          <Text className='color-primary'>reset</Text>
+          <Text className='color-primary'>{t('filter.reset')}</Text>
         </Button>
       }
     </View>
