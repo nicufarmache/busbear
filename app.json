@@ -24,7 +24,8 @@
         "android.permission.FOREGROUND_SERVICE",
         "android.permission.FOREGROUND_SERVICE_LOCATION"
       ],
-      "package": "com.nicufrm.BerlinTransitBoard"
+      "package": "com.nicufrm.BerlinTransitBoard",
+      "predictiveBackGestureEnabled": false
     },
     "web": {
       "bundler": "metro",
