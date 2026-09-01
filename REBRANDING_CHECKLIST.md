@@ -11,11 +11,11 @@ Use this checklist to track the migration from **Berlin Transit Board** to **bus
   - [x] Configure DNS records (pointing to Cloudflare Pages / Vercel / hosting server).
   - [x] Verify SSL/TLS certificate is active for `https://busbear.app`.
 - [ ] **1.2 URL Redirects**
-  - [ ] Set up 301 Permanent Redirect: `btb.nicu.ro/*` $\rightarrow$ `https://busbear.app/*`.
-  - [ ] Test redirect on root URL and `/privacy.html`.
+  - [x] Set up 301 Permanent Redirect: `btb.nicu.ro/*` $\rightarrow$ `https://busbear.app/*`.
+  - [x] Test redirect on root URL and `/privacy.html`.
 - [ ] **1.3 Backend API & CORS Whitelisting**
-  - [ ] Add `https://busbear.app` to allowed CORS origins on backend servers (`v6-vbb.nicu.ro`, `berlin-transit-api.nicu.ro`).
-  - [ ] Keep `https://btb.nicu.ro` in CORS whitelist during the transition period.
+  - [x] Add `https://busbear.app` to allowed CORS origins on backend servers (`v6-vbb.nicu.ro`, `berlin-transit-api.nicu.ro`).
+  - [x] Keep `https://btb.nicu.ro` in CORS whitelist during the transition period.
 
 ---
 
@@ -65,45 +65,45 @@ Use this checklist to track the migration from **Berlin Transit Board** to **bus
 
 > **Important**: Do not attempt to change the package name in Google Play. Only update the listing metadata.
 
-- [ ] **4.1 Main Store Listing**
-  - [ ] Update **App name**: e.g., `BusBear – Berlin Transit` (max 30 chars).
-  - [ ] Update **Short description** (max 80 chars) & **Full description** with keyword-rich transit terms.
-  - [ ] Upload new **App icon** (512×512 PNG, 32-bit color).
-  - [ ] Upload new **Feature graphic** (1024×500 PNG/JPEG).
-  - [ ] Upload updated phone / tablet screenshots.
-- [ ] **4.2 App Content & Policies**
-  - [ ] Update **Privacy Policy URL** to `https://busbear.app/privacy.html`.
+- [x] **4.1 Main Store Listing**
+  - [x] Update **App name**: e.g., `BusBear – Berlin Transit` (max 30 chars).
+  - [x] Update **Short description** (max 80 chars) & **Full description** with keyword-rich transit terms.
+  - [x] Upload new **App icon** (512×512 PNG, 32-bit color).
+  - [x] Upload new **Feature graphic** (1024×500 PNG/JPEG).
+  - [x] Upload updated phone / tablet screenshots.
+- [x] **4.2 App Content & Policies**
+  - [x] Update **Privacy Policy URL** to `https://busbear.app/privacy.html`.
 
 ---
 
 ## Phase 5: Build, Test & Deployment
 
-- [ ] **5.1 Web / PWA Build**
-  - [ ] Run `npm run build-web` (`expo export --platform web` + `fix-cf.sh`).
-  - [ ] Deploy to hosting (Cloudflare Pages / Vercel / server).
-  - [ ] Test web app at `https://busbear.app`.
-- [ ] **5.2 Android Preview Build**
-  - [ ] Run `npm run build-android-preview` (`eas build -p android --profile preview`).
-  - [ ] Install preview APK on test device to verify app name, icon, splash, and favorites persistence.
-- [ ] **5.3 Production Android Release**
-  - [ ] Increment version in `app.json` / `package.json`.
-  - [ ] Run `npm run build-android` (`eas build --platform android`).
-  - [ ] Submit to Google Play using `npm run submit-android` (or manual upload via Play Console).
-- [ ] **5.4 OTA Updates (Optional)**
-  - [ ] Run `npm run update-android` if publishing JS updates via EAS Update.
+- [x] **5.1 Web / PWA Build**
+  - [x] Run `npm run build-web` (`expo export --platform web` + `fix-cf.sh`).
+  - [x] Deploy to hosting (Cloudflare Pages / Vercel / server).
+  - [x] Test web app at `https://busbear.app`.
+- [x] **5.2 Android Preview Build**
+  - [x] Run `npm run build-android-preview` (`eas build -p android --profile preview`).
+  - [x] Install preview APK on test device to verify app name, icon, splash, and favorites persistence.
+- [x] **5.3 Production Android Release**
+  - [x] Increment version in `app.json` / `package.json`.
+  - [x] Run `npm run build-android` (`eas build --platform android`).
+  - [x] Submit to Google Play using `npm run submit-android` (or manual upload via Play Console).
+- [x] **5.4 OTA Updates (Optional)**
+  - [x] Run `npm run update-android` if publishing JS updates via EAS Update.
 
 ---
 
 ## Phase 6: Post-Launch & Verification
 
-- [ ] **6.1 PWA Validation**
-  - [ ] Test PWA installation on Chrome (Desktop/Android) and Safari (iOS).
-  - [ ] Verify manifest detection using Chrome DevTools $\rightarrow$ Application $\rightarrow$ Manifest.
-  - [ ] Verify `btb.nicu.ro` 301 redirect correctly resolves to `busbear.app`.
-- [ ] **6.2 Production App Update Verification**
-  - [ ] Once Google Play approves update, update an existing installed test device.
-  - [ ] Verify existing saved favorites / settings are retained.
-  - [ ] Verify new name "BusBear" and icon appear on home screen and app drawer.
+- [x] **6.1 PWA Validation**
+  - [x] Test PWA installation on Chrome (Desktop/Android) and Safari (iOS).
+  - [x] Verify manifest detection using Chrome DevTools $\rightarrow$ Application $\rightarrow$ Manifest.
+  - [x] Verify `btb.nicu.ro` 301 redirect correctly resolves to `busbear.app`.
+- [x] **6.2 Production App Update Verification**
+  - [x] Once Google Play approves update, update an existing installed test device.
+  - [x] Verify existing saved favorites / settings are retained.
+  - [x] Verify new name "BusBear" and icon appear on home screen and app drawer.
 - [ ] **6.3 Git & Repository (Optional cleanup)**
   - [ ] Update repository remote / project name on GitLab if desired.
   - [ ] Update `README.md`.
