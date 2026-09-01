@@ -1,11 +1,11 @@
 ---
-name: validate-transit-board
+name: validate-busbear
 description: >-
-  Runs automated data pipeline tests and visual Android emulator validations for Berlin Transit Board stations,
+  Runs automated data pipeline tests and visual Android emulator validations for BusBear stations,
   departures, filter pills, and animations (e.g. S Ostkreuz Bhf and Wrangelstr.).
 ---
 
-# Validate Transit Board Skill
+# Validate BusBear Skill
 
 Use this skill whenever you want to validate the live data pipeline, component rendering, departure cards, filter pills, and visual appearance of stations on the Android emulator.
 
@@ -14,13 +14,13 @@ Use this skill whenever you want to validate the live data pipeline, component r
 Run the complete test suite and emulator capture:
 
 ```bash
-bash .agents/skills/validate-transit-board/scripts/validate-emulator.sh
+bash .agents/skills/validate-busbear/scripts/validate-emulator.sh
 ```
 
 Or run the Node test suite standalone:
 
 ```bash
-node .agents/skills/validate-transit-board/scripts/validate-stations.js
+node .agents/skills/validate-busbear/scripts/validate-stations.js
 ```
 
 ## Stations & Screens Validated
@@ -50,7 +50,7 @@ node .agents/skills/validate-transit-board/scripts/validate-stations.js
 
 1. **Run Automated Unit & API Validation**:
    ```bash
-   node .agents/skills/validate-transit-board/scripts/validate-stations.js
+   node .agents/skills/validate-busbear/scripts/validate-stations.js
    ```
    Ensures:
    - Station names are cleaned via `cleanStopName()`.
@@ -61,7 +61,7 @@ node .agents/skills/validate-transit-board/scripts/validate-stations.js
 
 2. **Run Fast Automated Visual & Screen Inspection**:
    ```bash
-   node .agents/skills/validate-transit-board/scripts/validate-visual.js
+   node .agents/skills/validate-busbear/scripts/validate-visual.js
    ```
    - Automatically polls the Android emulator stream (in sub-second intervals).
    - Validates initial loading animation state.

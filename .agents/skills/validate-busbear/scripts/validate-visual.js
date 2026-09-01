@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Fast Automated Visual Verification for Berlin Transit Board
+ * Fast Automated Visual Verification for BusBear
  * - Validates initial loading animation / states
  * - Validates stations (Ostkreuz & Wrangelstr) with filter pills and departure cards
  * - Validates search page (input field, query typing, StopRow result items)

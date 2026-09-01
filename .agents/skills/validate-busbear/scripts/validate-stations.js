@@ -1,5 +1,5 @@
 /**
- * Test & Validation Suite for Berlin Transit Board
+ * Test & Validation Suite for BusBear
  * Tests Ostkreuz (900120003) and Wrangelstr. (900014153)
  */
 
