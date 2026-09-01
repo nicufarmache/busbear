@@ -106,4 +106,4 @@ Use this checklist to track the migration from **Berlin Transit Board** to **bus
   - [x] Verify new name "BusBear" and icon appear on home screen and app drawer.
 - [ ] **6.3 Git & Repository (Optional cleanup)**
   - [ ] Update repository remote / project name on GitLab if desired.
-  - [ ] Update `README.md`.
+  - [x] Update `README.md`.
