@@ -2,19 +2,24 @@
   "expo": {
     "name": "BusBear",
     "slug": "BerlinTransitBoard",
-    "version": "2.2.0",
+    "version": "2.2.1",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "busbear",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.nicufrm.BerlinTransitBoard"
+      "bundleIdentifier": "com.nicufrm.BerlinTransitBoard",
+      "icon": {
+        "light": "./assets/images/icon.png",
+        "dark": "./assets/images/icon-dark.png"
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#F5EEDE"
+        "monochromeImage": "./assets/images/monochrome-icon.png",
+        "backgroundColor": "#BBE3FD"
       },
       "permissions": [
         "android.permission.ACCESS_COARSE_LOCATION",
@@ -60,18 +65,24 @@
         "expo-splash-screen",
         {
           "image": "./assets/images/splash.png",
-          "backgroundColor": "#F5EEDE",
+          "imageWidth": 220,
+          "backgroundColor": "#BBE3FD",
           "resizeMode": "contain",
           "dark": {
             "image": "./assets/images/splash-bg.png",
-            "backgroundColor": "#F5EEDE"
-          },
-          "android": {
-            "resizeMode": "native"
+            "backgroundColor": "#151D30"
           }
         }
       ],
-      "expo-status-bar"
+      "expo-status-bar",
+      [
+        "./plugins/withAndroidDarkAdaptiveIcon",
+        {
+          "foregroundImage": "./assets/images/adaptive-icon-dark.png",
+          "backgroundColor": "#151D30"
+        }
+      ],
+      "./plugins/withAndroidGradleMemory"
     ],
     "experiments": {
       "typedRoutes": true,

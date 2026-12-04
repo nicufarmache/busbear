@@ -8,6 +8,8 @@ web-build/
 
 # Native & Build artifacts
 .kotlin/
+*.aab
+*.apk
 *.orig.*
 *.jks
 *.p8

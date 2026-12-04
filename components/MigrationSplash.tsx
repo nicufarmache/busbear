@@ -41,7 +41,7 @@ export function MigrationSplash({ visible, onClose, favoritesCount = 0 }: Migrat
           {/* Official BusBear Logo */}
           <View className="w-28 h-28 rounded-3xl overflow-hidden shadow-md items-center justify-center">
             <Image
-              source={require('@/assets/images/icon.png')}
+              source={isDarkColorScheme ? require('@/assets/images/icon-dark.png') : require('@/assets/images/icon.png')}
               style={{ width: 112, height: 112 }}
               contentFit="cover"
               accessibilityLabel="BusBear Logo"
