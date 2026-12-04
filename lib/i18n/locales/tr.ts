@@ -35,6 +35,10 @@ export const tr: TranslationSchema = {
       findNearest: 'En yakın durağı bul',
       toggleFavorite: 'Favorilere ekle/çıkar',
     },
+    arrival: {
+      arrivingAt: 'Varış {{time}}',
+      clear: 'Canlı kalkışları göster',
+    },
     errors: {
       title: 'Kalkış saatleri yüklenirken hata oluştu',
       tryAgainLater: 'Lütfen daha sonra tekrar deneyin',
@@ -45,6 +49,11 @@ export const tr: TranslationSchema = {
     actions: {
       goBack: 'Geri',
       findNearest: 'En yakın durağı bul',
+    },
+    connections: {
+      allAt: '{{time}} itibarıyla tüm kalkışlar',
+      loading: 'Aktarmalar yükleniyor...',
+      none: 'Aktarma bulunamadı',
     },
     errors: {
       title: 'Sefer bilgisi yüklenirken hata oluştu',

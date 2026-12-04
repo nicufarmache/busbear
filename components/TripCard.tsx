@@ -1,6 +1,6 @@
 import { useTranslation } from "@/contexts/I18n";
 import { cleanStopName } from "@/lib/api";
-import { formatTime } from "@/lib/time";
+import { formatTime, formatTimeAbsolute, formatTransferWait, getMinutesDiff } from "@/lib/time";
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { Text, View } from "react-native";
 import { Card } from "./basic/Card";
@@ -17,8 +17,11 @@ type CardProps = {
   cancelled?: boolean,
   prognosis?: string | null,
   time?: string[],
+  referenceTime?: string,
   onPress?: () => void
 }
+
+const TIGHT_TRANSFER_MINUTES = 3;
 
 export function TripCard ({
   type = 'small',
@@ -31,11 +34,20 @@ export function TripCard ({
   prognosis = null,
   cancelled = false,
   time = ['?'],
+  referenceTime,
   onPress
 }: CardProps) {
   const { t } = useTranslation();
   const ifLarge = (large: string, small?:string) => (type === 'large' ? large: small ?? '');
   const ifLongName = (large: string, small?:string) => (name.length > 3 ? large: small ?? '');
+
+  const isTransferMode = !!referenceTime && time[0] !== '?';
+  const transferDiff = isTransferMode ? getMinutesDiff(time[0], referenceTime!) : null;
+  const showTransferClockSubtext = isTransferMode && transferDiff !== null && transferDiff < 60;
+  const isTightTransfer = isTransferMode && transferDiff !== null && transferDiff >= 0 && transferDiff <= TIGHT_TRANSFER_MINUTES;
+  const primaryTimeText = isTransferMode
+    ? formatTransferWait(time[0], referenceTime!, true)
+    : formatTime(time[0], true, t('time.now'));
 
   function onPressHandler() {
     if (onPress) onPress();
@@ -56,14 +68,24 @@ export function TripCard ({
         { !prognosis && <MaterialCommunityIcons className="color-primary opacity-20" name="signal-off" size={16} /> }
         {!(type === 'large') && !!platform && <Text className={`color-primary text-lg opacity-40`}>{t('time.track')} </Text>}
         {!(type === 'large') && !!platform && <Text className={`color-track-foreground text-lg bg-track font-bold rounded-full mr-2`}> {platform} </Text>}
-        <Text className={`color-primary ${ifLarge('text-3xl', 'text-2xl')} font-bold ${cancelled ? 'line-through' : ''}`}>{formatTime(time[0], true, t('time.now'))}</Text>
+        {!(type === 'large') && showTransferClockSubtext && (
+          <Text className="color-primary text-xs opacity-40 mr-2 tabular-nums">
+            {formatTimeAbsolute(time[0])}
+          </Text>
+        )}
+        <Text className={`${isTightTransfer ? 'text-amber-500' : 'color-primary'} ${ifLarge('text-3xl', 'text-2xl')} font-bold tabular-nums ${cancelled ? 'line-through' : ''}`}>{primaryTimeText}</Text>
       </View>      
-      <View className="absolute bottom-1 right-1 flex-row gap-0 p-1">
+      <View className="absolute bottom-1 right-1 flex-row gap-0 p-1 items-center">
+        {(type === 'large') && showTransferClockSubtext && (
+          <Text className="color-primary text-xs font-semibold opacity-50 tabular-nums">
+            {formatTimeAbsolute(time[0])}
+          </Text>
+        )}
         {(type === 'large') && time
           .slice(1, 4)
-          .map((time) => formatTime(time, false, t('time.now')))
-          .filter(time => time)
-          .map((time, index) => <Text key={index} className={`color-primary text-xs font-bold opacity-20 pl-2`}>{time}</Text>)}
+          .map((extra) => isTransferMode ? formatTransferWait(extra, referenceTime!, false) : formatTime(extra, false, t('time.now')))
+          .filter(formatted => formatted)
+          .map((formatted, index) => <Text key={index} className={`color-primary text-xs font-bold opacity-20 pl-2 tabular-nums`}>{formatted}</Text>)}
         {(type === 'large') && !!platform && <Text className={`color-primary text-xs ml-2 opacity-60`}> {t('time.track')} </Text>}
         {(type === 'large') && !!platform && <Text className={`color-track-foreground text-xs bg-track font-bold rounded-full`}> {platform} </Text>}
       </View>

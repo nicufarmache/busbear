@@ -35,6 +35,10 @@ export const fr: TranslationSchema = {
       findNearest: 'Trouver l’arrêt le plus proche',
       toggleFavorite: 'Ajouter/retirer des favoris',
     },
+    arrival: {
+      arrivingAt: 'Arrivée à {{time}}',
+      clear: 'Afficher les départs en direct',
+    },
     errors: {
       title: 'Erreur lors du chargement des départs',
       tryAgainLater: 'Veuillez réessayer plus tard',
@@ -45,6 +49,11 @@ export const fr: TranslationSchema = {
     actions: {
       goBack: 'Retour',
       findNearest: 'Trouver l’arrêt le plus proche',
+    },
+    connections: {
+      allAt: 'Tous les départs à {{time}}',
+      loading: 'Chargement des correspondances...',
+      none: 'Aucune correspondance trouvée',
     },
     errors: {
       title: 'Erreur lors du chargement du trajet',

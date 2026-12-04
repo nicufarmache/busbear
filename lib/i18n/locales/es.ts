@@ -35,6 +35,10 @@ export const es: TranslationSchema = {
       findNearest: 'Buscar parada más cercana',
       toggleFavorite: 'Añadir/eliminar de favoritos',
     },
+    arrival: {
+      arrivingAt: 'Llegada {{time}}',
+      clear: 'Mostrar salidas en directo',
+    },
     errors: {
       title: 'Error al cargar las salidas',
       tryAgainLater: 'Por favor, inténtalo más tarde',
@@ -45,6 +49,11 @@ export const es: TranslationSchema = {
     actions: {
       goBack: 'Atrás',
       findNearest: 'Buscar parada más cercana',
+    },
+    connections: {
+      allAt: 'Todas las salidas a las {{time}}',
+      loading: 'Cargando conexiones...',
+      none: 'No se encontraron conexiones',
     },
     errors: {
       title: 'Error al cargar el viaje',

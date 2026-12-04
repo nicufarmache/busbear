@@ -35,6 +35,10 @@ export const ro: TranslationSchema = {
       findNearest: 'Găsește cea mai apropiată stație',
       toggleFavorite: 'Adaugă/elimină din favorite',
     },
+    arrival: {
+      arrivingAt: 'Sosire {{time}}',
+      clear: 'Arată plecările live',
+    },
     errors: {
       title: 'Eroare la încărcarea plecărilor',
       tryAgainLater: 'Te rugăm să încerci din nou mai târziu',
@@ -45,6 +49,11 @@ export const ro: TranslationSchema = {
     actions: {
       goBack: 'Înapoi',
       findNearest: 'Găsește cea mai apropiată stație',
+    },
+    connections: {
+      allAt: 'Toate plecările la {{time}}',
+      loading: 'Se încarcă legăturile...',
+      none: 'Nu s-au găsit legături',
     },
     errors: {
       title: 'Eroare la încărcarea călătoriei',

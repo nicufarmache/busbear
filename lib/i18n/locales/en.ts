@@ -35,6 +35,10 @@ export const en: TranslationSchema = {
       findNearest: 'Find nearest stop',
       toggleFavorite: 'Toggle favorite',
     },
+    arrival: {
+      arrivingAt: 'Arriving {{time}}',
+      clear: 'Show live departures',
+    },
     errors: {
       title: 'Error fetching departures',
       tryAgainLater: 'Please try again later',
@@ -45,6 +49,11 @@ export const en: TranslationSchema = {
     actions: {
       goBack: 'Go back',
       findNearest: 'Find nearest stop',
+    },
+    connections: {
+      allAt: 'All departures at {{time}}',
+      loading: 'Loading connections...',
+      none: 'No connections found',
     },
     errors: {
       title: 'Error fetching trip',

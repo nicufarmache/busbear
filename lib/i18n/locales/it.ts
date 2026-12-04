@@ -35,6 +35,10 @@ export const it: TranslationSchema = {
       findNearest: 'Trova fermata più vicina',
       toggleFavorite: 'Aggiungi/rimuovi dai preferiti',
     },
+    arrival: {
+      arrivingAt: 'Arrivo {{time}}',
+      clear: 'Mostra partenze in tempo reale',
+    },
     errors: {
       title: 'Errore nel caricamento delle partenze',
       tryAgainLater: 'Riprova più tardi',
@@ -45,6 +49,11 @@ export const it: TranslationSchema = {
     actions: {
       goBack: 'Indietro',
       findNearest: 'Trova fermata più vicina',
+    },
+    connections: {
+      allAt: 'Tutte le partenze alle {{time}}',
+      loading: 'Caricamento coincidenze...',
+      none: 'Nessuna coincidenza trovata',
     },
     errors: {
       title: 'Errore nel caricamento del viaggio',

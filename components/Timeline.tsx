@@ -19,34 +19,61 @@ function defaultRenderItem<T>(item: T, index: number, here?: boolean, big?: bool
 function Element<T>(props: { 
   item: T,
   index: number,
-  isFirst?:boolean,
+  isFirst?: boolean,
+  isLast?: boolean,
   on?: boolean,
   loaded?: number,
   here?: boolean,
-  big?: boolean 
-  renderItem: RenderItem<T>
+  big?: boolean,
+  renderItem: RenderItem<T>,
+  expandedContent?: ReactNode,
 }) {
   const big = props.big === true;
-  const circle = big ? 'border border-8 w-8 h-8 rounded-full' : 'border border-4 w-4 h-4 rounded-full';
-  const line = big ? 'border border-4 w-0 rounded-full' : 'border border-2 w-0 rounded-full';
-  const lineMaxHeight = big ? 96 : 48;
-  const lineHeight = (props.loaded ?? 0) * lineMaxHeight;
-  const lineTop = (big ? 4 : 2) - lineMaxHeight;
+  if (big) {
+    const circle = 'border border-8 w-8 h-8 rounded-full';
+    const line = 'border border-4 w-0 rounded-full';
+    const lineMaxHeight = 96;
+    const lineHeight = (props.loaded ?? 0) * lineMaxHeight;
+    const lineTop = 4 - lineMaxHeight;
+
+    return (
+      <View className="flex flex-row web:h-[112px] native:h-32 gap-4 w-64 justify-start items-center" style={vars({
+        '--stop-element-max-height': `${lineMaxHeight}px`,
+        '--stop-element-height': `${lineHeight}px`,
+        '--stop-element-top': `${lineTop}px`,
+      })}>
+        <View className="flex flex-col w-8 h-8 gap-4 shrink-0 justify-center items-center">
+          { !props.isFirst &&
+            <View key='background' className={`${line} absolute top-[--stop-element-top] h-[--stop-element-max-height] border-muted`}></View> }
+          { !props.isFirst &&
+            <View key='foreground' className={`${line} absolute top-[--stop-element-top] h-[--stop-element-height] ${lineHeight === 0 ? 'opacity-0' : ''} bg-green-400 border-green-400`}></View> }
+          <View className={`absolute inset-0 z-50 ${circle} ${props.on || props.here ? 'border-green-400' : 'border-muted'}`}></View>
+        </View>
+        { props.renderItem(props.item, props.index, props.here, props.big) }
+      </View>
+    );
+  }
+
+  const topGreen = props.on === true;
+  const bottomGreen = props.on === true || props.here === true;
 
   return (
-    <View className={`flex flex-row ${big ? 'web:h-[112px] native:h-32 gap-4  w-64 ' : 'web:h-[56px] native:h-16 gap-2 w-full px-0'} justify-start items-center`} style={vars({ 
-      '--stop-element-max-height': `${lineMaxHeight}px`,
-      '--stop-element-height': `${lineHeight}px`,
-      '--stop-element-top': `${lineTop}px`,
-    })}>
-      <View className={`flex flex-col ${big ? 'w-8 h-8 gap-4' : 'w-4 h-4 gap-2'} shrink-0 justify-center items-center`}>
-        { !props.isFirst && 
-          <View key='background' className={`${line} absolute top-[--stop-element-top] h-[--stop-element-max-height] border-muted`}></View> }
-        { !props.isFirst && 
-          <View key='foreground' className={`${line} absolute top-[--stop-element-top] h-[--stop-element-height] ${lineHeight === 0 ? 'opacity-0':''} bg-green-400 border-green-400`}></View> }
-        <View className={`absolute inset-0 z-50 ${circle} ${props.on || props.here ? ' border-green-400' : 'border-muted'} `}></View>
+    <View className="flex flex-row gap-2 w-full items-stretch">
+      <View className="w-4 shrink-0 items-center">
+        <View className={`w-1 web:h-5 native:h-6 ${props.isFirst ? 'opacity-0' : (topGreen ? 'bg-green-400' : 'bg-muted')}`} />
+        <View className={`w-4 h-4 rounded-full border-4 ${props.on || props.here ? 'border-green-400' : 'border-muted'}`} />
+        <View className={`w-1 flex-1 ${props.isLast ? 'opacity-0' : (bottomGreen ? 'bg-green-400' : 'bg-muted')}`} />
       </View>
-      { props.renderItem(props.item, props.index, props.here, props.big) }
+      <View className="flex-1 min-w-0">
+        <View className="web:h-[56px] native:h-16 flex-row items-center w-full">
+          { props.renderItem(props.item, props.index, props.here, props.big) }
+        </View>
+        { props.expandedContent && (
+          <View className="pl-3 pr-1 -mt-1 pb-2.5">
+            { props.expandedContent }
+          </View>
+        )}
+      </View>
     </View>
   );
 }
@@ -56,6 +83,7 @@ export function Timeline<T>(props: {
   position: number,
   big?: boolean,
   renderItem?: RenderItem<T>,
+  renderExpanded?: (item: T, index: number) => ReactNode,
 }) {
   const statuses = props.statuses.map((item, index) => ({ 
     item,
@@ -73,9 +101,11 @@ export function Timeline<T>(props: {
           on={status.loaded === 1} 
           here={status.here}
           isFirst={index === 0}
+          isLast={index === statuses.length - 1}
           loaded={status.loaded}
           big={props.big}
           renderItem={props.renderItem ?? defaultRenderItem}
+          expandedContent={props.renderExpanded ? props.renderExpanded(status.item, index) : undefined}
         />)
         .reverse() }
     </View>

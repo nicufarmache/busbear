@@ -18,6 +18,20 @@ export function formatTimeAbsolute(time: string) {
   return `${format(date, 'HH:mm')}`;
 }
 
+export function getMinutesDiff(targetTime: string, referenceTime: Date | string = new Date()): number {
+  const target = new Date(targetTime).getTime();
+  const ref = typeof referenceTime === 'string' ? new Date(referenceTime).getTime() : referenceTime.getTime();
+  return Math.floor((target - ref) / 60_000);
+}
+
+export function formatTransferWait(targetTime: string, referenceTime: Date | string, showMoreThan1Hour = true): string {
+  const diffMins = getMinutesDiff(targetTime, referenceTime);
+  if (diffMins < 0) return '';
+  if (diffMins < 60) return `+${diffMins}'`;
+  if (showMoreThan1Hour) return formatTimeAbsolute(targetTime);
+  return '';
+}
+
 export function isInInterval(time1: string, time2: string) {
   const now = new Date();
   const date1 = new Date(time1);

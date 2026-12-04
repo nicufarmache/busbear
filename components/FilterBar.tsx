@@ -12,10 +12,20 @@ type FilterElement = {
 
 type FilterOnChange = (selected:  string[]) => void;
 
-export function FilterBar( { elements, onChange }: { elements: FilterElement[], onChange: FilterOnChange } ) {
+export function FilterBar({
+  elements,
+  onChange,
+  initialSelected,
+}: {
+  elements: FilterElement[];
+  onChange: FilterOnChange;
+  initialSelected?: string[];
+}) {
   const { t } = useTranslation();
-  const [ selected, setSelected ] = useState<string[]>([])
-  const [ showAll, setShowAll ] = useState(false);
+  const [ selected, setSelected ] = useState<string[]>(initialSelected ?? []);
+  const [ showAll, setShowAll ] = useState(
+    () => !!initialSelected?.length && elements.some(el => el.hidden && initialSelected.includes(el.name))
+  );
 
   const ifSelected = (name: string, yes: string, no?: string) => {
     if (selected.includes(name)) return yes;

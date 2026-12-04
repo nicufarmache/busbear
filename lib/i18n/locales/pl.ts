@@ -35,6 +35,10 @@ export const pl: TranslationSchema = {
       findNearest: 'Znajdź najbliższy przystanek',
       toggleFavorite: 'Dodaj/usuń z ulubionych',
     },
+    arrival: {
+      arrivingAt: 'Przyjazd {{time}}',
+      clear: 'Pokaż bieżące odjazdy',
+    },
     errors: {
       title: 'Błąd podczas pobierania odjazdów',
       tryAgainLater: 'Spróbuj ponownie później',
@@ -45,6 +49,11 @@ export const pl: TranslationSchema = {
     actions: {
       goBack: 'Wstecz',
       findNearest: 'Znajdź najbliższy przystanek',
+    },
+    connections: {
+      allAt: 'Wszystkie odjazdy o {{time}}',
+      loading: 'Ładowanie przesiadek...',
+      none: 'Brak przesiadek',
     },
     errors: {
       title: 'Błąd podczas pobierania trasy',

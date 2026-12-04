@@ -1,10 +1,12 @@
 import { Card } from '@/components/basic/Card';
 import { ScrollAppView } from '@/components/ScrollAppView';
+import { StopConnectionsPreview } from '@/components/StopConnectionsPreview';
 import { Timeline } from '@/components/Timeline';
 import { useTranslation } from '@/contexts/I18n';
 import { useAppColorScheme } from '@/hooks/useAppColorScheme';
 import { useTrip } from '@/hooks/useTrip';
 import { cleanStopName } from '@/lib/api';
+import { getColor } from '@/lib/colors';
 import { formatTimeAbsolute, isInInterval } from '@/lib/time';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useQueryClient } from '@tanstack/react-query';
@@ -20,6 +22,10 @@ function getStopoverTime (stopover: any): string  {
   return stopover?.departure ?? stopover?.arrival ?? '2099-01-01T00:00:00.000Z';
 }
 
+function getStopoverArrivalTime (stopover: any): string {
+  return stopover?.arrival ?? stopover?.departure ?? '2099-01-01T00:00:00.000Z';
+}
+
 export default function TripScreen() {
   const { isDarkColorScheme } = useAppColorScheme();
   const iconColor = isDarkColorScheme ? '#fafafa' : '#09090b';
@@ -29,6 +35,8 @@ export default function TripScreen() {
   const { t } = useTranslation();
   const [ height, setHeight ] = useState(0);
   const [ insideHeight, setInsideHeight ] = useState(0);
+  const [ expandedStopIds, setExpandedStopIds ] = useState<string[]>([]);
+  const hasAutoScrolledRef = useRef(false);
   const timeoutIdRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const scrolViewRef = useRef<ScrollView>(null);
   const { tripId } = useLocalSearchParams<{ tripId: string }>();
@@ -84,7 +92,7 @@ export default function TripScreen() {
   }
 
   useEffect(() => {
-    if (scrolViewRef.current && height && insideHeight && position > 0) {
+    if (!hasAutoScrolledRef.current && scrolViewRef.current && height && insideHeight && position > 0) {
       if (timeoutIdRef.current) {
         clearTimeout(timeoutIdRef.current);
       }
@@ -98,6 +106,7 @@ export default function TripScreen() {
           y: clampedOffset,
           animated: true,
         });
+        hasAutoScrolledRef.current = true;
       }, 500);
     }
     return () => {
@@ -107,25 +116,83 @@ export default function TripScreen() {
     };
   }, [position, height, insideHeight]);
 
+  function toggleStopExpanded(stopKey: string) {
+    setExpandedStopIds((prev) =>
+      prev.includes(stopKey) ? prev.filter((id) => id !== stopKey) : [...prev, stopKey]
+    );
+  }
+
   function renderItem(stopover: any, index: number, here?: boolean) {
     const isPast = position > index + 1;
-    const time = getStopoverTime(stopover);
+    const time = getStopoverArrivalTime(stopover);
+    const stopKey = `${stopover.stop.id}-${index}`;
+    const isExpanded = expandedStopIds.includes(stopKey);
+
+    if (isPast) {
+      return (
+        <Link asChild href={`/stop/${stopover.stop.id}`} key={stopKey} className='flex-1'>
+          <Pressable className='flex-1 flex-row justify-between h-full items-center pl-3 pr-1'>
+            <Text
+              className='color-primary/30 text-xl flex-1 mr-3'
+              numberOfLines={1}
+              ellipsizeMode="tail"
+            >
+              {cleanStopName(stopover.stop.name)}
+            </Text>
+            <Text className='color-primary/30 text-xl shrink-0 tabular-nums'>
+              {formatTimeAbsolute(time)}
+            </Text>
+          </Pressable>
+        </Link>
+      );
+    }
 
     return (
-      <Link asChild href={`/stop/${stopover.stop.id}`} key={stopover.stop.id} className='flex-1'>
-        <Pressable className='flex-1 flex-row justify-between h-full items-center pl-3 pr-1'>
-          <Text
-            className={`${here ? 'color-primary font-semibold': (isPast ? 'color-primary/30' : 'color-primary/60')} text-xl flex-1 mr-2`}
-            numberOfLines={1}
-            ellipsizeMode="tail"
-          >
-            {cleanStopName(stopover.stop.name)}
-          </Text>
-          <Text className={`${here ? 'color-primary font-semibold': (isPast ? 'color-primary/30' : 'color-primary/60')} text-xl shrink-0 tabular-nums`}>
+      <Pressable
+        key={stopKey}
+        onPress={() => toggleStopExpanded(stopKey)}
+        className='flex-1 flex-row justify-between h-full items-center pl-3 pr-1 active:opacity-60'
+      >
+        <Text
+          className={`${here || isExpanded ? 'color-primary font-semibold' : 'color-primary/65'} text-xl flex-1 mr-3`}
+          numberOfLines={1}
+          ellipsizeMode="tail"
+        >
+          {cleanStopName(stopover.stop.name)}
+        </Text>
+        <View className='flex-row items-center gap-2.5 shrink-0'>
+          <MaterialIcons
+            name="swap-horiz"
+            size={18}
+            color={iconColor}
+            style={{ opacity: isExpanded ? 0.9 : 0.35 }}
+          />
+          <Text className={`${here || isExpanded ? 'color-primary font-semibold' : 'color-primary/65'} text-xl tabular-nums`}>
             {formatTimeAbsolute(time)}
           </Text>
-        </Pressable>
-      </Link>
+        </View>
+      </Pressable>
+    );
+  }
+
+  function renderExpanded(stopover: any, index: number) {
+    const isPast = position > index + 1;
+    if (isPast) return null;
+    const stopKey = `${stopover.stop.id}-${index}`;
+    if (!expandedStopIds.includes(stopKey)) return null;
+
+    const line = data?.trip?.line;
+    const platform = stopover?.arrivalPlatform ?? stopover?.platform ?? undefined;
+
+    return (
+      <StopConnectionsPreview
+        stopId={stopover.stop.id}
+        arriveAt={getStopoverArrivalTime(stopover)}
+        currentTripId={tripId ?? ''}
+        fromLine={line?.name}
+        fromColor={line ? getColor(line) : undefined}
+        fromPlatform={platform}
+      />
     );
   }
 
@@ -146,7 +213,7 @@ export default function TripScreen() {
             </Card>
           }
           { isSuccess && data.trip?.stopovers && (data.trip.stopovers?.length ?? 0) > 0 &&
-            <View className="flex flex-row items-center gap-2 mb-4">
+            <View className="flex flex-row items-center gap-2 mb-2">
               <Pressable
                 onPress={onBackPress}
                 className="p-2 -ml-1 rounded-full active:opacity-60 items-center justify-center"
@@ -173,11 +240,12 @@ export default function TripScreen() {
       refreshControl={<RefreshControl refreshing={false} onRefresh={onRefetchPress} />}
     >
       { isSuccess && data.trip?.stopovers && (data.trip.stopovers?.length ?? 0) > 0 &&
-        <View onLayout={onScrollInsideViewLayout}>
+        <View onLayout={onScrollInsideViewLayout} className="px-1 pt-1">
           <Timeline
             statuses={data.trip.stopovers}
             position={position}
             renderItem={renderItem}
+            renderExpanded={renderExpanded}
           />
         </View>
       }

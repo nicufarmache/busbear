@@ -8,9 +8,11 @@ import { useAppColorScheme } from '@/hooks/useAppColorScheme';
 import { useDepartures } from '@/hooks/useDepartures';
 import { Favorite } from '@/hooks/useFavorites';
 import { useStop } from '@/hooks/useStop';
+import { useTrip } from '@/hooks/useTrip';
 import { cleanStopName } from '@/lib/api';
 import { getColor } from '@/lib/colors';
 import { sortBy } from '@/lib/sort';
+import { formatTimeAbsolute, getMinutesDiff } from '@/lib/time';
 import { unique } from '@/lib/unique';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { useQueryClient } from '@tanstack/react-query';
@@ -22,14 +24,58 @@ import { Pressable, RefreshControl, Text, View } from 'react-native';
 import Animated, { FadeInDown, FadeOut, LinearTransition } from 'react-native-reanimated';
 
 export default function StopScreen() {
-  const [selected, setSelected] = useState<string[]>([]);
+  const {
+    stopId,
+    arriveAt,
+    initialWhen,
+    fromLine,
+    fromColor,
+    fromPlatform,
+    fromTripId,
+    filterLine,
+  } = useLocalSearchParams<{
+    stopId: string;
+    arriveAt?: string;
+    initialWhen?: string;
+    fromLine?: string;
+    fromColor?: string;
+    fromPlatform?: string;
+    fromTripId?: string;
+    filterLine?: string;
+  }>();
+
+  const [selected, setSelected] = useState<string[]>(() => (filterLine ? [filterLine] : []));
+  const [arrivalDismissed, setArrivalDismissed] = useState(false);
   const { favorites, addFavorite, removeFavorite } = useContext(FavoritesContext);
   const queryClient = useQueryClient();
   const router = useRouter();
   const navigation = useNavigation();
   const { t } = useTranslation();
-  const { stopId } = useLocalSearchParams<{ stopId: string }>();
   const stop = useStop({ id: stopId ?? '', enabled: !!stopId });
+
+  const isArrivalMode = !!arriveAt && !arrivalDismissed;
+
+  const originTrip = useTrip({
+    id: fromTripId ?? '',
+    enabled: isArrivalMode && !!fromTripId,
+  });
+
+  const liveArrival = useMemo(() => {
+    if (!isArrivalMode || !arriveAt) return null;
+    const stopovers = originTrip.data?.trip?.stopovers as any[] | undefined;
+    const match = stopovers?.find((s: any) => s?.stop?.id === stopId);
+    const liveTime: string = match?.arrival ?? match?.departure ?? arriveAt;
+    const delaySeconds = typeof match?.arrivalDelay === 'number'
+      ? match.arrivalDelay
+      : (typeof match?.departureDelay === 'number' ? match.departureDelay : 0);
+    const delayMinutes = Math.round(delaySeconds / 60);
+    const platform: string | undefined = match?.arrivalPlatform ?? match?.platform ?? fromPlatform;
+    return {
+      time: liveTime,
+      delayMinutes,
+      platform,
+    };
+  }, [isArrivalMode, arriveAt, originTrip.data, stopId, fromPlatform]);
 
   const starred = favorites?.find((favorite: Favorite) => favorite.stopId === stopId) !== undefined;
 
@@ -39,7 +85,11 @@ export default function StopScreen() {
     isSuccess,
     error,
     data,
-  } = useDepartures({ stopId, enabled: !!stopId });
+  } = useDepartures({
+    stopId,
+    when: isArrivalMode ? (initialWhen ?? arriveAt) : undefined,
+    enabled: !!stopId,
+  });
 
   const onFavoritePress = () => {
     try {
@@ -80,11 +130,20 @@ export default function StopScreen() {
       queryClient.invalidateQueries({ queryKey: ['departures', stopId] });
       queryClient.invalidateQueries({ queryKey: ['stop', stopId] });
     }
+    if (isArrivalMode && fromTripId) {
+      queryClient.invalidateQueries({ queryKey: ['trip', fromTripId] });
+    }
   }
 
   const processedDepartures = useMemo(() => {
+    const liveArriveAt = liveArrival?.time;
     return (data?.departures as any[])
     ?.filter((trip: any) => !!trip.when)
+    ?.filter((trip: any) => {
+      if (!isArrivalMode || !liveArriveAt) return true;
+      if (fromTripId && trip.tripId === fromTripId) return false;
+      return getMinutesDiff(trip.when, liveArriveAt) >= 0;
+    })
     ?.reduce((acc: any[], newTrip: any) => {
       const firstIndex = acc.findIndex((trip: any) => (trip.line?.name === newTrip.line?.name && trip.directionFlag === newTrip.directionFlag))
       const isFirst = firstIndex === -1;
@@ -97,7 +156,7 @@ export default function StopScreen() {
       return acc;
     }, [] as any[])
     ?.sort((a: any, b: any) => (b.isFirst ? 1 : 0) - (a.isFirst ? 1 : 0));
-  }, [data]);
+  }, [data, isArrivalMode, liveArrival, fromTripId]);
 
   const lineList = useMemo(() => {
     const groupedByName = unique(processedDepartures ?? [], (trip: any) => trip.line?.name);
@@ -160,8 +219,38 @@ export default function StopScreen() {
       }
       refreshControl={<RefreshControl refreshing={false} onRefresh={onRefetchPress} />}
     >
+      { isArrivalMode && liveArrival && (
+        <View className="flex-row items-center justify-between bg-muted border border-border/40 rounded-xl px-3 py-2 mb-3 gap-2">
+          <View className="flex-row items-center gap-2 flex-1 min-w-0">
+            {!!fromLine && (
+              <View
+                style={{ backgroundColor: fromColor ?? '#333333' }}
+                className="px-2 py-0.5 rounded shrink-0"
+              >
+                <Text className="text-white text-xs font-bold">{fromLine}</Text>
+              </View>
+            )}
+            <Text className="color-primary text-sm font-medium tabular-nums flex-shrink" numberOfLines={1}>
+              {t('stop.arrival.arrivingAt', { time: formatTimeAbsolute(liveArrival.time) })}
+              {liveArrival.delayMinutes > 0 ? ` (+${liveArrival.delayMinutes})` : ''}
+              {liveArrival.platform ? ` · ${t('time.track')} ${liveArrival.platform}` : ''}
+            </Text>
+          </View>
+          <Pressable
+            onPress={() => setArrivalDismissed(true)}
+            className="p-1 rounded-full bg-background border border-border/40 active:opacity-60 items-center justify-center shrink-0"
+            accessibilityLabel={t('stop.arrival.clear')}
+          >
+            <MaterialIcons name="close" size={16} color={iconColor} />
+          </Pressable>
+        </View>
+      )}
       { lineList.length > 1 &&  
-        <FilterBar elements={lineList} onChange={(selected) => setSelected(selected)} /> }
+        <FilterBar
+          elements={lineList}
+          initialSelected={filterLine ? [filterLine] : undefined}
+          onChange={(selected) => setSelected(selected)}
+        /> }
       { isError && 
         <Card className='bg-muted overflow-hidden relative color-primary p-4 flex-column gap-4 justify-center items-center'>
           <Text className='color-primary/50 text-2xl'>{t('stop.errors.title')}</Text>
@@ -190,6 +279,7 @@ export default function StopScreen() {
               cancelled={trip.cancelled === true}
               prognosis={trip.prognosisType ?? null}
               time={[trip.when, ...trip.extraTimes ?? []]}
+              referenceTime={isArrivalMode ? liveArrival?.time : undefined}
               onPress={() => onTripPress(trip.tripId)}
             />
           </Animated.View>)

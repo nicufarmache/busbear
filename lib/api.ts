@@ -84,8 +84,17 @@ export async function fetchStop(params: { id: string }): Promise<any> {
   return fetchData(`stops/${params.id}`, {});
 }
 
-export async function fetchDepartures(params: { stopId: string, results: string, duration: string }): Promise<{ departures: Departure[], realtimeDataUpdatedAt?: number }> {
-  const data = await fetchData(`stops/${params.stopId}/departures`, { duration: params.duration, linesOfStops: 'false', remarks: 'false', results: params.results });
+export async function fetchDepartures(params: { stopId: string, results: string, duration: string, when?: string }): Promise<{ departures: Departure[], realtimeDataUpdatedAt?: number }> {
+  const queryParams: Record<string, string | boolean | number> = {
+    duration: params.duration,
+    linesOfStops: 'false',
+    remarks: 'false',
+    results: params.results,
+  };
+  if (params.when) {
+    queryParams.when = params.when;
+  }
+  const data = await fetchData(`stops/${params.stopId}/departures`, queryParams);
   if (!data?.departures) {
     console.log('fetchDepartures: Unexpected response from fetchData')
     throw new Error('Unexpected response from fetchData');
@@ -93,7 +102,7 @@ export async function fetchDepartures(params: { stopId: string, results: string,
   return data;
 }
 
-export async function fetchDeparturesWithRetry(params: { stopId: string, results: string, duration: string }): Promise<{ departures: Departure[], realtimeDataUpdatedAt?: number }> {
+export async function fetchDeparturesWithRetry(params: { stopId: string, results: string, duration: string, when?: string }): Promise<{ departures: Departure[], realtimeDataUpdatedAt?: number }> {
   let retryCount = 0;
   let data: { departures: Departure[], realtimeDataUpdatedAt?: number } = {
     departures: [],

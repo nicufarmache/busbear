@@ -35,6 +35,10 @@ export const de: TranslationSchema = {
       findNearest: 'Nächste Haltestelle suchen',
       toggleFavorite: 'Zu Favoriten hinzufügen/entfernen',
     },
+    arrival: {
+      arrivingAt: 'Ankunft {{time}}',
+      clear: 'Aktuelle Abfahrten anzeigen',
+    },
     errors: {
       title: 'Fehler beim Laden der Abfahrten',
       tryAgainLater: 'Bitte versuche es später erneut',
@@ -45,6 +49,11 @@ export const de: TranslationSchema = {
     actions: {
       goBack: 'Zurück',
       findNearest: 'Nächste Haltestelle suchen',
+    },
+    connections: {
+      allAt: 'Alle Abfahrten ab {{time}}',
+      loading: 'Verbindungen werden geladen...',
+      none: 'Keine Anschlüsse gefunden',
     },
     errors: {
       title: 'Fehler beim Laden der Fahrt',

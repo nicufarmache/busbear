@@ -42,6 +42,10 @@ export interface TranslationSchema {
       findNearest: string;
       toggleFavorite: string;
     };
+    arrival: {
+      arrivingAt: string;
+      clear: string;
+    };
     errors: {
       title: string;
       tryAgainLater: string;
@@ -52,6 +56,11 @@ export interface TranslationSchema {
     actions: {
       goBack: string;
       findNearest: string;
+    };
+    connections: {
+      allAt: string;
+      loading: string;
+      none: string;
     };
     errors: {
       title: string;
