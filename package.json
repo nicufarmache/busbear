@@ -1,7 +1,18 @@
 {
   "name": "busbear-app",
+  "description": "Real-time Berlin public transit departure board built with React Native, Expo, TypeScript, and TanStack Query",
   "main": "expo-router/entry",
   "version": "2.2.0",
+  "author": "Nicolae Farmache",
+  "license": "ISC",
+  "homepage": "https://busbear.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nicufarmache/busbear.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nicufarmache/busbear/issues"
+  },
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
