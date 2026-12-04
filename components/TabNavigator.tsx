@@ -31,6 +31,7 @@ function TabButton({ isFocused, icon, label, isDark, onPress, onLongPress, custo
         }
       }}
       onLongPress={onLongPress}
+      style={{ borderRadius: 9999 }}
       className={`flex flex-col items-center justify-center gap-1 w-[80px] h-[56px] rounded-full active:opacity-60 ${
         isFocused
           ? 'border-primary/10 border border-solid bg-muted/60'
@@ -61,12 +62,18 @@ export function TabNavigator() {
     <Tabs style={{ flex: 1 }}>
       <TabSlot style={{ flex: 1 }} />
       <TabList
-        className="flex flex-row justify-center gap-1 p-1 border-primary/10 border border-solid"
         style={{
           position: 'absolute',
           bottom: 40,
           alignSelf: 'center',
+          flexDirection: 'row',
+          justifyContent: 'center',
+          alignItems: 'center',
+          gap: 4,
+          padding: 4,
           borderRadius: 9999,
+          borderWidth: 1,
+          borderColor: isDarkColorScheme ? 'rgba(250, 250, 250, 0.1)' : 'rgba(9, 9, 11, 0.1)',
           overflow: 'hidden',
           backgroundColor: isDarkColorScheme ? 'rgba(20, 20, 24, 0.88)' : 'rgba(255, 255, 255, 0.88)',
         }}
@@ -74,6 +81,7 @@ export function TabNavigator() {
         <BlurView
           intensity={80}
           tint={isDarkColorScheme ? "dark" : "light"}
+          pointerEvents="none"
           style={[StyleSheet.absoluteFill, { borderRadius: 9999 }]}
         />
         <TabTrigger name="index" href="/find-closest" asChild>

@@ -25,6 +25,15 @@ export function useAppColorScheme() {
     if (Platform.OS === "web" && typeof document !== "undefined") {
       // Adds the background color to the html element to prevent white background on overscroll.
       document.documentElement.classList.add("bg-background");
+      document.documentElement.classList.toggle("dark", theme === "dark");
+      const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+      if (colorSchemeMeta) {
+        const metaContent =
+          storageTheme === "light" || storageTheme === "dark"
+            ? storageTheme
+            : "light dark";
+        colorSchemeMeta.setAttribute("content", metaContent);
+      }
       const themeColorMetaList = document.querySelectorAll('meta[name="theme-color"]');
       themeColorMetaList.forEach((meta) => {
         meta.setAttribute("content", theme === "dark" ? "#000000" : "#ffffff");

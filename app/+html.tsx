@@ -20,6 +20,8 @@ export default function Root({ children }: PropsWithChildren) {
         <meta property="og:description" content="Live transit departures and real-time boards for Berlin U-Bahn, S-Bahn, Tram, and Bus." />
         <meta property="og:site_name" content="BusBear" />
         <meta property="og:url" content="https://busbear.app" />
+        <meta name="color-scheme" content="light dark" />
+        <script dangerouslySetInnerHTML={{ __html: colorSchemeInitScript }} />
         <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
         <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -76,18 +78,43 @@ const legacyMigrationScript = `
 })();
 `;
 
+const colorSchemeInitScript = `
+(function() {
+  try {
+    var stored = localStorage.getItem('theme');
+    var meta = document.querySelector('meta[name="color-scheme"]');
+    if (stored === 'light' || stored === 'dark') {
+      if (meta) meta.setAttribute('content', stored);
+      document.documentElement.classList.toggle('dark', stored === 'dark');
+    } else {
+      if (meta) meta.setAttribute('content', 'light dark');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('dark', prefersDark);
+    }
+  } catch (e) {}
+})();
+`;
+
 const webStyles = `
+:root {
+  color-scheme: light dark;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
 body {
   --expo-router-tabs-background-color: hsl(var(--muted));
 
-  background-color: #fff;
+  background-color: hsl(var(--background, 0 0% 100%));
   max-width: 650px;
   margin-inline: auto !important;
 }
 
-@media (prefers-color-scheme: dark) {
-  body {
-    background-color: #000;
-  }
+html.dark body {
+  background-color: hsl(var(--background, 240 10% 3.9%));
 }`;
 

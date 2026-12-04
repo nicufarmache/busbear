@@ -54,8 +54,8 @@ export function TripCard ({
       </View>
       <View className={`shrink-0 flex flex-row items-center pl-2 gap-0 ${ifLarge('pb-4')}`}>
         { !prognosis && <MaterialCommunityIcons className="color-primary opacity-20" name="signal-off" size={16} /> }
-        {!(type === 'large') && platform && <Text className={`color-primary text-lg opacity-40`}>{t('time.track')} </Text>}
-        {!(type === 'large') && platform && <Text className={`color-track-foreground text-lg bg-track font-bold rounded-full mr-2`}> {platform} </Text>}
+        {!(type === 'large') && !!platform && <Text className={`color-primary text-lg opacity-40`}>{t('time.track')} </Text>}
+        {!(type === 'large') && !!platform && <Text className={`color-track-foreground text-lg bg-track font-bold rounded-full mr-2`}> {platform} </Text>}
         <Text className={`color-primary ${ifLarge('text-3xl', 'text-2xl')} font-bold ${cancelled ? 'line-through' : ''}`}>{formatTime(time[0], true, t('time.now'))}</Text>
       </View>      
       <View className="absolute bottom-1 right-1 flex-row gap-0 p-1">
@@ -64,8 +64,8 @@ export function TripCard ({
           .map((time) => formatTime(time, false, t('time.now')))
           .filter(time => time)
           .map((time, index) => <Text key={index} className={`color-primary text-xs font-bold opacity-20 pl-2`}>{time}</Text>)}
-        {(type === 'large') && platform && <Text className={`color-primary text-xs ml-2 opacity-60`}> {t('time.track')} </Text>}
-        {(type === 'large') && platform && <Text className={`color-track-foreground text-xs bg-track font-bold rounded-full`}> {platform} </Text>}
+        {(type === 'large') && !!platform && <Text className={`color-primary text-xs ml-2 opacity-60`}> {t('time.track')} </Text>}
+        {(type === 'large') && !!platform && <Text className={`color-track-foreground text-xs bg-track font-bold rounded-full`}> {platform} </Text>}
       </View>
       <View className={`absolute ${ifLarge('bottom-1 left-12', '-bottom-0.5 left-6')} flex-row gap-2`}>
         <Text className={`color-primary ${ifLarge('text-xs', 'text-xs')} font-bold opacity-40`}>{directionFlag === '1' ? '←' : (directionFlag === '2' ? '→' : '')}</Text>

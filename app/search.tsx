@@ -84,6 +84,7 @@ function SearchResults({ query, isTyping = false, type = 'default' }: { query: s
   } = useLocations({ 
     query: query ?? '',
     addresses: false,
+    poi: false,
     results: 20,
     enabled: !!query 
   });
