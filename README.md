@@ -53,13 +53,7 @@ cd busbear
 npm install
 ```
 
-### 2. Configure Environment (Optional)
-```bash
-cp .env.example .env.local
-```
-By default, `EXPO_PUBLIC_API_URL` falls back to the public VBB endpoint (`https://v6.vbb.transport.rest/`). Override it in `.env.local` if you run your own VBB/HAFAS or fast-start backend.
-
-### 3. Run Locally
+### 2. Run Locally
 ```bash
 npx expo start
 ```

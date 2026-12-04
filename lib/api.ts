@@ -23,8 +23,8 @@ export type FastStartData = {
   message?: string;
 };
 
-const BASE_URL = process.env.EXPO_PUBLIC_API_URL || 'https://v6.vbb.transport.rest/';
-const BASE_URL_FAST_START = process.env.EXPO_PUBLIC_FAST_START_API_URL || '';
+const BASE_URL = 'https://v6-vbb.nicu.ro/';
+const BASE_URL_FAST_START = 'https://berlin-transit-api.nicu.ro/';
 
 const delay = async (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -119,9 +119,6 @@ export async function fetchFastStart(params: {
   latitude: string,
   longitude: string,
 }): Promise<FastStartData> {
-  if (!BASE_URL_FAST_START) {
-    throw new Error('EXPO_PUBLIC_FAST_START_API_URL is not configured');
-  }
   const url = new URL('fast-start', BASE_URL_FAST_START);
   url.searchParams.set('latitude', params.latitude);
   url.searchParams.set('longitude', params.longitude);

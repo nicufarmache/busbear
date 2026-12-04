@@ -3,7 +3,7 @@
  * Tests Ostkreuz (900120003) and Wrangelstr. (900014153)
  */
 
-const BASE_URL = (process.env.EXPO_PUBLIC_API_URL || 'https://v6.vbb.transport.rest').replace(/\/+$/, '');
+const BASE_URL = 'https://v6-vbb.nicu.ro';
 
 const ProductColors = {
   suburban: '#009154',
