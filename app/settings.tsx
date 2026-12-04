@@ -2,7 +2,7 @@ import { AppView } from "@/components/AppView";
 import { Button } from "@/components/basic/Button";
 import { useTranslation } from "@/contexts/I18n";
 import { useAppColorScheme } from "@/hooks/useAppColorScheme";
-import { AppLanguage, LANGUAGE_OPTIONS } from "@/lib/i18n";
+import { LANGUAGE_OPTIONS } from "@/lib/i18n";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Application from 'expo-application';
 import * as Updates from 'expo-updates';

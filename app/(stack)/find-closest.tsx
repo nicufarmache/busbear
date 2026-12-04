@@ -10,7 +10,7 @@ import { useStop } from "@/hooks/useStop";
 import { useStops } from "@/hooks/useStops";
 import { useQueryClient } from "@tanstack/react-query";
 import { Redirect, useLocalSearchParams } from "expo-router";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Text, View } from "react-native";
 
 export default function FindClosestScreen() {
@@ -78,25 +78,15 @@ export default function FindClosestScreen() {
     }
   })();
 
-  const [displayPosition, setDisplayPosition] = useState(preview ? (Number(preview) || 2.4) : 1);
-  const currentStepRef = useRef(currentStep);
-  currentStepRef.current = currentStep;
+  const [animatedPosition, setAnimatedPosition] = useState(1);
 
   useEffect(() => {
-    if (preview) {
-      setDisplayPosition(Number(preview) || 2.4);
-      return;
-    }
-    setDisplayPosition((prev) => Math.max(prev, currentStep));
-
-    if (currentStep >= 4) return;
+    if (preview || currentStep >= 4) return;
 
     const interval = setInterval(() => {
-      setDisplayPosition((prev) => {
-        const step = currentStepRef.current;
-        if (step >= 4) return 4;
-        const maxForStep = step + 0.85;
-        const base = Math.max(prev, step);
+      setAnimatedPosition((prev) => {
+        const maxForStep = currentStep + 0.85;
+        const base = Math.max(prev, currentStep);
         const next = base + 0.025;
         return next > maxForStep ? maxForStep : next;
       });
@@ -105,8 +95,12 @@ export default function FindClosestScreen() {
     return () => clearInterval(interval);
   }, [currentStep, preview]);
 
+  const displayPosition = preview
+    ? (Number(preview) || 2.4)
+    : Math.max(animatedPosition, currentStep);
+
   const onRestart = () => {
-    setDisplayPosition(1);
+    setAnimatedPosition(1);
     queryClient.resetQueries({ queryKey: ['location'] });
     queryClient.resetQueries({ queryKey: ['fast-start'] });
     queryClient.resetQueries({ queryKey: ['stops'] });

@@ -1,5 +1,7 @@
 # 🐻 BusBear (`busbear.app`)
 
+[![CI](https://github.com/nicufarmache/busbear/actions/workflows/ci.yml/badge.svg)](https://github.com/nicufarmache/busbear/actions/workflows/ci.yml) [![License: ISC](https://img.shields.io/badge/License-ISC-blue.svg)](LICENSE)
+
 > Fast, real-time public transit departure board for Berlin (U-Bahn, S-Bahn, Tram, Bus, Ferry, and Regional rail).
 
 Live web app: **[busbear.app](https://busbear.app)** · Android: **[Google Play Store](https://play.google.com/store/apps/details?id=com.nicufrm.BerlinTransitBoard)**
