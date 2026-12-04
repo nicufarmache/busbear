@@ -23,7 +23,7 @@
     "fix-cf": "bash fix-cf.sh",
     "build-web": "npm run generate-web-build && npm run fix-cf",
     "build-android-preview": "eas build -p android --profile preview",
-    "build-android": "eas build --platform android",
+    "build-android": "ANDROID_HOME=${ANDROID_HOME:-$HOME/Library/Android/sdk} ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk} eas build --platform android --profile production --local --output ./busbear-production.aab",
     "update-android": "eas update --channel production",
     "submit-android": "eas submit --platform android",
     "postinstall": "patch-package"
