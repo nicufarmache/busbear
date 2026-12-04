@@ -14,7 +14,7 @@ Use this checklist to track the migration from **Berlin Transit Board** to **bus
   - [x] Set up 301 Permanent Redirect: `btb.nicu.ro/*` $\rightarrow$ `https://busbear.app/*`.
   - [x] Test redirect on root URL and `/privacy.html`.
 - [ ] **1.3 Backend API & CORS Whitelisting**
-  - [x] Add `https://busbear.app` to allowed CORS origins on backend servers (`v6-vbb.nicu.ro`, `berlin-transit-api.nicu.ro`).
+  - [x] Add `https://busbear.app` to allowed CORS origins on backend servers.
   - [x] Keep `https://btb.nicu.ro` in CORS whitelist during the transition period.
 
 ---

@@ -1,5 +1,3 @@
-//https://v6-vbb.nicu.ro/stops/900017101
-
 import { useQuery } from '@tanstack/react-query'
 import { fetchStop } from '@/lib/api';
 

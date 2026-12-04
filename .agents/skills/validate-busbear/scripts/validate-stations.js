@@ -3,6 +3,8 @@
  * Tests Ostkreuz (900120003) and Wrangelstr. (900014153)
  */
 
+const BASE_URL = (process.env.EXPO_PUBLIC_API_URL || 'https://v6.vbb.transport.rest').replace(/\/+$/, '');
+
 const ProductColors = {
   suburban: '#009154',
   subway: '#0065ad',
@@ -39,14 +41,14 @@ async function testStation(stopName, stopId) {
   console.log(`========================================`);
 
   // 1. Fetch Stop Details
-  const stopUrl = `https://v6-vbb.nicu.ro/stops/${stopId}`;
+  const stopUrl = `${BASE_URL}/stops/${stopId}`;
   const stopRes = await fetch(stopUrl);
   if (!stopRes.ok) throw new Error(`Failed to fetch stop info for ${stopId}`);
   const stopData = await stopRes.json();
   console.log(`[PASS] Stop Name: "${cleanStopName(stopData.name)}" (Raw: "${stopData.name}")`);
 
   // 2. Fetch Departures
-  const depUrl = `https://v6-vbb.nicu.ro/stops/${stopId}/departures?duration=60&results=30&linesOfStops=false&remarks=false`;
+  const depUrl = `${BASE_URL}/stops/${stopId}/departures?duration=60&results=30&linesOfStops=false&remarks=false`;
   const depRes = await fetch(depUrl);
   if (!depRes.ok) throw new Error(`Failed to fetch departures for ${stopId}`);
   const depData = await depRes.json();
@@ -127,7 +129,7 @@ async function testSearch(query) {
   console.log(`TESTING SEARCH API: "${query}"`);
   console.log(`========================================`);
 
-  const searchUrl = `https://v6-vbb.nicu.ro/locations?query=${encodeURIComponent(query)}&results=10&addresses=false`;
+  const searchUrl = `${BASE_URL}/locations?query=${encodeURIComponent(query)}&results=10&addresses=false`;
   const res = await fetch(searchUrl);
   if (!res.ok) throw new Error(`Failed to search locations for "${query}"`);
   const results = await res.json();
